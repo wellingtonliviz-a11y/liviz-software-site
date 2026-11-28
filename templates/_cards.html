@@ -8,10 +8,11 @@
 
 {% macro system_card(s) %}
 <article class="card sys-card" data-cat="{{ s.cat }}">
-  <div class="sys-img"><img src="{{ url_for('static', filename=s.image) }}" alt="{{ s.full }}" loading="lazy"></div>
-  <div class="sys-body"><small>Sistema pronto · {{ s.num }}</small><h3>{{ s.title }}</h3><p>{{ s.text }}</p>
-  <div class="sys-actions">{% if 'gestao.' in s.link %}<a class="sys-demo" href="{{ s.link }}" target="_blank" rel="noopener">Ver demonstração ↗</a>{% endif %}
-  <a class="sys-wa" href="{{ s.whatsapp or whatsapp_url }}" target="_blank" rel="noopener">Quero este sistema</a></div></div>
+  <a class="sys-img" href="{{ url_for('sistema', slug=s.slug) }}"><img src="{{ url_for('static', filename=s.image) }}" alt="{{ s.full }}" loading="lazy"></a>
+  <div class="sys-body"><small>Sistema pronto · {{ s.num }}</small><h3><a href="{{ url_for('sistema', slug=s.slug) }}">{{ s.title }}</a></h3><p>{{ s.text }}</p>
+  <a class="sys-more" href="{{ url_for('sistema', slug=s.slug) }}">Ver como funciona →</a>
+  <div class="sys-actions">{% if s.has_demo %}<a class="sys-demo" href="{{ s.link }}" target="_blank" rel="noopener" data-track="Demo {{ s.title }}">Ver demonstração ↗</a>{% endif %}
+  <a class="sys-wa" href="{{ s.whatsapp or whatsapp_url }}" target="_blank" rel="noopener" data-track="Quero {{ s.title }}">Quero este sistema</a></div></div>
 </article>
 {% endmacro %}
 

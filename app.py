@@ -1,7 +1,13 @@
 from urllib.parse import quote
-from flask import Flask, render_template, request
+from urllib.request import Request, urlopen
+from datetime import date
 import os
+import re
 import json
+import time
+import threading
+import unicodedata
+from flask import Flask, render_template, request, Response, url_for, abort, jsonify
 import smtplib
 import ssl
 from email.message import EmailMessage
@@ -10,6 +16,17 @@ app = Flask(__name__)
 
 WHATSAPP_NUMBER = "5511927206740"
 CONTACT_EMAIL = "contato@livizsoftware.com.br"
+SITE_URL = os.getenv("SITE_URL", "https://livizsoftware.com.br").rstrip("/")
+
+# Mensuração: preencha as variáveis de ambiente na hospedagem. Sem elas, nenhuma tag é carregada.
+TRACKING = {
+    "gtm_id": os.getenv("GTM_ID", "").strip(),                 # GTM-XXXXXXX
+    "ga4_id": os.getenv("GA4_ID", "").strip(),                 # G-XXXXXXXXXX
+    "meta_pixel_id": os.getenv("META_PIXEL_ID", "").strip(),   # só números
+    "google_site_verification": os.getenv("GOOGLE_SITE_VERIFICATION", "").strip(),
+}
+META_CAPI_TOKEN = os.getenv("META_CAPI_TOKEN", "").strip()  # token da API de Conversões (Gerenciador de Eventos)
+META_TEST_EVENT_CODE = os.getenv("META_TEST_EVENT_CODE", "").strip()  # opcional, para testar no Gerenciador de Eventos
 
 # Clientes que usam sistemas da Liviz no dia a dia (telas reais; painéis internos com dados de exemplo).
 CLIENTS = [
@@ -98,6 +115,21 @@ ALL_PROJECTS = CLIENTS
 # Sistemas prontos (mesmos cartões do catálogo do WhatsApp). Gerado de sistemas.json.
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sistemas.json"), encoding="utf-8") as _f:
     SYSTEMS = json.load(_f)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "segmentos.json"), encoding="utf-8") as _f:
+    SEGMENTS = json.load(_f)
+
+
+def slugify(text):
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+for _s in SYSTEMS:
+    _s["slug"] = slugify(_s["title"])
+    _s["has_demo"] = "gestao." in _s["link"]
+SYSTEMS_BY_SLUG = {x["slug"]: x for x in SYSTEMS}
+CLIENTS_BY_SLUG = {x["slug"]: x for x in CLIENTS}
+
 SYSTEM_CATS = [("todos", "Todos"), ("alimentacao", "Alimentação"), ("saude", "Saúde e bem-estar"),
                ("veiculos", "Veículos"), ("servicos", "Serviços e locação")]
 
@@ -118,6 +150,10 @@ def inject_company_data():
         "whatsapp_url": whatsapp_url(),
         "whatsapp_number_display": "(11) 92720-6740",
         "contact_email": CONTACT_EMAIL,
+        "site_url": SITE_URL,
+        "canonical_url": SITE_URL + request.path,
+        "tracking": TRACKING,
+        "capi_on": bool(META_CAPI_TOKEN and TRACKING["meta_pixel_id"]),
     }
 
 
@@ -136,11 +172,93 @@ def sistemas():
     return render_template("sistemas.html", systems=systems_wa(), system_cats=SYSTEM_CATS)
 
 
+@app.route("/sistemas/<slug>")
+def sistema(slug):
+    system = SYSTEMS_BY_SLUG.get(slug)
+    if not system:
+        abort(404)
+    seg = SEGMENTS.get(system["num"], {})
+    page = {
+        "seo_title": seg.get("seo_title", system["full"]),
+        "seo_description": seg.get("seo_description", system["text"])[:160],
+        "headline": seg.get("headline", system["full"]),
+        "intro": seg.get("intro", system["text"]),
+        "dores": seg.get("dores", []),
+    }
+    client = CLIENTS_BY_SLUG.get(seg.get("cliente", ""))
+    related = [x for x in SYSTEMS if x["cat"] == system["cat"] and x["slug"] != slug][:3]
+    wa = whatsapp_url(f"Olá! Vi o {system['full']} no site da Liviz Software e gostaria de saber mais.")
+    return render_template("sistema.html", system=system, page=page, client=client,
+                           related=related, system_whatsapp=wa)
+
+
+@app.route("/robots.txt")
+def robots():
+    body = f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    return Response(body, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    paths = [(url_for("home"), "1.0"), (url_for("sistemas"), "0.9"), (url_for("projetos"), "0.8"), (url_for("contato"), "0.5")]
+    paths += [(url_for("sistema", slug=x["slug"]), "0.8") for x in SYSTEMS]
+    paths += [(url_for("projeto", slug=x["slug"]), "0.6") for x in CLIENTS]
+    today = date.today().isoformat()
+    items = "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>" for p, pr in paths)
+    xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>'
+    return Response(xml, mimetype="application/xml")
+
+
+# Eventos enviados pelo navegador e repassados à API de Conversões da Meta (servidor),
+# com o mesmo event_id do Pixel para a Meta não contar duas vezes.
+CAPI_EVENTS = {"Contact", "Lead", "ViewContent"}
+
+
+def _send_capi(payload):
+    try:
+        req = Request(
+            f"https://graph.facebook.com/v21.0/{TRACKING['meta_pixel_id']}/events?access_token={META_CAPI_TOKEN}",
+            data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        urlopen(req, timeout=8).read()
+    except Exception:
+        app.logger.exception("Falha ao enviar evento para a API de Conversões da Meta")
+
+
+@app.route("/api/evento", methods=["POST"])
+def evento():
+    if not (META_CAPI_TOKEN and TRACKING["meta_pixel_id"]):
+        return jsonify(ok=False), 204
+    data = request.get_json(silent=True, force=True) or {}
+    name = data.get("event_name")
+    event_id = str(data.get("event_id", ""))[:64]
+    if name not in CAPI_EVENTS or not event_id:
+        return jsonify(ok=False), 400
+    user = {
+        "client_ip_address": (request.headers.get("X-Forwarded-For") or request.remote_addr or "").split(",")[0].strip(),
+        "client_user_agent": request.headers.get("User-Agent", ""),
+    }
+    for cookie in ("fbp", "fbc"):
+        if request.cookies.get("_" + cookie):
+            user[cookie] = request.cookies["_" + cookie]
+    source = str(data.get("url", ""))[:500]
+    if not source.startswith(SITE_URL):
+        source = SITE_URL + "/"
+    payload = {"data": [{
+        "event_name": name, "event_time": int(time.time()), "event_id": event_id,
+        "action_source": "website", "event_source_url": source, "user_data": user,
+        "custom_data": {"content_name": str(data.get("label", ""))[:100]},
+    }]}
+    if META_TEST_EVENT_CODE:
+        payload["test_event_code"] = META_TEST_EVENT_CODE
+    threading.Thread(target=_send_capi, args=(payload,), daemon=True).start()
+    return jsonify(ok=True)
+
+
 @app.route("/projetos/<slug>")
 def projeto(slug):
     project_data = next((item for item in ALL_PROJECTS if item["slug"] == slug), None)
     if not project_data:
-        return "Projeto não encontrado", 404
+        abort(404)
     project_whatsapp = whatsapp_url(
         f"Olá! Vi o projeto {project_data['name']} no site da Liviz Software e gostaria de conversar sobre uma solução para o meu negócio."
     )
@@ -198,6 +316,11 @@ def contato():
                     status = "error"
 
     return render_template("contato.html", status=status, form_data=form_data)
+
+
+@app.errorhandler(404)
+def not_found(_e):
+    return render_template("404.html"), 404
 
 
 if __name__ == "__main__":

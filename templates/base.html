@@ -4,7 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{% block title %}Liviz Software{% endblock %}</title>
-  <meta name="description" content="Liviz Software — sistemas sob medida, automações e tecnologia que simplifica negócios.">
+  <meta name="description" content="{% block description %}Sistemas prontos por segmento e sob medida: cardápio digital com pedido no WhatsApp, gestão para clínicas, oficinas, imobiliárias e mais. Liviz Software.{% endblock %}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Liviz Software">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:image" content="{% block og_image %}{{ site_url }}{{ url_for('static', filename='img/logo.png') }}{% endblock %}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% if tracking.google_site_verification %}<meta name="google-site-verification" content="{{ tracking.google_site_verification }}">{% endif %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org", "@type": "Organization", "name": "Liviz Software",
+    "url": site_url, "logo": site_url ~ url_for('static', filename='img/logo.png'), "email": contact_email,
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-92720-6740", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"},
+    "sameAs": ["https://www.instagram.com/livizsoftware/", "https://www.tiktok.com/@livizsoftware"]
+  }|tojson }}</script>
+  {% block head_extra %}{% endblock %}
+  {% if tracking.gtm_id %}
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',{{ tracking.gtm_id|tojson }});</script>
+  {% endif %}
+  {% if tracking.ga4_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ tracking.ga4_id }}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',{{ tracking.ga4_id|tojson }});</script>
+  {% endif %}
+  {% if tracking.meta_pixel_id %}
+  <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',{{ tracking.meta_pixel_id|tojson }});fbq('track','PageView');</script>
+  {% endif %}
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,9 +45,10 @@
       document.documentElement.classList.add('intro-on');
     }
   </script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='7') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='8') }}">
 </head>
 <body>
+  {% if tracking.gtm_id %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ tracking.gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
   <div class="intro" aria-hidden="true">
     <div class="intro-glow"></div>
     <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
@@ -62,5 +90,34 @@
     </div>
     <small>© 2026 Liviz Software. Todos os direitos reservados.</small>
   </footer>
+
+  <script>
+  /* Mensuração de conversões: clique no WhatsApp, abertura de demonstração e formulário enviado.
+     Cada evento vai para o GTM (dataLayer), GA4 e Pixel da Meta, e pelo servidor para a API de Conversões. */
+  (()=>{
+    const capi = {{ capi_on|tojson }};
+    function track(kind, label){
+      const map = {whatsapp:['generate_lead','Contact'], demo:['view_demo','ViewContent'], form:['form_submit','Lead']}[kind];
+      if(!map) return;
+      const id = kind + '-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+      const info = {origem: label || '', pagina: location.pathname};
+      window.dataLayer = window.dataLayer || [];
+      dataLayer.push(Object.assign({event: map[0], event_id: id}, info));
+      if(window.gtag) gtag('event', map[0], Object.assign({method: kind}, info));
+      if(window.fbq) fbq('track', map[1], {content_name: label || ''}, {eventID: id});
+      if(capi){
+        const body = JSON.stringify({event_name: map[1], event_id: id, url: location.href, label: label || ''});
+        try{ navigator.sendBeacon('/api/evento', new Blob([body], {type:'application/json'})); }catch(e){}
+      }
+    }
+    window.livizTrack = track;
+    document.addEventListener('click', e=>{
+      const a = e.target.closest('a[href]'); if(!a) return;
+      const label = a.dataset.track || a.getAttribute('aria-label') || a.textContent.trim().slice(0,80);
+      if(/wa\.me\/|api\.whatsapp\.com/.test(a.href)) track('whatsapp', label);
+      else if(a.classList.contains('sys-demo') || /gestao\.livizsoftware\.com\.br/.test(a.href)) track('demo', label);
+    }, {capture:true});
+  })();
+  </script>
 </body>
 </html>

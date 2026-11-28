@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Contato | Liviz Software{% endblock %}
+{% block description %}Fale com a Liviz Software pelo WhatsApp ou formulário e conte o que sua empresa precisa organizar ou automatizar.{% endblock %}
 {% block content %}
 <section class="page contact-page-head">
   <label>CONTATO</label>
@@ -27,6 +28,7 @@
     <div class="contact-line"><small>E-MAIL</small><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></div>
   </div>
 </section>
+{% if status == 'success' %}<script>window.addEventListener('load',()=>window.livizTrack&&livizTrack('form','Formulário de contato'))</script>{% endif %}
 <script>
   const form = document.getElementById('contact-form');
   form?.addEventListener('submit', () => {

@@ -1,0 +1,110 @@
+{
+  "_info": "Texto das páginas por segmento (/sistemas/<slug>), escrito pelo problema que o sistema resolve. A chave é o 'num' de sistemas.json. Segmentos sem entrada aqui usam um texto padrão montado a partir de sistemas.json.",
+  "03": {
+    "seo_title": "Sistema para Hamburgueria com cardápio digital e pedido no WhatsApp",
+    "seo_description": "Cardápio digital para hamburgueria com pedido direto no WhatsApp, comanda impressa sozinha e taxa de entrega calculada pelo endereço. Veja a demonstração.",
+    "headline": "Sexta à noite, 40 pedidos no WhatsApp e nenhum errado.",
+    "intro": "O cliente monta o lanche no cardápio digital, escolhe os adicionais e manda o pedido pronto para o seu WhatsApp. O pedido vira comanda sozinho e a taxa de entrega já sai calculada pelo endereço.",
+    "dores": [
+      [
+        "Pedido anotado errado",
+        "O cliente escolhe lanche, ponto e adicionais no cardápio. Ninguém precisa digitar nada de novo."
+      ],
+      [
+        "Conta de taxa no meio do pico",
+        "A taxa de entrega sai calculada pela distância antes do pedido chegar."
+      ],
+      [
+        "Comanda escrita à mão",
+        "O pedido imprime direto na impressora térmica, até pelo celular."
+      ],
+      [
+        "Fim de noite sem saber quanto vendeu",
+        "O fechamento do dia mostra os pedidos e o faturamento da noite."
+      ]
+    ],
+    "cliente": "brisa-burguers"
+  },
+  "04": {
+    "seo_title": "Sistema para Pizzaria com cardápio digital e montagem de pizza",
+    "seo_description": "Cardápio digital para pizzaria: o cliente monta a pizza meio a meio, escolhe borda e manda o pedido no WhatsApp. Comanda, entregas e fechamento do dia.",
+    "headline": "Meio calabresa, meio frango com catupiry, borda de cheddar. Sem ninguém anotar.",
+    "intro": "O cliente monta a pizza no cardápio digital (sabores, meio a meio, borda e tamanho) e o pedido chega certo no seu WhatsApp, com o preço calculado e a taxa de entrega pelo endereço.",
+    "dores": [
+      [
+        "Meio a meio com preço errado",
+        "O cardápio calcula o valor de cada combinação de sabores, borda e tamanho."
+      ],
+      [
+        "Telefone e WhatsApp ao mesmo tempo",
+        "O pedido chega organizado na central de pedidos, na ordem em que entrou."
+      ],
+      [
+        "Comanda ilegível no forno",
+        "Comanda impressa na impressora Bluetooth, direto do celular."
+      ],
+      [
+        "Entregador sem saber a taxa",
+        "Taxa de entrega por distância, já somada no pedido."
+      ]
+    ],
+    "cliente": "brumas-pizzaria"
+  },
+  "05": {
+    "seo_title": "Sistema para Restaurante e Marmitaria com pedidos pelo WhatsApp",
+    "seo_description": "Sistema para restaurante e marmitaria: cardápio do dia, pedidos do WhatsApp organizados em comanda, entregas por bairro e fechamento do caixa.",
+    "headline": "Meio-dia, fila de marmitex no WhatsApp e tudo saindo na ordem.",
+    "intro": "Os pedidos do WhatsApp e do balcão viram comanda organizada. O cliente monta a marmitex pelo cardápio do dia e você fecha o caixa sabendo quanto vendeu.",
+    "dores": [
+      [
+        "Cardápio do dia mandado à mão",
+        "Atualize o cardápio do dia uma vez e o cliente já vê o que tem."
+      ],
+      [
+        "Pedidos perdidos no meio das conversas",
+        "Cada pedido vira uma comanda, na ordem de chegada."
+      ],
+      [
+        "Marmitex montada por mensagem",
+        "O cliente escolhe os itens da marmitex no cardápio, sem vai e volta no chat."
+      ],
+      [
+        "Estoque e caixa no caderno",
+        "Estoque e fechamento diário no mesmo sistema."
+      ]
+    ],
+    "cliente": "ohana-restaurantes"
+  },
+  "06": {
+    "seo_title": "Sistema para Açaíteria com cardápio digital e montagem do copo",
+    "seo_description": "Cardápio digital para açaíteria: o cliente monta o copo com tamanho e complementos e o pedido chega pronto, com central de pedidos, comanda e entregas.",
+    "headline": "Copo de 500 ml, três complementos, leite em pó por cima. Pedido certo na primeira.",
+    "intro": "O cliente monta o açaí no cardápio digital, escolhendo tamanho e complementos, e o pedido chega pronto no seu WhatsApp com o valor certo.",
+    "dores": [
+      [
+        "Lista de complementos digitada no chat",
+        "Os complementos ficam no cardápio, com preço e limite por copo."
+      ],
+      [
+        "Valor calculado de cabeça",
+        "O cardápio soma tamanho e adicionais sozinho."
+      ],
+      [
+        "Pedido solto no meio das conversas",
+        "Cada pedido entra na central de pedidos e vira comanda."
+      ]
+    ]
+  },
+  "08": {
+    "seo_title": "Sistema para Food Truck com cardápio digital e pedidos",
+    "seo_description": "Sistema para food truck: caixa rápido, cardápio, estoque e agenda de eventos com relatório de cada evento.",
+    "headline": "Evento lotado e a fila andando, sem papelzinho.",
+    "intro": "Caixa rápido para a fila andar, cardápio e estoque sob controle, e no fim de cada evento um relatório com o quanto você vendeu."
+  },
+  "15": {
+    "seo_title": "Sistema para Lava-Rápido e Estética Automotiva",
+    "seo_description": "Sistema para lava rápido e estética automotiva: pátio em tempo real, fila de lavagem, clientes e fidelidade, caixa e financeiro.",
+    "headline": "Pátio cheio e cada carro na fila certa.",
+    "intro": "Você vê o pátio em tempo real e a fila de lavagem em ordem. Clientes e fidelidade para ele voltar, e caixa e financeiro para saber quanto entrou no dia."
+  }
+}

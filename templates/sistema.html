@@ -1,0 +1,75 @@
+{% extends "base.html" %}{% from "_cards.html" import system_card %}
+{% block title %}{{ page.seo_title }} | Liviz Software{% endblock %}
+{% block description %}{{ page.seo_description }}{% endblock %}
+{% block og_image %}{{ site_url }}{{ url_for('static', filename=system.image) }}{% endblock %}
+{% block head_extra %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "SoftwareApplication", "name": system.full, "applicationCategory": "BusinessApplication",
+       "operatingSystem": "Web, Android, iOS", "description": page.seo_description, "url": canonical_url,
+       "image": site_url ~ url_for('static', filename=system.image),
+       "publisher": {"@type": "Organization", "name": "Liviz Software", "url": site_url}},
+      {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Início", "item": site_url ~ "/"},
+        {"@type": "ListItem", "position": 2, "name": "Sistemas", "item": site_url ~ url_for('sistemas')},
+        {"@type": "ListItem", "position": 3, "name": system.title, "item": canonical_url}]}
+    ]
+  }|tojson }}</script>
+{% endblock %}
+{% block content %}
+<section class="project project-detail">
+  <a class="project-back" href="{{ url_for('sistemas') }}">← Todos os sistemas prontos</a>
+  <div class="project-detail-hero">
+    <div class="project-detail-copy">
+      <label>{{ system.full|upper }}</label>
+      <h1 class="seg-headline">{{ page.headline }}</h1>
+      <p class="lead">{{ page.intro }}</p>
+      <div class="project-cta">
+        <a class="btn" href="{{ system_whatsapp }}" target="_blank" rel="noopener" data-track="Página {{ system.title }}">Quero este sistema</a>
+        {% if system.has_demo %}<a class="btn ghost sys-demo" href="{{ system.link }}" target="_blank" rel="noopener" data-track="Demo {{ system.title }}">Ver demonstração ↗</a>{% endif %}
+      </div>
+    </div>
+    <div class="seg-image"><img src="{{ url_for('static', filename=system.image) }}" alt="{{ system.full }}"></div>
+  </div>
+
+  {% if page.dores %}
+  <div class="seg-pains">
+    <label>O QUE MUDA NA SUA ROTINA</label>
+    <div class="grid two">{% for d in page.dores %}<article><h3>{{ d[0] }}</h3><p>{{ d[1] }}</p></article>{% endfor %}</div>
+  </div>
+  {% endif %}
+
+  <div class="panel project-features">
+    <h2>O que vem no sistema</h2>
+    <p>{{ system.text }}</p>
+    <p>Adaptamos à sua marca, aos seus preços e ao seu jeito de trabalhar. Funciona no computador e no celular.</p>
+  </div>
+
+  {% if client %}
+  <div class="panel seg-client">
+    <div>
+      <label>QUEM JÁ USA</label>
+      <h2>{{ client.name }}</h2>
+      <p>{{ client.description }}</p>
+      <a class="btn ghost" href="{{ url_for('projeto', slug=client.slug) }}">Ver o projeto da {{ client.name }} →</a>
+    </div>
+    <div class="project-detail-logo" style="--logo-bg:{{ client.logo_bg }}"><img src="{{ url_for('static', filename=client.logo) }}" alt="{{ client.name }}" loading="lazy"></div>
+  </div>
+  {% endif %}
+</section>
+
+{% if related %}
+<section class="section" style="padding-top:0">
+  <div class="section-head"><div><label>DO MESMO SEGMENTO</label><h2>Outros sistemas prontos.</h2></div><a href="{{ url_for('sistemas') }}">Ver todos →</a></div>
+  <div class="grid three sys-grid">{% for s in related %}{{ system_card(s) }}{% endfor %}</div>
+</section>
+{% endif %}
+
+<section class="banner">
+  <label>VAMOS CONVERSAR?</label>
+  <h2>Quer ver o {{ system.full[0]|lower }}{{ system.full[1:] }} com a cara do seu negócio?</h2>
+  <p>Mande uma mensagem e mostramos como fica com a sua marca e os seus preços.</p>
+  <a class="btn" href="{{ system_whatsapp }}" target="_blank" rel="noopener" data-track="Banner {{ system.title }}">Falar no WhatsApp</a>
+</section>
+{% endblock %}
