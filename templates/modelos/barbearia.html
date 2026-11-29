@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barbearia Fio de Navalha · Modelo de site para barbearias | Liviz Software</title>
+<meta name="description" content="Modelo de site para barbearia: escolha o barbeiro, o dia e um horário livre na agenda; o pedido vai pronto no WhatsApp. Liviz Software.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:title" content="Modelo de site · Barbearia">
+<meta property="og:description" content="Agenda com horários livres e ocupados. Modelo de site da Liviz Software.">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename=modelo.thumb) }}">
+<meta name="theme-color" content="#163a32">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+{% include "_medicao.html" %}
+<style>
+:root{--garrafa:#163a32;--garrafa2:#1f4d43;--latao:#c99a46;--latao2:#e3bd74;--papel:#f1eee8;--branco:#fff;--tinta:#1b2522;--suave:#5f6b67;--linha:#dcd6cb;--faixa:#b8322e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16.5px/1.6 "Fira Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--latao);outline-offset:2px}
+h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:4px;padding:14px 22px;font:600 16px "Fira Sans",sans-serif;cursor:pointer;text-decoration:none;background:var(--latao);color:var(--garrafa)}
+.btn:hover{background:var(--latao2)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.poste{height:8px;background:repeating-linear-gradient(-45deg,var(--faixa) 0 10px,#fff 10px 20px,#1f4d8a 20px 30px,#fff 30px 40px)}
+/* hero */
+.hero{background:var(--garrafa);color:#e9efe9;padding-bottom:70px}
+.top .wrap{display:flex;align-items:center;gap:18px;height:76px}
+.marca{text-decoration:none;font:800 22px Bitter,serif;color:#fff;display:flex;align-items:center;gap:10px}
+.marca span{font:500 12px "Fira Sans",sans-serif;color:var(--latao2);display:block;letter-spacing:.08em;margin-top:-2px}
+.top nav{margin-left:auto;display:flex;gap:4px}.top nav a{text-decoration:none;padding:8px 12px;color:#bcd0c7}.top nav a:hover{color:#fff}
+.hero .grade{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start;padding-top:40px}
+.hero h1{font-size:clamp(46px,6.2vw,84px);color:#fff}
+.hero p.lead{color:#bcd0c7;font-size:18.5px;max-width:460px;margin:20px 0 0}
+.livre{margin-top:30px;display:inline-flex;align-items:center;gap:12px;border:1.5px solid #2f6357;border-radius:6px;padding:12px 16px}
+.livre i{width:10px;height:10px;border-radius:50%;background:#6fd39a;box-shadow:0 0 0 4px #6fd39a33}
+.livre b{color:#fff}
+/* agenda */
+.agenda{background:var(--branco);color:var(--tinta);border-radius:8px;padding:24px;box-shadow:0 30px 60px -30px #000}
+.agenda h2{font-size:26px}
+.passo{margin-top:18px}.passo>span{display:block;font-weight:600;font-size:14px;color:var(--suave);margin-bottom:8px}
+.barbeiros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.barbeiros button{display:flex;align-items:center;gap:10px;border:1.5px solid var(--linha);background:#fff;border-radius:6px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.barbeiros button small{display:block;color:var(--suave);font-size:12.5px;line-height:1.3}
+.barbeiros button.on{border-color:var(--garrafa);box-shadow:inset 0 0 0 1.5px var(--garrafa);background:#f3f7f5}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 14px Bitter,serif;color:#fff}
+.dias{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.dias button{border:1.5px solid var(--linha);background:#fff;border-radius:6px;padding:8px 4px;cursor:pointer;font:500 13px "Fira Sans",sans-serif;color:var(--suave);line-height:1.2}
+.dias button b{display:block;font:700 19px Bitter,serif;color:var(--tinta)}
+.dias button.on{background:var(--garrafa);border-color:var(--garrafa);color:#bcd0c7}.dias button.on b{color:#fff}
+.horas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.horas button{border:1.5px solid var(--linha);background:#fff;border-radius:6px;padding:9px 0;font:600 14.5px "Fira Sans",sans-serif;cursor:pointer;color:var(--tinta);font-variant-numeric:tabular-nums}
+.horas button:disabled{background:repeating-linear-gradient(-45deg,#f3f0ea 0 6px,#ebe6dc 6px 12px);color:#aaa49a;text-decoration:line-through;cursor:not-allowed;border-color:#ebe6dc}
+.horas button.on{background:var(--latao);border-color:var(--latao);color:var(--garrafa)}
+.legenda{display:flex;gap:16px;font-size:13px;color:var(--suave);margin-top:8px}.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1.5px solid var(--linha)}
+.agenda select{width:100%;font:500 15.5px "Fira Sans",sans-serif;padding:11px 12px;border-radius:6px;border:1.5px solid var(--linha);background:#fff;color:var(--tinta)}
+.agenda .btn{width:100%;margin-top:18px;background:var(--garrafa);color:#fff}.agenda .btn:hover{background:var(--garrafa2)}
+.msg{display:none;margin-top:12px;background:#eef6f1;border:1px solid #cfe5d8;border-radius:6px;padding:12px;font-size:14.5px}
+.msg pre{white-space:pre-wrap;font:14.5px/1.5 "Fira Sans",sans-serif;margin:6px 0;background:#fff;padding:10px;border-radius:6px}
+.msg small{color:var(--suave)}
+/* tabela de cortes */
+.sec{padding:80px 0 0}.sec h2{font-size:clamp(36px,4.4vw,58px)}
+.tabela{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.corte{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.corte h3{font-size:21px;font-weight:700}.corte b{font:700 21px Bitter,serif;font-variant-numeric:tabular-nums}
+.corte p{margin:0;color:var(--suave);font-size:14.5px}.corte small{color:var(--suave);font-size:13.5px;text-align:right}
+.clube{margin-top:56px;background:var(--garrafa);color:#e9efe9;border-radius:8px;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.clube h2{color:#fff;font-size:clamp(30px,3.4vw,44px)}.clube p{color:#bcd0c7;margin:10px 0 0}
+.clube .preco{font:800 56px/1 Bitter,serif;color:var(--latao2)}.clube .preco small{font:500 16px "Fira Sans",sans-serif;color:#bcd0c7}
+.endereco{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:28px}
+.endereco h3{font-size:20px;font-weight:700}.endereco p{margin:6px 0 0;color:var(--suave)}
+.rodape{margin-top:90px;padding:40px 0 110px;border-top:1px solid var(--linha);color:var(--suave);font-size:14px;text-align:center}
+@media(max-width:980px){.hero .grade,.clube{grid-template-columns:1fr}.tabela{grid-template-columns:1fr}.endereco{grid-template-columns:1fr}.top nav{display:none}}
+@media(max-width:560px){.wrap{padding:0 16px}.barbeiros{grid-template-columns:1fr}.dias{grid-template-columns:repeat(3,1fr)}.horas{grid-template-columns:repeat(4,1fr)}.agenda{padding:18px}.top .btn{display:none}.clube{padding:26px 20px}}
+</style>
+</head>
+<body>
+<div class="poste" aria-hidden="true"></div>
+<section class="hero" id="agendar">
+  <header class="top"><div class="wrap">
+    <a class="marca" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 24L22 6" stroke="#c99a46" stroke-width="3.4" stroke-linecap="round"/><path d="M19 4l7 7-3 1-5-5z" fill="#e3bd74"/><circle cx="7" cy="23" r="4" fill="none" stroke="#c99a46" stroke-width="2.4"/></svg><div>Fio de Navalha<span>Barbearia desde 2011</span></div></a>
+    <nav><a href="#agendar">Agendar</a><a href="#cortes">Cortes</a><a href="#clube">Clube</a><a href="#endereco">Endereço</a></nav>
+    <a class="btn" href="#agendar">Agendar horário</a>
+  </div></header>
+  <div class="wrap grade">
+    <div>
+      <h1>Seu horário, sem esperar na cadeira.</h1>
+      <p class="lead">Escolha o barbeiro, o dia e um horário que está livre agora. A mensagem vai pronta para o WhatsApp e a gente confirma.</p>
+      <div class="livre"><i aria-hidden="true"></i><span>Próximo horário livre: <b id="prox">hoje</b></span></div>
+    </div>
+    <div class="agenda" aria-live="polite">
+      <h2>Agendar horário</h2>
+      <div class="passo"><span>Barbeiro</span><div class="barbeiros" id="a-barb"></div></div>
+      <div class="passo"><span>Dia</span><div class="dias" id="a-dias"></div></div>
+      <div class="passo"><span>Horário</span><div class="horas" id="a-horas"></div>
+        <div class="legenda"><span><i></i>Livre</span><span><i style="background:repeating-linear-gradient(-45deg,#f3f0ea 0 3px,#ebe6dc 3px 6px)"></i>Ocupado</span></div></div>
+      <div class="passo"><span>Serviço</span><select id="a-serv" aria-label="Serviço"></select></div>
+      <button class="btn" type="button" id="a-ir" disabled>Agendar pelo WhatsApp</button>
+      <div class="msg" id="a-msg"><b>Mensagem que chegaria no WhatsApp da barbearia:</b><pre id="a-txt"></pre><small>Modelo de demonstração: nada foi enviado.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cortes"><div class="wrap">
+  <h2>Cortes e serviços</h2>
+  <div class="tabela" id="tabela"></div>
+  <div class="clube" id="clube">
+    <div><h2>Clube da Navalha</h2><p>Cortes ilimitados no mês, barba com 50% de desconto e prioridade na agenda de sábado.</p></div>
+    <div><div class="preco">R$ 119<small> /mês</small></div><a class="btn" style="margin-top:16px" href="#agendar">Agendar o primeiro corte</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="endereco"><div class="wrap">
+  <h2>Onde estamos</h2>
+  <div class="endereco">
+    <div><h3>Endereço</h3><p>Rua Exemplo, 77 · Centro<br>Jacareí/SP</p></div>
+    <div><h3>Horários</h3><p>Terça a sexta, 9h às 20h<br>Sábado, 8h às 18h</p></div>
+    <div><h3>Pagamento</h3><p>Pix, cartão e dinheiro. Cerveja e café por conta da casa.</p></div>
+  </div>
+</div></section>
+
+<footer class="rodape"><div class="wrap">Barbearia Fio de Navalha é uma barbearia fictícia, criada para demonstrar um modelo de site da Liviz Software. Barbeiros, horários e valores são exemplos.{% include "modelos/_assinatura.html" %}</div></footer>
+
+{% include "modelos/_barra.html" %}
+<script>
+(function(){
+  "use strict";
+  var BARB = [["Diego", "Degradê e navalhado", "#163a32"], ["Caio", "Barba e terapia", "#c99a46"], ["Léo", "Cortes clássicos", "#8a3b34"]];
+  var SERV = [["Corte", "Na tesoura ou na máquina, com lavagem", 45, 40], ["Degradê", "Do zero ao topo, com acabamento na navalha", 50, 45], ["Barba", "Toalha quente, navalha e balm", 40, 30],
+              ["Corte e barba", "O combo completo", 80, 70], ["Pezinho", "Acabamento entre um corte e outro", 15, 15], ["Sobrancelha", "Na navalha ou na pinça", 15, 15],
+              ["Pigmentação", "Disfarça falhas na barba", 35, 25], ["Infantil", "Até 10 anos", 40, 40]];
+  var HORAS = ["09:00", "09:40", "10:20", "11:00", "11:40", "13:30", "14:10", "14:50", "15:30", "16:10", "16:50", "17:30", "18:10", "18:50", "19:30"];
+  var SEM = ["dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."], $ = function(id){ return document.getElementById(id); };
+  var hoje = new Date(), DIAS = [];
+  for (var d = 0; DIAS.length < 6; d++) { var x = new Date(hoje); x.setDate(hoje.getDate() + d); if (x.getDay() !== 0 && x.getDay() !== 1) DIAS.push(x); }
+  var sel = { b: 0, d: 0, h: "" };
+  // ocupação de exemplo, sempre a mesma para o mesmo barbeiro e dia
+  function ocupado(b, d, i){ var n = (b * 31 + DIAS[d].getDate() * 7 + i * 13) % 10; return n < (DIAS[d].getDay() === 6 ? 7 : 5); }
+  function passou(d, h){ if (d !== 0 || DIAS[0].toDateString() !== hoje.toDateString()) return false; var p = h.split(":"); return +p[0] * 60 + +p[1] <= hoje.getHours() * 60 + hoje.getMinutes() + 30; }
+  BARB.forEach(function(b, i){ var el = document.createElement("button"); el.type = "button";
+    el.innerHTML = '<span class="av" style="background:' + b[2] + '">' + b[0][0] + '</span><span><b>' + b[0] + '</b><small>' + b[1] + '</small></span>';
+    el.addEventListener("click", function(){ sel.b = i; sel.h = ""; desenha(); }); $("a-barb").appendChild(el); });
+  DIAS.forEach(function(x, i){ var el = document.createElement("button"); el.type = "button";
+    el.innerHTML = (i === 0 && x.toDateString() === hoje.toDateString() ? "hoje" : SEM[x.getDay()]) + '<b>' + x.getDate() + '</b>';
+    el.addEventListener("click", function(){ sel.d = i; sel.h = ""; desenha(); }); $("a-dias").appendChild(el); });
+  SERV.forEach(function(s){ var o = document.createElement("option"); o.textContent = s[0] + " · R$ " + s[2]; o.value = s[0]; $("a-serv").appendChild(o); });
+  function desenha(){
+    $("a-barb").querySelectorAll("button").forEach(function(e, i){ e.classList.toggle("on", i === sel.b); });
+    $("a-dias").querySelectorAll("button").forEach(function(e, i){ e.classList.toggle("on", i === sel.d); });
+    var hs = $("a-horas"); hs.innerHTML = "";
+    HORAS.forEach(function(h, i){ var el = document.createElement("button"); el.type = "button"; el.textContent = h;
+      el.disabled = ocupado(sel.b, sel.d, i) || passou(sel.d, h);
+      if (el.disabled) el.setAttribute("aria-label", h + " ocupado");
+      el.classList.toggle("on", h === sel.h);
+      el.addEventListener("click", function(){ sel.h = h; desenha(); }); hs.appendChild(el); });
+    $("a-ir").disabled = !sel.h; $("a-msg").style.display = "none";
+  }
+  desenha();
+  // próximo horário livre de qualquer barbeiro
+  (function(){ for (var d = 0; d < DIAS.length; d++) for (var i = 0; i < HORAS.length; i++) for (var b = 0; b < BARB.length; b++)
+    if (!ocupado(b, d, i) && !passou(d, HORAS[i])) { $("prox").textContent = (d === 0 && DIAS[0].toDateString() === hoje.toDateString() ? "hoje" : SEM[DIAS[d].getDay()] + " " + DIAS[d].getDate()) + " às " + HORAS[i] + " com " + BARB[b][0]; return; } })();
+  $("a-ir").addEventListener("click", function(){
+    var x = DIAS[sel.d];
+    $("a-txt").textContent = "Olá! Quero agendar.\n• Barbeiro: " + BARB[sel.b][0] + "\n• Dia: " + SEM[x.getDay()] + " " + x.toLocaleDateString("pt-BR") + " às " + sel.h + "\n• Serviço: " + $("a-serv").value + "\nVim pelo site da Fio de Navalha.";
+    $("a-msg").style.display = "block";
+  });
+  $("tabela").innerHTML = SERV.map(function(s){ return '<div class="corte"><h3>' + s[0] + '</h3><b>R$ ' + s[2] + '</b><p>' + s[1] + '</p><small>' + s[3] + ' min</small></div>'; }).join("");
+})();
+</script>
+</body>
+</html>

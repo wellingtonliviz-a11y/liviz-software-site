@@ -102,12 +102,32 @@ class SiteTest(unittest.TestCase):
         self.assertIn("/modelos-de-site", self.get("/"))              # link "Sites" no menu
 
     def test_modelos_abrem_e_ficam_fora_do_google(self):
-        for slug, txt in [("lancamento-imobiliario", "Escolha o andar."), ("clinica", "Consulta marcada em minutos.")]:
+        for slug, txt in [("lancamento-imobiliario", "Escolha o andar."), ("clinica", "Consulta marcada em minutos."),
+                          ("oficina", "Onde o seu carro está reclamando?"), ("odontologia", "Arraste e veja o sorriso"),
+                          ("pet-shop", "Monte o banho do seu pet"), ("barbearia", "Seu horário, sem esperar na cadeira."),
+                          ("estetica-automotiva", "Passe o dedo e lave.")]:
             html = self.get("/modelos-de-site/" + slug)
             self.assertIn(txt, html)
             self.assertIn('<meta name="robots" content="noindex">', html)   # negócio fictício: não indexar
             self.assertIn("Quero este site", html); self.assertIn("wa.me/", html)
             self.assertIn("dados de exemplo", html)
+        self.assertEqual(len(self.s.SITE_MODELS), 7)
+
+    def test_modelos_tem_a_assinatura_liviz_no_rodape(self):
+        for m in self.s.SITE_MODELS:
+            html = self.get("/modelos-de-site/" + m["slug"])
+            self.assertIn('class="lvz-assina"', html, m["slug"])
+            self.assertIn("Desenvolvido por LIVIZ SOFTWARE", html)
+        self.assertIn("img/liviz-footer-light.webp", self.get("/modelos-de-site/lancamento-imobiliario"))   # fundo escuro: arte clara
+        self.assertIn("img/liviz-footer.webp", self.get("/modelos-de-site/clinica"))
+        for arte in ("liviz-footer.webp", "liviz-footer-light.webp"):
+            self.assertEqual(self.c.get("/static/img/" + arte).status_code, 200)
+
+    def test_modelos_novos_abrem_o_whatsapp_da_liviz(self):
+        for slug in ("oficina", "odontologia", "pet-shop", "barbearia", "estetica-automotiva"):
+            self.assertIn("modelo-" + slug, self.get("/modelos-de-site/" + slug))   # clique medido com o segmento do modelo
+
+    def test_planta_3d_404_e_sitemap_dos_modelos(self):
         self.assertIn("planta3d.js", self.get("/modelos-de-site/lancamento-imobiliario"))
         self.assertIn("Planta3D", self.get("/static/modelos/planta3d.js"))
         self.get("/modelos-de-site/nao-existe", 404)
