@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mirante 24 · Lançamento residencial (modelo de site) | Liviz Software</title>
+<meta name="description" content="Modelo de site para lançamento imobiliário: torre interativa, planta 3D mobiliada de cada andar, tipologias, lazer e agendamento de visita. Liviz Software.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:title" content="Modelo de site · Lançamento imobiliário com torre interativa">
+<meta property="og:description" content="Toque no andar e veja a planta mobiliada em 3D. Modelo de site da Liviz Software.">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename=modelo.thumb) }}">
+<meta name="theme-color" content="#070a16">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% include "_medicao.html" %}
+<style>
+:root{--noite:#070a16;--noite2:#0d1226;--linha:#1f2745;--texto:#eef0f8;--suave:#9aa3c2;--ouro:#e8c48a;--ouro2:#f6dcae;--ok:#7fd8a6;--vendido:#5b6283;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--noite);color:var(--texto);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0;line-height:1.05}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.kick{font:600 11.5px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font:600 15px Inter;cursor:pointer;text-decoration:none;background:var(--ouro);color:#1b1408;transition:transform .15s,background .15s}
+.btn:hover{background:var(--ouro2);transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 1px #ffffff40}.btn.ghost:hover{background:#ffffff10}
+/* topo */
+.top{position:absolute;top:0;left:0;right:0;z-index:20}.top .wrap{display:flex;align-items:center;gap:20px;padding-top:22px}
+.marca{font:600 22px 'Cormorant Garamond',serif;letter-spacing:.06em;text-decoration:none}.marca small{display:block;font:500 10px Inter;letter-spacing:.3em;color:var(--suave);margin-top:-2px}
+.top nav{margin-left:auto;display:flex;gap:4px}.top nav a{text-decoration:none;font-size:14px;color:#cdd2e6;padding:8px 12px;border-radius:999px}.top nav a:hover{background:#ffffff12}
+/* hero com a torre */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(900px 600px at 70% 30%,#1b2550 0,transparent 60%),linear-gradient(180deg,#05070f 0,#0b1130 55%,#141a3a 100%)}
+.ceu{position:absolute;inset:0;pointer-events:none}
+.ceu i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.6;animation:pisca 4s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.15}}
+.lua{position:absolute;top:13%;right:9%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9ea,#e9dcc0 60%,#c8b893);box-shadow:0 0 60px #f6e6c455,0 0 140px #f6e6c422}
+.cidade{position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:30px;align-items:center;min-height:100vh;min-height:100svh;padding-top:90px;padding-bottom:40px}
+.hero h1{font-size:clamp(46px,6.2vw,84px)}.hero h1 em{color:var(--ouro);font-style:italic}
+.hero p.lead{color:#c3c9e0;font-size:18px;max-width:470px;margin:22px 0 28px}
+.dica{display:flex;align-items:center;gap:10px;color:var(--suave);font-size:13.5px;margin-top:26px}.dica b{color:var(--texto);font-weight:600}
+.dica i{width:30px;height:30px;border-radius:50%;border:1px solid #ffffff30;display:grid;place-items:center;font-style:normal;animation:toque 2.4s ease-in-out infinite}
+@keyframes toque{50%{transform:translateY(-4px);border-color:var(--ouro)}}
+.torre-box{position:relative;height:min(86vh,860px)}
+#torre{width:100%;height:100%;display:block;overflow:visible}
+#torre .andar{cursor:pointer}#torre .andar .faixa{fill:transparent;transition:fill .15s}
+#torre .andar:hover .faixa,#torre .andar.on .faixa{fill:#e8c48a2e}
+#torre .andar:hover .borda,#torre .andar.on .borda{stroke:var(--ouro);stroke-width:2}
+#torre .andar .borda{fill:none;stroke:transparent;transition:stroke .15s}
+#torre .jan{transition:fill .3s}#torre .andar:hover .jan,#torre .andar.on .jan{fill:#ffe7b5}
+#torre .andar:focus{outline:none}#torre .andar:focus-visible .borda{stroke:#fff;stroke-width:2}
+.cartao{position:absolute;right:-6px;width:230px;padding:14px 16px;border-radius:14px;background:rgba(10,14,32,.92);border:1px solid #e8c48a55;backdrop-filter:blur(8px);
+  pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .15s,transform .15s;box-shadow:0 18px 40px #0008}
+.cartao.on{opacity:1;transform:none}.cartao small{color:var(--ouro);font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase}
+.cartao h3{font-size:28px;margin:2px 0 2px}.cartao p{margin:0;color:#c3c9e0;font-size:13.5px}.cartao .disp{margin-top:8px;color:var(--ok);font-weight:600;font-size:13px}
+.cartao .disp.zero{color:#f19ba6}
+/* painel da planta */
+.painel{position:fixed;inset:0;z-index:50;display:none;background:rgba(4,6,14,.82);backdrop-filter:blur(6px)}
+.painel.on{display:flex;align-items:center;justify-content:center;padding:18px}
+.pn{position:relative;width:min(1180px,100%);max-height:100%;overflow:auto;border-radius:24px;background:linear-gradient(160deg,#121935,#0a0e1f);border:1px solid #2a3360;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);box-shadow:0 30px 80px #000a}
+.pn-3d{position:relative;padding:22px;min-height:440px;background:radial-gradient(600px 400px at 50% 40%,#1d2650,transparent 70%)}
+.pn-3d svg{width:100%;height:100%;min-height:400px;display:block}
+.pn-nav{position:absolute;left:22px;top:22px;display:flex;gap:8px;z-index:2}
+.pn-nav button,.pn-x{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff2a;background:#0b1026cc;color:#fff;font-size:18px;cursor:pointer}
+.pn-nav button:hover,.pn-x:hover{border-color:var(--ouro)}.pn-nav button:disabled{opacity:.3;cursor:default}
+.pn-x{position:absolute;right:16px;top:16px;z-index:3}
+.pn-info{padding:34px 30px;border-left:1px solid #222a52}
+.pn-info h2{font-size:44px;margin:6px 0 2px}.pn-info .tipo{color:#c3c9e0;font-size:15px}
+.fatos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.fatos div{border:1px solid #273061;border-radius:12px;padding:10px 12px;background:#0b1026}.fatos b{display:block;font:500 26px 'Cormorant Garamond',serif}.fatos span{font-size:12px;color:var(--suave)}
+.preco{font-size:14px;color:var(--suave)}.preco b{font:600 24px 'Cormorant Garamond',serif;color:var(--ouro);margin-left:4px}
+.unid{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.unid button{border:1px solid #2f3a72;background:#0b1026;color:var(--texto);border-radius:10px;padding:8px 12px;font:600 13px Inter;cursor:pointer}
+.unid button small{display:block;font-weight:500;font-size:11px;color:var(--ok)}
+.unid button.vend{opacity:.45;cursor:not-allowed}.unid button.vend small{color:#f19ba6}
+.unid button.sel{border-color:var(--ouro);box-shadow:0 0 0 2px #e8c48a44}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--suave);padding:0 22px 20px}
+/* planta 3D */
+.pl-piso{stroke:#00000022;stroke-width:.6}
+.pl-bx{transform:translateY(-26px);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1) var(--d),opacity .35s ease var(--d)}
+.pl-pronto .pl-bx{transform:none;opacity:1}.pl-sem-anim .pl-bx{transition:none}
+.pl-vidro{fill:#bfe6ff22;stroke:#bfe6ff66;stroke-width:.8}
+.pl-rot{font:600 10.5px Inter;fill:#1b1f2e;text-anchor:middle;paint-order:stroke;stroke:#ffffffd9;stroke-width:3px;stroke-linejoin:round;opacity:0;transition:opacity .4s .9s}
+.pl-pronto .pl-rot{opacity:1}
+@media(prefers-reduced-motion:reduce){.pl-bx,.pl-rot{transition:none}}
+/* seções */
+.sec{padding:96px 0}.sec h2{font-size:clamp(38px,4.6vw,58px);margin:10px 0 14px}.sec p.lead{color:#c3c9e0;max-width:620px;font-size:17px;margin:0}
+.tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.tipo-c{border:1px solid var(--linha);border-radius:var(--r);background:linear-gradient(180deg,#0f1530,#0a0e1f);overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s;text-align:left;color:inherit;font:inherit;padding:0}
+.tipo-c:hover{border-color:#e8c48a66;transform:translateY(-3px)}
+.tipo-c svg{width:100%;height:220px;display:block;background:radial-gradient(400px 200px at 50% 50%,#1a2348,transparent 75%)}
+.tipo-c div{padding:18px 20px 22px}.tipo-c h3{font-size:30px}.tipo-c p{margin:4px 0 10px;color:#c3c9e0;font-size:14.5px}.tipo-c b{color:var(--ouro);font-weight:600;font-size:14px}
+.lazer{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.lazer div{border:1px solid var(--linha);border-radius:16px;padding:20px;background:#0b1026}.lazer svg{width:30px;height:30px;stroke:var(--ouro);fill:none;stroke-width:1.6}
+.lazer h3{font:600 15px Inter;margin:12px 0 4px}.lazer p{margin:0;color:var(--suave);font-size:13.5px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.obra div{margin:18px 0}.obra span{display:flex;justify-content:space-between;font-size:14px;color:#c3c9e0}
+.obra i{display:block;height:6px;border-radius:6px;background:#1c2448;margin-top:8px;overflow:hidden}.obra i b{display:block;height:100%;background:linear-gradient(90deg,#b98d4e,var(--ouro));border-radius:6px}
+.perto{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}.perto li{display:flex;justify-content:space-between;border-bottom:1px solid var(--linha);padding:10px 0;color:#c3c9e0}.perto b{color:var(--texto);font-weight:600}
+.visita{border:1px solid #e8c48a44;border-radius:24px;padding:40px;background:radial-gradient(500px 300px at 100% 0,#2a2347,transparent 70%),#0b1026}
+.visita form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.visita label{display:grid;gap:6px;font-size:13px;color:var(--suave)}
+.visita input,.visita select{font:500 15px Inter;padding:13px 14px;border-radius:12px;border:1px solid #2f3a72;background:#070b1c;color:var(--texto)}
+.visita input:focus,.visita select:focus{outline:none;border-color:var(--ouro)}
+.visita .span2{grid-column:1/-1}.ok-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:#0f2a22;border:1px solid #2f6b55;color:#bff0da}
+body.pn-aberto .lvz-bar{display:none}
+.rodape{padding:50px 0 110px;color:var(--suave);font-size:13.5px;border-top:1px solid var(--linha)}
+@media(max-width:980px){.hero-in{grid-template-columns:1fr;padding-top:100px}.torre-box{height:640px}.cartao{display:none}.pn{grid-template-columns:1fr}.pn-info{border-left:0;border-top:1px solid #222a52;padding:24px 20px}
+  .tipos{grid-template-columns:1fr}.lazer{grid-template-columns:1fr 1fr}.duas{grid-template-columns:1fr}.top nav{display:none}}
+@media(max-width:560px){.wrap{padding-left:16px;padding-right:16px}.hero-in{padding-top:96px}.torre-box{height:min(120vw,620px);margin:0 -8px}.pn-3d{min-height:330px;padding:12px}.pn-3d svg{min-height:300px}.pn-info h2{font-size:36px}
+  .visita{padding:24px 18px}.visita form{grid-template-columns:1fr}.lazer{grid-template-columns:1fr}.painel.on{padding:0}.pn{border-radius:0;min-height:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#">MIRANTE 24<small>RESIDENCIAL</small></a>
+  <nav><a href="#torre-sec">Escolher andar</a><a href="#plantas">Plantas</a><a href="#lazer">Lazer</a><a href="#local">Localização</a><a href="#visita">Agendar visita</a></nav>
+</div></header>
+
+<section class="hero" id="torre-sec">
+  <div class="ceu" id="ceu" aria-hidden="true"><div class="lua"></div></div>
+  <svg class="cidade" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#0a0f24" d="M0 400V250h60v-60h50v90h40v-130h70v120h50v-70h60v110h40V120h80v170h40v-90h60v160h50v-60h70v-80h40v130h60V180h70v140h40v-70h60v110h50V230h70v90h40v-140h80v170h40v-60h50v100z"/>
+    <path fill="#070b1a" d="M0 400V300h90v-40h70v70h80v-50h60v80h90v-60h70v40h100v-70h70v90h90v-40h60v60h90v-80h80v70h70v-40h90v60h80v-50h60v80z"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div>
+      <span class="kick">Lançamento · Jardim Aquarius · São José dos Campos</span>
+      <h1>Escolha o andar.<br><em>Entre no apartamento.</em></h1>
+      <p class="lead">24 andares com vista para a Serra da Mantiqueira. Toque em um andar da torre e veja a planta mobiliada em 3D, as unidades livres e o valor.</p>
+      <a class="btn" href="#visita">Agendar visita ao decorado</a> <a class="btn ghost" href="#plantas">Ver plantas</a>
+      <div class="dica"><i>☝</i><span><b>Toque nos andares da torre</b> para abrir a planta.</span></div>
+    </div>
+    <div class="torre-box">
+      <svg id="torre" viewBox="0 0 420 980" role="group" aria-label="Torre do Mirante 24: escolha um andar"></svg>
+      <div class="cartao" id="cartao" aria-hidden="true"><small id="c-andar"></small><h3 id="c-tipo"></h3><p id="c-res"></p><div class="disp" id="c-disp"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="painel" id="painel" role="dialog" aria-modal="true" aria-labelledby="pn-titulo">
+  <div class="pn">
+    <button class="pn-x" type="button" id="pn-x" aria-label="Fechar">✕</button>
+    <div>
+      <div class="pn-3d">
+        <div class="pn-nav"><button type="button" id="pn-up" aria-label="Andar de cima">↑</button><button type="button" id="pn-down" aria-label="Andar de baixo">↓</button></div>
+        <svg id="pn-svg" role="img" aria-label="Planta mobiliada em 3D"></svg>
+      </div>
+      <div class="legenda" id="pn-leg"></div>
+    </div>
+    <div class="pn-info">
+      <span class="kick" id="pn-andar"></span>
+      <h2 id="pn-titulo"></h2><div class="tipo" id="pn-res"></div>
+      <div class="fatos"><div><b id="pn-area"></b><span>m² privativos</span></div><div><b id="pn-vagas"></b><span>vagas</span></div><div><b id="pn-livres"></b><span>livres no andar</span></div></div>
+      <div class="preco">A partir de<b id="pn-preco"></b></div>
+      <div class="unid" id="pn-unid"></div>
+      <button class="btn" type="button" id="pn-visita">Quero visitar</button>
+      <p style="color:var(--suave);font-size:12.5px;margin:14px 0 0">Planta ilustrativa · valores de exemplo.</p>
+    </div>
+  </div>
+</div>
+
+<section class="sec" id="plantas"><div class="wrap">
+  <span class="kick">Plantas</span><h2>Três jeitos de morar.</h2>
+  <p class="lead">Do primeiro apartamento à cobertura com piscina. Toque na planta para ver em tamanho grande.</p>
+  <div class="tipos" id="tipos"></div>
+</div></section>
+
+<section class="sec" id="lazer" style="padding-top:0"><div class="wrap">
+  <span class="kick">Lazer no rooftop e no térreo</span><h2>O condomínio faz parte da casa.</h2>
+  <div class="lazer">
+    <div><svg viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M6 14V5a2 2 0 0 1 4 0M14 14V5a2 2 0 0 1 4 0M6 9h8"/></svg><h3>Piscina com raia</h3><p>Aquecida, com deck e espreguiçadeiras.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg><h3>Academia</h3><p>Equipada e aberta 24 horas.</p></div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Coworking</h3><p>Salas de reunião e internet dedicada.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6"/></svg><h3>Salão de festas</h3><p>Com espaço gourmet e churrasqueira.</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="4.5" cy="13" r="1.8"/><circle cx="19.5" cy="13" r="1.8"/><path d="M12 12c-3 0-5 3-5 5s2 3 5 3 5-1 5-3-2-5-5-5z"/></svg><h3>Pet place</h3><p>Área cercada para os bichos.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M7 21h10"/></svg><h3>Rooftop</h3><p>Mirante com vista para a serra.</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg><h3>Brinquedoteca</h3><p>E playground no térreo.</p></div>
+    <div><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><h3>Portaria 24 h</h3><p>Com acesso por reconhecimento.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="local" style="padding-top:0"><div class="wrap duas">
+  <div>
+    <span class="kick">Localização</span><h2>Perto de tudo, longe do barulho.</h2>
+    <ul class="perto"><li>Parque da cidade<b>4 min</b></li><li>Shopping<b>6 min</b></li><li>Escolas e faculdades<b>8 min</b></li><li>Rodovia Presidente Dutra<b>10 min</b></li></ul>
+  </div>
+  <div class="obra">
+    <span class="kick">Andamento da obra</span><h2>Entrega em dezembro de 2027.</h2>
+    <div><span>Fundação<b>100%</b></span><i><b style="width:100%"></b></i></div>
+    <div><span>Estrutura<b>64%</b></span><i><b style="width:64%"></b></i></div>
+    <div><span>Alvenaria<b>38%</b></span><i><b style="width:38%"></b></i></div>
+    <div><span>Acabamento<b>10%</b></span><i><b style="width:10%"></b></i></div>
+  </div>
+</div></section>
+
+<section class="sec" id="visita" style="padding-top:0"><div class="wrap">
+  <div class="visita">
+    <span class="kick">Decorado aberto todos os dias</span><h2>Agende sua visita.</h2>
+    <form id="f-visita">
+      <label>Nome<input name="nome" required autocomplete="name"></label>
+      <label>WhatsApp<input name="tel" required inputmode="tel" placeholder="(12) 99999-9999"></label>
+      <label>Unidade de interesse<select name="unid" id="f-unid"><option value="">Ainda não sei</option></select></label>
+      <label>Melhor dia<select name="dia"><option>Durante a semana</option><option>Sábado</option><option>Domingo</option></select></label>
+      <div class="span2"><button class="btn" type="submit">Agendar visita</button></div>
+    </form>
+    <div class="ok-msg" id="ok-msg">Pedido de visita registrado. <b>Neste modelo de demonstração</b>, nada é enviado; no site real, o pedido chega no WhatsApp do corretor com a unidade escolhida.</div>
+  </div>
+</div></section>
+
+<footer class="rodape"><div class="wrap">Mirante 24 é um empreendimento fictício, criado para demonstrar um modelo de site da Liviz Software. Imagens e plantas ilustrativas, valores de exemplo.</div></footer>
+
+{% include "modelos/_barra.html" %}
+<script src="{{ url_for('static', filename='modelos/planta3d.js', v='1') }}"></script>
+<script>
+(function(){
+  "use strict";
+  var T = Planta3D.TIPOS, ANDARES = 24, svg = document.getElementById('torre');
+  // ---------- quem é cada andar
+  function tipoDo(n){ return n <= 2 ? null : n <= 14 ? 'A' : n <= 22 ? 'B' : 'C'; }
+  function unidadesDo(n){ var t = tipoDo(n); return t === 'A' ? 4 : t === 'B' ? 2 : t === 'C' ? 1 : 0; }
+  var semente = 24;
+  function rnd(){ semente = (semente * 9301 + 49297) % 233280; return semente / 233280; }
+  var vendidas = {};
+  for (var n = 3; n <= ANDARES; n++) for (var u = 1; u <= unidadesDo(n); u++) vendidas[n + '-' + u] = rnd() < (n > 22 ? 0.5 : 0.55 - n * 0.012);
+  function codigo(n, u){ return n === 24 || n === 23 ? 'Cobertura ' + (n === 24 ? '2401' : '2301') : String(n * 100 + u); }
+  function livres(n){ var c = 0; for (var u = 1; u <= unidadesDo(n); u++) if (!vendidas[n + '-' + u]) c++; return c; }
+
+  // ---------- céu
+  var ceu = document.getElementById('ceu');
+  for (var i = 0; i < 70; i++) { var s = document.createElement('i'); s.style.left = (rnd() * 100) + '%'; s.style.top = (rnd() * 55) + '%'; s.style.animationDelay = (rnd() * 4) + 's'; if (rnd() < .3) { s.style.width = s.style.height = '1px'; } ceu.appendChild(s); }
+
+  // ---------- torre (SVG)
+  var X0 = 112, X1 = 308, H = 31, TOPO = 128, partes = [];
+  partes.push('<defs><linearGradient id="fach" x1="0" x2="1"><stop offset="0" stop-color="#151b3a"/><stop offset=".55" stop-color="#1d2550"/><stop offset="1" stop-color="#101530"/></linearGradient>' +
+    '<linearGradient id="lado" x1="0" x2="1"><stop offset="0" stop-color="#0c1027"/><stop offset="1" stop-color="#090c1e"/></linearGradient>' +
+    '<radialGradient id="brilho" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#e8c48a66"/><stop offset="1" stop-color="#e8c48a00"/></radialGradient></defs>');
+  partes.push('<ellipse cx="210" cy="938" rx="230" ry="40" fill="url(#brilho)"/>');
+  partes.push('<polygon points="' + X1 + ',' + (TOPO - 6) + ' 352,' + (TOPO + 14) + ' 352,914 ' + X1 + ',904" fill="url(#lado)"/>');
+  partes.push('<rect x="' + X0 + '" y="' + (TOPO - 6) + '" width="' + (X1 - X0) + '" height="' + (904 - TOPO + 6) + '" fill="url(#fach)"/>');
+  // coroa do rooftop
+  partes.push('<rect x="140" y="' + (TOPO - 46) + '" width="140" height="40" fill="#141a38"/><rect x="150" y="' + (TOPO - 38) + '" width="120" height="8" fill="#e8c48a" opacity=".5"/>' +
+    '<line x1="210" y1="' + (TOPO - 90) + '" x2="210" y2="' + (TOPO - 46) + '" stroke="#3a4270" stroke-width="2"/><circle cx="210" cy="' + (TOPO - 92) + '" r="3" fill="#ff6b6b"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>');
+  for (var a = ANDARES; a >= 1; a--) {
+    var y = TOPO + (ANDARES - a) * H, t = tipoDo(a), cls = 'andar', jan = '', cols = 8, w = (X1 - X0 - 20) / cols;
+    for (var j = 0; j < cols; j++) {
+      var aceso = rnd() < (t ? 0.55 : 0.9), cor = aceso ? (rnd() < .7 ? '#f2cf8f' : '#cfe0ff') : '#1a2148';
+      jan += '<rect class="jan" x="' + (X0 + 10 + j * w + 2).toFixed(1) + '" y="' + (y + 7) + '" width="' + (w - 4).toFixed(1) + '" height="' + (H - 13) + '" rx="1" fill="' + cor + '" opacity="' + (aceso ? (0.65 + rnd() * .35).toFixed(2) : 1) + '"/>';
+    }
+    var laje = '<line x1="' + (X0 - 6) + '" y1="' + (y + H) + '" x2="' + (X1 + 6) + '" y2="' + (y + H) + '" stroke="#2c3566" stroke-width="2"/>';
+    if (t) partes.push('<g class="' + cls + '" data-n="' + a + '" tabindex="0" role="button" aria-label="' + a + 'º andar, ' + T[t].nome + ', ' + livres(a) + ' unidades livres">' +
+      '<rect class="faixa" x="' + (X0 - 8) + '" y="' + y + '" width="' + (X1 - X0 + 52) + '" height="' + H + '"/>' + jan + laje +
+      '<rect class="borda" x="' + (X0 - 8) + '" y="' + (y + 1) + '" width="' + (X1 - X0 + 16) + '" height="' + (H - 2) + '" rx="3"/>' +
+      '<text x="' + (X0 - 16) + '" y="' + (y + H / 2 + 4) + '" text-anchor="end" font-size="11" fill="#6f78a3" font-family="Inter">' + a + '</text></g>');
+    else partes.push('<g>' + jan + laje + '</g>');
+  }
+  partes.push('<rect x="' + (X0 - 14) + '" y="904" width="' + (X1 - X0 + 28) + '" height="34" fill="#0c1026"/><rect x="180" y="910" width="60" height="28" fill="#f2cf8f" opacity=".8"/>' +
+    '<text x="210" y="962" text-anchor="middle" font-size="11" fill="#6f78a3" font-family="Inter" letter-spacing="3">TÉRREO E LAZER</text>');
+  svg.innerHTML = partes.join('');
+
+  // ---------- cartão ao passar o mouse
+  var cartao = document.getElementById('cartao'), box = svg.parentNode;
+  function mostra(g){
+    var n = +g.dataset.n, t = T[tipoDo(n)], l = livres(n), r = g.getBoundingClientRect(), b = box.getBoundingClientRect();
+    document.getElementById('c-andar').textContent = n + 'º andar';
+    document.getElementById('c-tipo').textContent = t.nome;
+    document.getElementById('c-res').textContent = t.resumo + ' · ' + t.area + ' m²';
+    var d = document.getElementById('c-disp'); d.textContent = l ? l + ' de ' + unidadesDo(n) + (unidadesDo(n) > 1 ? ' disponíveis' : ' disponível') : 'Andar vendido'; d.classList.toggle('zero', !l);
+    cartao.style.top = Math.max(0, Math.min(b.height - 120, r.top - b.top - 40)) + 'px'; cartao.classList.add('on');
+  }
+  svg.querySelectorAll('.andar').forEach(function(g){
+    g.addEventListener('mouseenter', function(){ mostra(g); });
+    g.addEventListener('mouseleave', function(){ cartao.classList.remove('on'); });
+    g.addEventListener('click', function(){ abre(+g.dataset.n); });
+    g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(+g.dataset.n); } });
+  });
+
+  // ---------- painel com a planta 3D
+  var painel = document.getElementById('painel'), pnSvg = document.getElementById('pn-svg'), atual = 0, unidSel = '';
+  function abre(n){
+    atual = n; unidSel = '';
+    var t = T[tipoDo(n)], l = livres(n);
+    svg.querySelectorAll('.andar').forEach(function(g){ g.classList.toggle('on', +g.dataset.n === n); });
+    document.getElementById('pn-andar').textContent = (n >= 23 ? 'Cobertura · ' : '') + n + 'º andar';
+    document.getElementById('pn-titulo').textContent = t.nome;
+    document.getElementById('pn-res').textContent = t.resumo;
+    document.getElementById('pn-area').textContent = t.area;
+    document.getElementById('pn-vagas').textContent = t.vagas;
+    document.getElementById('pn-livres').textContent = l + '/' + unidadesDo(n);
+    document.getElementById('pn-preco').textContent = t.preco;
+    var un = ''; for (var u = 1; u <= unidadesDo(n); u++) { var v = vendidas[n + '-' + u], c = codigo(n, u);
+      un += '<button type="button" data-u="' + c + '" class="' + (v ? 'vend' : '') + '"' + (v ? ' disabled' : '') + '>' + c + '<small>' + (v ? 'vendida' : 'disponível') + '</small></button>'; }
+    var pu = document.getElementById('pn-unid'); pu.innerHTML = un;
+    pu.querySelectorAll('button:not(.vend)').forEach(function(b){ b.addEventListener('click', function(){ pu.querySelectorAll('button').forEach(function(x){ x.classList.toggle('sel', x === b); }); unidSel = b.dataset.u; document.getElementById('pn-visita').textContent = 'Quero visitar o ' + unidSel; }); });
+    document.getElementById('pn-visita').textContent = l ? 'Quero visitar' : 'Entrar na lista de espera';
+    document.getElementById('pn-leg').innerHTML = t.comodos.map(function(c){ return '<span>■ ' + c[0] + '</span>'; }).join('').replace(/■/g, '<b style="color:var(--ouro)">■</b>');
+    document.getElementById('pn-up').disabled = n >= ANDARES; document.getElementById('pn-down').disabled = n <= 3;
+    painel.classList.add('on'); document.body.style.overflow = 'hidden'; document.body.classList.add('pn-aberto');
+    Planta3D.desenhar(pnSvg, tipoDo(n), { animar: true, escala: 40 });
+    document.getElementById('pn-x').focus();
+  }
+  function fecha(){ painel.classList.remove('on'); document.body.style.overflow = ''; document.body.classList.remove('pn-aberto'); svg.querySelectorAll('.andar.on').forEach(function(g){ g.classList.remove('on'); }); }
+  document.getElementById('pn-x').addEventListener('click', fecha);
+  painel.addEventListener('click', function(e){ if (e.target === painel) fecha(); });
+  document.addEventListener('keydown', function(e){ if (!painel.classList.contains('on')) return; if (e.key === 'Escape') fecha(); if (e.key === 'ArrowUp' && atual < ANDARES) abre(atual + 1); if (e.key === 'ArrowDown' && atual > 3) abre(atual - 1); });
+  document.getElementById('pn-up').addEventListener('click', function(){ if (atual < ANDARES) abre(atual + 1); });
+  document.getElementById('pn-down').addEventListener('click', function(){ if (atual > 3) abre(atual - 1); });
+  document.getElementById('pn-visita').addEventListener('click', function(){
+    var sel = document.getElementById('f-unid'); if (unidSel) { if (![].some.call(sel.options, function(o){ return o.value === unidSel; })) sel.add(new Option(unidSel, unidSel)); sel.value = unidSel; }
+    fecha(); document.getElementById('visita').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // ---------- cartões das plantas
+  var tipos = document.getElementById('tipos'), primeiro = { A: 3, B: 15, C: 23 };
+  ['A', 'B', 'C'].forEach(function(k){
+    var t = T[k], b = document.createElement('button'); b.type = 'button'; b.className = 'tipo-c';
+    b.innerHTML = '<svg role="img" aria-label="Planta do ' + t.nome + '"></svg><div><h3>' + t.nome + '</h3><p>' + t.resumo + ' · ' + t.area + ' m² · ' + t.vagas + (t.vagas > 1 ? ' vagas' : ' vaga') + '</p><b>A partir de ' + t.preco + ' →</b></div>';
+    tipos.appendChild(b); Planta3D.desenhar(b.querySelector('svg'), k, { rotulos: false, escala: 30 });
+    b.addEventListener('click', function(){ var n = primeiro[k]; while (n < ANDARES && !livres(n)) n++; abre(n); });
+  });
+  // unidades livres no formulário
+  var sel = document.getElementById('f-unid');
+  for (var n2 = 3; n2 <= ANDARES; n2++) for (var u2 = 1; u2 <= unidadesDo(n2); u2++) if (!vendidas[n2 + '-' + u2]) sel.add(new Option(codigo(n2, u2) + ' · ' + T[tipoDo(n2)].nome, codigo(n2, u2)));
+  document.getElementById('f-visita').addEventListener('submit', function(e){ e.preventDefault(); document.getElementById('ok-msg').style.display = 'block'; this.reset(); });
+})();
+</script>
+</body>
+</html>

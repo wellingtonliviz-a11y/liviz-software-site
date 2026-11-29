@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clínica Alvorada · Modelo de site para clínicas | Liviz Software</title>
+<meta name="description" content="Modelo de site para clínicas e consultórios: especialidades, corpo clínico, verificador de convênio e agendamento pelo WhatsApp. Liviz Software.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:title" content="Modelo de site · Clínica e consultório">
+<meta property="og:description" content="Verificador de convênio e agendamento pelo WhatsApp em três toques. Modelo de site da Liviz Software.">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename=modelo.thumb) }}">
+<meta name="theme-color" content="#0f4c4a">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% include "_medicao.html" %}
+<style>
+:root{--fundo:#f6f3ee;--papel:#fff;--tinta:#13211f;--suave:#5c6b68;--linha:#e3ddd3;--verde:#0f4c4a;--verde2:#16706b;--menta:#dff1ec;--coral:#e8775a;--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.015em;line-height:1.08;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+.kick{font:600 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--verde2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;font:600 15px Inter;cursor:pointer;text-decoration:none;background:var(--verde);color:#fff;transition:background .15s,transform .15s}
+.btn:hover{background:var(--verde2);transform:translateY(-1px)}.btn.claro{background:var(--papel);color:var(--verde);box-shadow:inset 0 0 0 1.5px var(--verde)}.btn.wa{background:#1fa855}.btn.wa:hover{background:#178f47}
+/* topo */
+.top{position:sticky;top:0;z-index:30;background:#f6f3eedd;backdrop-filter:blur(10px);border-bottom:1px solid #00000010}
+.top .wrap{display:flex;align-items:center;gap:18px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px Fraunces,serif}.logo svg{flex:none}
+.logo small{display:block;font:500 10.5px Inter;letter-spacing:.14em;color:var(--suave);text-transform:uppercase;margin-top:-3px}
+.top nav{margin-left:auto;display:flex;gap:2px}.top nav a{text-decoration:none;font-size:14.5px;color:#2b3a37;padding:8px 12px;border-radius:999px}.top nav a:hover{background:#0f4c4a12}
+/* hero */
+.hero{padding:56px 0 70px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-180px;top:-160px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#cfe9e2,transparent 68%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(42px,5.4vw,70px)}.hero h1 em{font-style:italic;color:var(--verde2)}
+.hero p.lead{color:var(--suave);font-size:18px;max-width:520px;margin:20px 0 26px}
+.ecg{width:100%;max-width:420px;height:46px;margin-top:28px;display:block}
+.ecg path{fill:none;stroke:var(--coral);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:ecg 3.2s ease-in-out infinite}
+@keyframes ecg{60%,100%{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}}
+.selos{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;color:var(--suave);font-size:14px}.selos b{display:block;font:600 26px Fraunces,serif;color:var(--tinta)}
+/* agendamento */
+.agenda{background:var(--papel);border-radius:26px;padding:26px;box-shadow:0 30px 70px -30px #0f4c4a55,0 0 0 1px #0000000a;position:relative}
+.agenda h2{font-size:28px;margin-bottom:4px}.agenda>p{margin:0 0 16px;color:var(--suave);font-size:14.5px}
+.passo{margin-top:14px}.passo>span{display:block;font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--linha);background:var(--fundo);color:var(--tinta);border-radius:999px;padding:8px 14px;font:500 14px Inter;cursor:pointer;transition:all .15s}
+.chips button:hover{border-color:var(--verde2)}.chips button.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.medicos{display:grid;gap:8px}.medicos button{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--linha);background:var(--papel);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}
+.medicos button.on{border-color:var(--verde);box-shadow:0 0 0 3px #16706b22}.medicos small{display:block;color:var(--suave);font-size:12.5px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 14px Inter;color:#fff;flex:none}
+.agenda .btn{width:100%;margin-top:18px}.agenda .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.msg{display:none;margin-top:14px;padding:14px;border-radius:14px;background:#e9f7ef;border:1px solid #bfe5cd;font-size:14px}
+.msg pre{white-space:pre-wrap;font:14px/1.5 Inter;margin:6px 0 8px;background:#fff;border-radius:10px;padding:10px 12px;border:1px solid #d4ecdd}
+.msg small{color:var(--suave)}
+/* convênios */
+.sec{padding:84px 0}.sec h2{font-size:clamp(34px,4vw,50px);margin:8px 0 12px}.sec p.lead{color:var(--suave);max-width:640px;font-size:17px;margin:0}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--verde);color:#eaf6f3;border-radius:32px;padding:48px}
+.conv .kick{color:#9fe0cf}.conv h2{color:#fff}.conv p.lead{color:#c9e6df}
+.busca{background:#fff;border-radius:20px;padding:20px;color:var(--tinta)}
+.busca input{width:100%;font:500 17px Inter;padding:15px 16px;border-radius:14px;border:1.5px solid var(--linha);background:var(--fundo)}
+.busca input:focus{outline:none;border-color:var(--verde2);background:#fff}
+.res{margin-top:12px;min-height:52px;border-radius:14px;padding:13px 15px;font-size:15px;background:var(--fundo);color:var(--suave)}
+.res.sim{background:#e3f5ea;color:#145a33}.res.nao{background:#fdeee8;color:#8a3a22}.res b{font-weight:700}
+.lista{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.lista span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--menta);color:var(--verde)}
+/* especialidades e equipe */
+.esp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.esp button{border:1px solid var(--linha);background:var(--papel);border-radius:18px;padding:20px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.esp button:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px #0f4c4a66}
+.esp svg{width:34px;height:34px;stroke:var(--verde2);fill:none;stroke-width:1.6}.esp h3{font:600 16px Inter;margin:12px 0 4px}.esp p{margin:0;color:var(--suave);font-size:13.5px}
+.equipe{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.doc{background:var(--papel);border:1px solid var(--linha);border-radius:20px;padding:22px;text-align:center}
+.doc .av{width:76px;height:76px;font-size:24px;margin:0 auto 12px}.doc h3{font-size:21px}.doc p{margin:4px 0 0;color:var(--suave);font-size:13.5px}.doc small{display:block;margin-top:8px;font-size:12px;color:#8a958f}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.passos div{background:var(--papel);border:1px solid var(--linha);border-radius:20px;padding:24px}.passos b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--menta);color:var(--verde);font:600 18px Fraunces,serif}
+.passos h3{font:600 17px Inter;margin:14px 0 6px}.passos p{margin:0;color:var(--suave);font-size:14.5px}
+.info{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:30px}
+.mapa{border-radius:24px;min-height:300px;background:linear-gradient(135deg,#e6efe9,#dce8e2);position:relative;overflow:hidden;border:1px solid var(--linha)}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:52%;top:44%;transform:translate(-50%,-100%);background:var(--coral);color:#fff;font:600 13px Inter;padding:8px 12px;border-radius:12px;box-shadow:0 10px 20px #e8775a55;white-space:nowrap}
+.pin:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--coral)}
+.horas{background:var(--papel);border:1px solid var(--linha);border-radius:24px;padding:26px}
+.horas div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--linha);font-size:15px}.horas div:last-of-type{border:0}
+.faq details{background:var(--papel);border:1px solid var(--linha);border-radius:16px;margin-top:10px;padding:0 20px}
+.faq summary{cursor:pointer;padding:17px 0;font-weight:600;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";float:right;color:var(--verde2);font-size:20px;line-height:1}
+.faq details[open] summary:after{content:"–"}.faq p{margin:0 0 16px;color:var(--suave)}
+.rodape{padding:40px 0 110px;color:var(--suave);font-size:13.5px;border-top:1px solid var(--linha)}
+@media(max-width:980px){.hero .wrap,.conv,.info{grid-template-columns:1fr}.esp,.equipe{grid-template-columns:1fr 1fr}.passos{grid-template-columns:1fr}.top nav{display:none}.conv{padding:32px 22px}}
+@media(max-width:560px){.wrap{padding-left:16px;padding-right:16px}.hero{padding-top:30px}.agenda{padding:20px}.esp{grid-template-columns:1fr 1fr;gap:10px}.esp button{padding:16px}.equipe{grid-template-columns:1fr 1fr;gap:10px}.doc{padding:16px}.doc .av{width:60px;height:60px;font-size:20px}.top .btn{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#0f4c4a"/><path d="M17 9v16M9 17h16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="25" cy="9" r="3.4" fill="#e8775a"/></svg><span>Clínica Alvorada<small>Medicina integrada</small></span></a>
+  <nav><a href="#especialidades">Especialidades</a><a href="#convenios">Convênios</a><a href="#equipe">Corpo clínico</a><a href="#local">Como chegar</a></nav>
+  <a class="btn" href="#agendar">Agendar consulta</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kick">São José dos Campos · seg. a sáb.</span>
+    <h1>Consulta marcada em minutos. <em>Sem fila no telefone.</em></h1>
+    <p class="lead">Escolha a especialidade, o médico e o melhor período. A mensagem chega pronta no nosso WhatsApp e a recepção confirma o horário.</p>
+    <a class="btn" href="#agendar">Agendar agora</a> <a class="btn claro" href="#convenios">Meu convênio é aceito?</a>
+    <svg class="ecg" viewBox="0 0 420 46" aria-hidden="true"><path d="M0 26h120l10-14 12 30 14-40 12 36 8-12h70l8-8 8 8h158"/></svg>
+    <div class="selos"><span><b>12</b>especialidades</span><span><b>18</b>convênios</span><span><b>Exames</b>no mesmo lugar</span></div>
+  </div>
+  <div class="agenda" id="agendar">
+    <h2>Agendar consulta</h2><p>Três toques e a mensagem vai pronta para o WhatsApp.</p>
+    <div class="passo"><span>1. Especialidade</span><div class="chips" id="c-esp"></div></div>
+    <div class="passo"><span>2. Médico</span><div class="medicos" id="c-med"><small style="color:var(--suave)">Escolha a especialidade primeiro.</small></div></div>
+    <div class="passo"><span>3. Melhor período</span><div class="chips" id="c-per"></div></div>
+    <button class="btn wa" type="button" id="c-ir" disabled>Agendar pelo WhatsApp</button>
+    <div class="msg" id="c-msg"><b>Mensagem que chegaria no WhatsApp da clínica:</b><pre id="c-txt"></pre><small>Modelo de demonstração: nada foi enviado.</small></div>
+  </div>
+</div></section>
+
+<section class="sec" id="convenios" style="padding-top:20px"><div class="wrap">
+  <div class="conv">
+    <div><span class="kick">Convênios</span><h2>Descubra em um segundo se atendemos o seu plano.</h2>
+      <p class="lead">Digite o nome do convênio. Se não atendermos, mostramos o valor da consulta particular.</p></div>
+    <div class="busca">
+      <input id="b-conv" placeholder="Ex.: Unimed, Bradesco, Amil..." autocomplete="off" aria-label="Nome do convênio">
+      <div class="res" id="b-res" aria-live="polite">A resposta aparece aqui.</div>
+      <div class="lista" id="b-lista"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="especialidades" style="padding-top:10px"><div class="wrap">
+  <span class="kick">Especialidades</span><h2>Cuidado completo, do check-up ao especialista.</h2>
+  <p class="lead">Toque em uma especialidade para começar o agendamento.</p>
+  <div class="esp" id="g-esp"></div>
+</div></section>
+
+<section class="sec" id="equipe" style="padding-top:10px"><div class="wrap">
+  <span class="kick">Corpo clínico</span><h2>Quem vai cuidar de você.</h2>
+  <div class="equipe" id="g-med"></div>
+</div></section>
+
+<section class="sec" style="padding-top:10px"><div class="wrap">
+  <span class="kick">Como funciona</span><h2>Do agendamento ao resultado.</h2>
+  <div class="passos">
+    <div><b>1</b><h3>Você agenda pelo site</h3><p>Escolhe especialidade, médico e período. A mensagem vai pronta para o WhatsApp.</p></div>
+    <div><b>2</b><h3>A recepção confirma</h3><p>Respondemos com o horário e lembramos você na véspera.</p></div>
+    <div><b>3</b><h3>Consulta e exames aqui</h3><p>Exames de rotina no mesmo endereço, sem precisar ir a outro lugar.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="local" style="padding-top:10px"><div class="wrap">
+  <span class="kick">Como chegar</span><h2>Fácil de chegar, fácil de estacionar.</h2>
+  <div class="info">
+    <div class="mapa" aria-label="Mapa ilustrativo">
+      <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-20 90 C150 80 260 140 620 120"/><path d="M180 -20 L230 340"/><path d="M-20 240 L620 210"/><path d="M420 -20 C400 120 460 220 440 340"/></g><g fill="#c9ddd2"><rect x="40" y="130" width="110" height="70" rx="10"/><rect x="260" y="20" width="120" height="70" rx="10"/><rect x="480" y="140" width="90" height="50" rx="10"/><circle cx="90" cy="40" r="26" fill="#bcd8c4"/></g></svg>
+      <div class="pin">Clínica Alvorada</div>
+    </div>
+    <div class="horas"><h3 style="font-size:24px;margin-bottom:8px">Horários</h3>
+      <div><span>Segunda a sexta</span><b>7h às 20h</b></div><div><span>Sábado</span><b>7h às 13h</b></div><div><span>Coleta de exames</span><b>7h às 11h</b></div>
+      <p style="color:var(--suave);font-size:14px;margin:12px 0 0">Avenida Exemplo, 1000 · Centro · estacionamento próprio e acesso para cadeira de rodas.</p></div>
+  </div>
+</div></section>
+
+<section class="sec faq" style="padding-top:10px"><div class="wrap">
+  <span class="kick">Dúvidas frequentes</span><h2>Antes da sua consulta.</h2>
+  <details><summary>Preciso levar algum documento?</summary><p>Documento com foto e a carteirinha do convênio. Se tiver exames anteriores, traga também.</p></details>
+  <details><summary>Com quanto tempo de antecedência chego?</summary><p>15 minutos antes, para o cadastro na recepção.</p></details>
+  <details><summary>Posso remarcar pelo WhatsApp?</summary><p>Pode. Avise com 24 horas de antecedência para liberarmos o horário para outro paciente.</p></details>
+</div></section>
+
+<footer class="rodape"><div class="wrap">Clínica Alvorada é uma clínica fictícia, criada para demonstrar um modelo de site da Liviz Software. Nomes, médicos, endereço, convênios e valores são exemplos.</div></footer>
+
+{% include "modelos/_barra.html" %}
+<script>
+(function(){
+  "use strict";
+  var ESP = [
+    ["Clínica geral", "Check-up e acompanhamento", '<path d="M4 12h4l2-5 4 10 2-5h4"/>'],
+    ["Cardiologia", "Coração e pressão", '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'],
+    ["Pediatria", "Do bebê ao adolescente", '<circle cx="12" cy="8" r="3.5"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>'],
+    ["Ginecologia", "Saúde da mulher", '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>'],
+    ["Dermatologia", "Pele, cabelo e unhas", '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>'],
+    ["Ortopedia", "Ossos e articulações", '<path d="M8 4a2 2 0 1 0 0 4l8 8a2 2 0 1 0 4 0 2 2 0 1 0 0-4L12 4a2 2 0 1 0-4 0z"/>'],
+    ["Endocrinologia", "Tireoide, diabetes e hormônios", '<path d="M12 3v18M7 8c0-2 2-3 5-3s5 1 5 3-2 3-5 3-5 1-5 3 2 3 5 3 5-1 5-3"/>'],
+    ["Psicologia", "Terapia e acolhimento", '<path d="M9 21v-4a6 6 0 1 1 6-6c0 2-1 3-2 4v6"/>']];
+  var COR = ["#0f4c4a", "#16706b", "#e8775a", "#6b5ca5", "#c08a3e", "#3d6f9c", "#8b4f6b", "#4f7a3a"];
+  var MED = [
+    ["Dra. Helena Prado", "Clínica geral", "seg., qua. e sex."], ["Dr. Rafael Moura", "Cardiologia", "ter. e qui."],
+    ["Dra. Beatriz Lemos", "Pediatria", "seg. a sex."], ["Dra. Carolina Reis", "Ginecologia", "ter., qui. e sáb."],
+    ["Dr. André Valente", "Dermatologia", "seg. e qua."], ["Dr. Paulo Siqueira", "Ortopedia", "ter. e sex."],
+    ["Dra. Marina Costa", "Endocrinologia", "qua. e sex."], ["Dra. Lívia Ramos", "Psicologia", "seg. a sáb."],
+    ["Dr. Tiago Nunes", "Clínica geral", "ter., qui. e sáb."]];
+  var CONV = ["Unimed", "Bradesco Saúde", "SulAmérica", "Amil", "Porto Saúde", "Notre Dame Intermédica", "Hapvida", "Cassi", "Prevent Senior", "Golden Cross", "Mediservice", "Allianz Saúde", "São Francisco Saúde", "Care Plus", "Omint", "Postal Saúde", "Saúde Caixa", "Geap"];
+  function ini(n){ return n.replace(/^Dr[a]?\. /, "").split(" ").map(function(p){ return p[0]; }).slice(0, 2).join(""); }
+  function semAcento(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
+  var sel = { esp: "", med: "", per: "" };
+
+  // passo 1: especialidades
+  var cEsp = document.getElementById("c-esp");
+  ESP.forEach(function(e){ var b = document.createElement("button"); b.type = "button"; b.textContent = e[0]; b.dataset.v = e[0]; cEsp.appendChild(b); });
+  function escolheEsp(v){
+    sel.esp = v; sel.med = "";
+    cEsp.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.v === v); });
+    var cMed = document.getElementById("c-med"); cMed.innerHTML = "";
+    MED.filter(function(m){ return m[1] === v; }).forEach(function(m){
+      var i = MED.indexOf(m), b = document.createElement("button"); b.type = "button"; b.dataset.v = m[0];
+      b.innerHTML = '<span class="av" style="background:' + COR[i % COR.length] + '">' + ini(m[0]) + '</span><span><b>' + m[0] + '</b><small>Atende ' + m[2] + '</small></span>';
+      b.addEventListener("click", function(){ sel.med = m[0]; cMed.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); }); pronto(); });
+      cMed.appendChild(b);
+    });
+    var unico = cMed.querySelectorAll("button"); if (unico.length === 1) unico[0].click();
+    pronto();
+  }
+  cEsp.addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) escolheEsp(b.dataset.v); });
+  // passo 3: período
+  var cPer = document.getElementById("c-per");
+  ["Manhã", "Tarde", "Noite", "Sábado"].forEach(function(p){ var b = document.createElement("button"); b.type = "button"; b.textContent = p; b.dataset.v = p; cPer.appendChild(b); });
+  cPer.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; sel.per = b.dataset.v; cPer.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); }); pronto(); });
+  var ir = document.getElementById("c-ir");
+  function pronto(){ ir.disabled = !(sel.esp && sel.med && sel.per); document.getElementById("c-msg").style.display = "none"; }
+  ir.addEventListener("click", function(){
+    document.getElementById("c-txt").textContent = "Olá! Gostaria de agendar uma consulta.\n• Especialidade: " + sel.esp + "\n• Médico(a): " + sel.med + "\n• Período: " + sel.per + "\nVim pelo site da Clínica Alvorada.";
+    document.getElementById("c-msg").style.display = "block";
+  });
+
+  // convênios
+  var lista = document.getElementById("b-lista"); lista.innerHTML = CONV.map(function(c){ return "<span>" + c + "</span>"; }).join("");
+  var res = document.getElementById("b-res");
+  document.getElementById("b-conv").addEventListener("input", function(){
+    var q = semAcento(this.value);
+    res.className = "res";
+    if (q.length < 2) { res.textContent = "A resposta aparece aqui."; return; }
+    var achou = CONV.filter(function(c){ return semAcento(c).indexOf(q) >= 0; });
+    if (achou.length) { res.className = "res sim"; res.innerHTML = "✓ <b>Atendemos " + achou.slice(0, 3).join(", ") + "</b>. É só agendar e trazer a carteirinha."; }
+    else { res.className = "res nao"; res.innerHTML = "Ainda não atendemos esse convênio. <b>Consulta particular a partir de R$ 220</b>, com retorno em 30 dias."; }
+  });
+
+  // grades
+  var gEsp = document.getElementById("g-esp");
+  ESP.forEach(function(e){ var b = document.createElement("button"); b.type = "button";
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + e[2] + '</svg><h3>' + e[0] + '</h3><p>' + e[1] + '</p>';
+    b.addEventListener("click", function(){ escolheEsp(e[0]); document.getElementById("agendar").scrollIntoView({ behavior: "smooth", block: "center" }); });
+    gEsp.appendChild(b); });
+  var gMed = document.getElementById("g-med");
+  MED.slice(0, 8).forEach(function(m, i){ var d = document.createElement("div"); d.className = "doc";
+    d.innerHTML = '<span class="av" style="background:' + COR[i % COR.length] + '">' + ini(m[0]) + '</span><h3>' + m[0] + '</h3><p>' + m[1] + '</p><small>CRM de exemplo · atende ' + m[2] + '</small>';
+    gMed.appendChild(d); });
+})();
+</script>
+</body>
+</html>

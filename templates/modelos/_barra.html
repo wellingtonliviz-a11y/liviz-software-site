@@ -1,0 +1,21 @@
+{#- Barra fixa dos modelos de site: avisa que é demonstração e leva ao WhatsApp da Liviz (o clique vira evento de medição). -#}
+<style>
+.lvz-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;
+  padding:8px 8px 8px 16px;border-radius:999px;background:rgba(8,10,22,.88);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 14px 40px rgba(0,0,0,.45);font:500 13px/1.2 Inter,system-ui,sans-serif;color:#d7dbf0;max-width:calc(100vw - 24px)}
+.lvz-bar b{color:#fff;font-weight:700}.lvz-bar a{color:inherit;text-decoration:none}
+.lvz-bar .lvz-back{opacity:.8;white-space:nowrap}.lvz-bar .lvz-back:hover{opacity:1}
+.lvz-bar .lvz-cta{white-space:nowrap;padding:9px 15px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;font-weight:700}
+@media(max-width:560px){.lvz-bar .lvz-txt{display:none}}
+</style>
+<div class="lvz-bar" role="note">
+  <a class="lvz-back" href="{{ url_for('modelos_site') }}">← Modelos</a>
+  <span class="lvz-txt">Modelo de site da <b>Liviz Software</b> · dados de exemplo</span>
+  <a class="lvz-cta" href="{{ modelo_whatsapp }}" target="_blank" rel="noopener" data-cta="modelo-quero">Quero este site</a>
+</div>
+<script>
+(()=>{window.dataLayer=window.dataLayer||[];document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a)return;
+const d={pagina:location.pathname,segmento:{{ ('modelo-' ~ modelo.slug)|tojson }},botao:(a.dataset.cta||'').slice(0,60)};
+dataLayer.push(Object.assign({event:'whatsapp_click'},d));if(window.gtag)gtag('event','generate_lead',Object.assign({method:'whatsapp'},d));
+if(window.fbq)fbq('track','Contact',{content_name:d.segmento});},{capture:true});})();
+</script>

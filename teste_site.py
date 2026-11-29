@@ -91,6 +91,29 @@ class SiteTest(unittest.TestCase):
         self.assertIn("fbq('init',\"1234567890\")", html)
         self.assertIn('<meta name="google-site-verification" content="abc123">', html)
 
+    def test_catalogo_de_modelos_de_site(self):
+        html = self.get("/modelos-de-site")
+        for m in self.s.SITE_MODELS:
+            self.assertIn(f'/modelos-de-site/{m["slug"]}"', html)
+            self.assertIn(m["thumb"], html)
+            self.assertEqual(self.c.get("/static/" + m["thumb"]).status_code, 200)
+        self.assertIn("catalogo-lancamento-imobiliario", html)       # o clique em "Quero este site" é identificado
+        self.assertIn("/modelos-de-site", self.get("/"))              # link "Sites" no menu
+
+    def test_modelos_abrem_e_ficam_fora_do_google(self):
+        for slug, txt in [("lancamento-imobiliario", "Escolha o andar."), ("clinica", "Consulta marcada em minutos.")]:
+            html = self.get("/modelos-de-site/" + slug)
+            self.assertIn(txt, html)
+            self.assertIn('<meta name="robots" content="noindex">', html)   # negócio fictício: não indexar
+            self.assertIn("Quero este site", html); self.assertIn("wa.me/", html)
+            self.assertIn("dados de exemplo", html)
+        self.assertIn("planta3d.js", self.get("/modelos-de-site/lancamento-imobiliario"))
+        self.assertIn("Planta3D", self.get("/static/modelos/planta3d.js"))
+        self.get("/modelos-de-site/nao-existe", 404)
+        locs = re.findall(r"<loc>([^<]+)</loc>", self.get("/sitemap.xml"))
+        self.assertIn("https://livizsoftware.com.br/modelos-de-site", locs)
+        self.assertFalse([u for u in locs if "/modelos-de-site/" in u])
+
     def test_dados_estruturados_sao_json_valido(self):
         for url in ["/", "/sistema-de-faturamento-medico", "/sistema-para-pizzaria"]:
             for bloco in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.get(url), re.S):
