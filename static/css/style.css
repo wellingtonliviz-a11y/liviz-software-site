@@ -494,3 +494,19 @@ footer small a{text-decoration:underline}
   header nav a::after{display:none}
 }
 @media(max-width:850px){.header-projetos{padding:10px 14px;font-size:14px;white-space:nowrap}}
+
+/* ===== Rotina do cliente (simulação "sexta à noite") nas páginas de alimentação ===== */
+.tour-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.tour-copy h2{margin-top:10px}.tour-copy p{color:var(--muted);font-size:17px;max-width:460px}
+.tour-screen{background:#0a1122;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px #0007}
+.tour-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:#0f182d;border-bottom:1px solid var(--line);font-size:12px;color:#8fa0bd}
+.tour-bar i{width:9px;height:9px;border-radius:50%;background:#2a3858}.tour-bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tour-feed{list-style:none;margin:0;padding:14px;display:grid;gap:10px}
+.tour-feed li{display:grid;grid-template-columns:50px 1fr auto;gap:12px;align-items:center;padding:13px 14px;border:1px solid #1d2a45;border-radius:12px;
+  background:#0d1529;opacity:.28;transform:translateY(6px);transition:opacity .45s,transform .45s,border-color .45s,background .45s}
+.tour-feed li.on{opacity:1;transform:none}
+.tour-feed li.now{border-color:#7c3aed;background:linear-gradient(90deg,#1b1640,#0d1529);box-shadow:0 0 0 3px #7c3aed22}
+.tour-feed time{font:700 13px ui-monospace,Consolas,monospace;color:#c084fc}
+.tour-feed b{display:block;font-size:15px}.tour-feed small{display:block;color:#9eabc2;font-size:13px;line-height:1.4}
+.tour-feed em{font-style:normal;font-size:11px;font-weight:700;color:#22d3ee;border:1px solid #22d3ee44;border-radius:99px;padding:3px 9px;white-space:nowrap}
+@media(max-width:850px){.tour-wrap{grid-template-columns:1fr;gap:26px}.tour-feed li{grid-template-columns:44px 1fr}.tour-feed em{grid-column:2;justify-self:start}}
