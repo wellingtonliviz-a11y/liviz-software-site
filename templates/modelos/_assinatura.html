@@ -1,0 +1,8 @@
+{#- Assinatura "Desenvolvido por Liviz Software" no rodapé dos modelos de site (mesma arte dos sistemas do Liviz Gestão).
+    Uso: {% set assinatura_escura = true %} antes do include quando o rodapé do modelo tiver fundo escuro. -#}
+<a class="lvz-assina" href="{{ site_url or 'https://www.livizsoftware.com.br' }}" target="_blank" rel="noopener"
+   aria-label="Desenvolvido por Liviz Software · contato@livizsoftware.com.br · (11) 92720-6740" data-cta="modelo-assinatura">
+  <img src="{{ url_for('static', filename='img/liviz-footer-light.webp' if assinatura_escura else 'img/liviz-footer.webp') }}" width="900" height="300" loading="lazy"
+       alt="Desenvolvido por LIVIZ SOFTWARE · Tecnologia que simplifica negócios · contato@livizsoftware.com.br · (11) 92720-6740">
+</a>
+<style>.lvz-assina{display:block;width:min(400px,86vw);margin:26px auto 0;line-height:0;opacity:.95;transition:opacity .15s}.lvz-assina:hover{opacity:1}.lvz-assina img{display:block;width:100%;height:auto}</style>

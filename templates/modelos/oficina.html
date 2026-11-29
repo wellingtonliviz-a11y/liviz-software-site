@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Torque Centro Automotivo · Modelo de site para oficinas | Liviz Software</title>
+<meta name="description" content="Modelo de site para oficina mecânica: o cliente toca na parte do carro, escolhe o sintoma e a mensagem vai pronta para o WhatsApp. Liviz Software.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:title" content="Modelo de site · Oficina mecânica">
+<meta property="og:description" content="Diagnóstico pelo sintoma e revisão por quilometragem. Modelo de site da Liviz Software.">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename=modelo.thumb) }}">
+<meta name="theme-color" content="#14233a">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% include "_medicao.html" %}
+<style>
+:root{--papel:#e8edf2;--branco:#fff;--tinta:#14233a;--aco:#5b6b7e;--linha:#c9d3de;--grade:#d6dee7;--ambar:#f2a516;--ambar2:#ffc24a;--ok:#2f8f5b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--tinta);font:17px/1.6 "Fira Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-color:var(--papel);background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.005em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:6px;padding:14px 22px;font:600 16px "Fira Sans",sans-serif;letter-spacing:.01em;cursor:pointer;text-decoration:none;background:var(--tinta);color:#fff}
+.btn:hover{background:#22385a}.btn.ambar{background:var(--ambar);color:var(--tinta)}.btn.ambar:hover{background:var(--ambar2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.top{background:var(--tinta);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 24px Anton,Impact,sans-serif;letter-spacing:.02em}
+.marca svg{flex:none}
+.top nav{margin-left:auto;display:flex;gap:4px}.top nav a{text-decoration:none;color:#c8d3e2;padding:8px 12px;font-weight:500}.top nav a:hover{color:#fff}
+.faixa{height:10px;background:repeating-linear-gradient(-45deg,var(--ambar) 0 14px,var(--tinta) 14px 28px)}
+/* hero */
+.hero{padding:54px 0 30px}
+.hero h1{font-size:clamp(48px,7.4vw,104px);max-width:1000px;text-transform:uppercase;letter-spacing:.01em}
+.hero p{max-width:600px;color:var(--aco);font-size:19px;margin:16px 0 0}
+.bancada{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;background:var(--branco);border:2px solid var(--tinta);border-radius:10px;overflow:hidden;box-shadow:10px 10px 0 var(--tinta)}
+.carro{position:relative;padding:26px 20px 18px;display:flex;flex-direction:column;justify-content:center;border-right:2px solid var(--tinta);background:#f6f8fa}
+.carro svg{width:100%;height:auto;display:block}
+.carro .legenda{font-size:14px;color:var(--aco);margin-top:6px}
+.zona{cursor:pointer}
+.zona circle.alvo{fill:var(--ambar);stroke:var(--tinta);stroke-width:2.5;transition:r .15s}
+.zona text{font:700 15px "Fira Sans",Impact,sans-serif;fill:var(--tinta);pointer-events:none}
+.zona:hover circle.alvo{stroke-width:4}.zona.on circle.alvo{fill:var(--tinta)}.zona.on text.n{fill:#fff}
+.zona:focus{outline:none}.zona:focus-visible circle.alvo{stroke:var(--ambar);stroke-width:5}
+.pulso{fill:none;stroke:var(--ambar);stroke-width:2;animation:pulso 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulso{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+@media(prefers-reduced-motion:reduce){.pulso{animation:none;opacity:0}}
+.painel{padding:24px;display:flex;flex-direction:column}
+.painel h2{font-size:30px;text-transform:uppercase}
+.painel .vazio{color:var(--aco);margin:8px 0 0}
+.sint{display:grid;gap:8px;margin-top:14px}
+.sint button{text-align:left;font:500 16px "Fira Sans",sans-serif;padding:11px 14px;border-radius:6px;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);cursor:pointer}
+.sint button:hover{border-color:var(--tinta)}.sint button.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.laudo{display:none;margin-top:14px;border-left:5px solid var(--ambar);background:#fff7e6;padding:12px 14px;border-radius:0 6px 6px 0;font-size:15.5px}
+.laudo b{display:block;font:600 17px "Fira Sans",sans-serif}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.campos input{font:500 16px "Fira Sans",sans-serif;padding:11px 12px;border:1.5px solid var(--linha);border-radius:6px;width:100%;background:#fff}
+.campos input:focus{border-color:var(--tinta);outline:none}
+.painel .btn{margin-top:14px;justify-content:center}
+.msg{display:none;margin-top:12px;background:#e9f6ee;border:1px solid #b9e0c8;border-radius:6px;padding:12px;font-size:14.5px}
+.msg pre{white-space:pre-wrap;font:14.5px/1.5 "Fira Sans",sans-serif;margin:6px 0;background:#fff;padding:10px;border-radius:6px}
+.msg small{color:var(--aco)}
+/* revisão */
+.sec{padding:80px 0 0}.sec h2{font-size:clamp(38px,5vw,64px);text-transform:uppercase}.sec>.wrap>p{color:var(--aco);max-width:620px;font-size:18px;margin:10px 0 0}
+.revisao{margin-top:28px;background:var(--tinta);color:#fff;border-radius:10px;padding:30px}
+.km{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.km output{font:400 clamp(56px,8vw,92px)/1 Anton,Impact,sans-serif;color:var(--ambar);font-variant-numeric:tabular-nums}
+.km span{color:#a9b8cc;font-size:17px}
+input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--ambar);height:30px}
+.marcas{display:flex;justify-content:space-between;color:#8fa1b8;font:600 14px Anton,Impact,sans-serif}
+.itens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.itens div{border:1.5px solid #2c4062;border-radius:6px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:#7f90a8;transition:all .2s}
+.itens div i{flex:none;width:20px;height:20px;border-radius:4px;border:2px solid #3a5075;margin-top:2px;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--tinta)}
+.itens div.on{border-color:var(--ambar);color:#fff}.itens div.on i{background:var(--ambar);border-color:var(--ambar)}
+.itens div.on i:after{content:"✓";font-weight:800}
+.revisao .rodape-rev{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px}
+.revisao .rodape-rev p{margin:0;color:#c8d3e2}
+/* serviços */
+.servicos{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--tinta);border-radius:10px;overflow:hidden;background:#fff}
+.servicos div{padding:22px;border-right:1.5px solid var(--linha);border-bottom:1.5px solid var(--linha)}
+.servicos div:nth-child(4n){border-right:0}.servicos div:nth-last-child(-n+4){border-bottom:0}
+.servicos h3{font-size:24px}.servicos p{margin:6px 0 0;color:var(--aco);font-size:15px}
+.servicos svg{width:30px;height:30px;stroke:var(--tinta);fill:none;stroke-width:1.8;margin-bottom:8px}
+/* garantia */
+.garantia{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:28px}
+.garantia b{display:block;font:400 44px/1 Anton,Impact,sans-serif;color:var(--tinta)}
+.garantia p{margin:6px 0 0;color:var(--aco)}
+.local{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;align-items:start}
+.local .box{background:#fff;border:2px solid var(--tinta);border-radius:10px;padding:24px}
+.local .box div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--linha)}.local .box div:last-of-type{border:0}
+.rodape{margin-top:90px;padding:40px 0 110px;background:var(--branco);border-top:2px solid var(--tinta);color:var(--aco);font-size:14px;text-align:center}
+@media(max-width:960px){.bancada{grid-template-columns:1fr}.carro{border-right:0;border-bottom:2px solid var(--tinta)}.servicos{grid-template-columns:1fr 1fr}
+ .servicos div:nth-child(4n){border-right:1.5px solid var(--linha)}.servicos div:nth-child(2n){border-right:0}.servicos div:nth-last-child(-n+4){border-bottom:1.5px solid var(--linha)}.servicos div:nth-last-child(-n+2){border-bottom:0}
+ .itens{grid-template-columns:1fr 1fr}.local,.garantia{grid-template-columns:1fr}.top nav{display:none}}
+@media(max-width:560px){.wrap{padding:0 16px}.itens{grid-template-columns:1fr}.campos{grid-template-columns:1fr}.top .btn{display:none}.bancada{box-shadow:6px 6px 0 var(--tinta)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#f2a516" stroke-width="4" stroke-dasharray="6 3.4"/><circle cx="17" cy="17" r="6" fill="#f2a516"/></svg>TORQUE CENTRO AUTOMOTIVO</a>
+  <nav><a href="#diagnostico">Diagnóstico</a><a href="#revisao">Revisão</a><a href="#servicos">Serviços</a><a href="#local">Endereço</a></nav>
+  <a class="btn ambar" href="#diagnostico">Orçamento</a>
+</div></header>
+<div class="faixa" aria-hidden="true"></div>
+
+<section class="hero" id="diagnostico"><div class="wrap">
+  <h1>Onde o seu carro está reclamando?</h1>
+  <p>Toque na parte do carro, escolha o que está acontecendo e mande para a oficina. O mecânico já responde sabendo do problema.</p>
+  <div class="bancada">
+    <div class="carro">
+      <svg viewBox="24 48 600 220" role="group" id="carro-svg" aria-label="Partes do carro">
+        <g fill="none" stroke="#14233a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M40 196 L46 160 Q52 142 74 138 L170 126 Q220 82 270 70 L400 66 Q450 68 490 110 L560 126 Q600 134 604 160 L606 196"/>
+          <path d="M40 196 H112 M216 196 H440 M544 196 H606"/>
+          <path d="M196 126 Q232 92 272 86 L312 86 L312 126 Z M330 86 H400 Q430 88 462 126 H330 Z" stroke-width="2.4"/>
+          <path d="M60 160 H96 M574 152 H598" stroke-width="2.4"/>
+          <path d="M312 140 V186" stroke-width="1.6" stroke-dasharray="4 5"/>
+        </g>
+        <g stroke="#14233a" stroke-width="3" fill="#fff">
+          <circle cx="164" cy="196" r="42"/><circle cx="492" cy="196" r="42"/>
+        </g>
+        <g fill="none" stroke="#5b6b7e" stroke-width="2"><circle cx="164" cy="196" r="20"/><circle cx="492" cy="196" r="20"/></g>
+        <g stroke="#5b6b7e" stroke-width="1.6" stroke-dasharray="3 4" fill="none">
+          <rect x="68" y="142" width="110" height="40" rx="6"/><path d="M236 186 H420"/><path d="M60 128 L120 118"/>
+        </g>
+        <g id="zonas"></g>
+      </svg>
+      <div class="legenda">Toque num dos pontos amarelos.</div>
+    </div>
+    <div class="painel" aria-live="polite">
+      <h2 id="p-tit">Escolha a parte do carro</h2>
+      <p class="vazio" id="p-vazio">Motor, freios, suspensão, pneus, ar-condicionado ou parte elétrica.</p>
+      <div class="sint" id="p-sint"></div>
+      <div class="laudo" id="p-laudo"><b id="p-serv"></b><span id="p-det"></span></div>
+      <div class="campos" id="p-campos" hidden>
+        <input id="p-carro" placeholder="Carro e ano (ex.: Onix 2019)" aria-label="Carro e ano">
+        <input id="p-placa" placeholder="Placa (opcional)" aria-label="Placa">
+      </div>
+      <button class="btn ambar" id="p-ir" type="button" disabled>Pedir orçamento pelo WhatsApp</button>
+      <div class="msg" id="p-msg"><b>Mensagem que chegaria no WhatsApp da oficina:</b><pre id="p-txt"></pre><small>Modelo de demonstração: nada foi enviado.</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="revisao"><div class="wrap">
+  <h2>Revisão pela quilometragem</h2>
+  <p>Arraste até a quilometragem do seu carro e veja o que normalmente se troca nessa revisão.</p>
+  <div class="revisao">
+    <div class="km"><output id="km-v">20.000</output><span>km rodados</span></div>
+    <input type="range" id="km" min="10000" max="100000" step="10000" value="20000" aria-label="Quilometragem">
+    <div class="marcas" aria-hidden="true"><span>10 mil</span><span>50 mil</span><span>100 mil</span></div>
+    <div class="itens" id="km-itens"></div>
+    <div class="rodape-rev"><p id="km-res"></p><a class="btn ambar" id="km-ir" href="#diagnostico">Agendar esta revisão</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="servicos"><div class="wrap">
+  <h2>O que fazemos</h2>
+  <div class="servicos">
+    <div><svg viewBox="0 0 24 24"><path d="M4 14h3l2-4h6l2 4h3v4H4z"/><path d="M9 10V7h6v3"/></svg><h3>Motor</h3><p>Injeção, correia dentada, embreagem e retífica.</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><h3>Freios</h3><p>Pastilhas, discos, fluido e ABS.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M8 7h8l-2 10h-4z"/></svg><h3>Suspensão</h3><p>Amortecedores, bandejas, buchas e alinhamento.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M5 9h14v8H5z"/><path d="M9 9V6h6v3M8 13h8"/></svg><h3>Elétrica</h3><p>Bateria, alternador, motor de partida e scanner.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7l16 10M20 7L4 17"/></svg><h3>Ar-condicionado</h3><p>Carga de gás, higienização e compressor.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M7 4h10l1 5H6zM6 9v9h12V9"/></svg><h3>Troca de óleo</h3><p>Óleo e filtros na hora, enquanto você espera.</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><h3>Pneus</h3><p>Balanceamento, rodízio e venda de pneus.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 18l6-6 3 3 7-7"/><path d="M14 8h6v6"/></svg><h3>Câmbio</h3><p>Manual e automático, troca de fluido.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Como trabalhamos</h2>
+  <div class="garantia">
+    <div><b>Orçamento antes</b><p>Nenhum serviço começa sem você aprovar o valor, por escrito no WhatsApp.</p></div>
+    <div><b>Peça na mão</b><p>A peça trocada volta com você, para ver o que foi substituído.</p></div>
+    <div><b>90 dias</b><p>De garantia em peças e mão de obra, com a ordem de serviço impressa.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="local"><div class="wrap">
+  <h2>Onde estamos</h2>
+  <div class="local">
+    <div class="box"><h3 style="font-size:26px;margin-bottom:6px">Horários</h3>
+      <div><span>Segunda a sexta</span><b>8h às 18h</b></div><div><span>Sábado</span><b>8h às 12h</b></div>
+      <p style="color:var(--aco);margin:12px 0 0">Rua Exemplo, 450 · Distrito Industrial · Taubaté/SP</p></div>
+    <div class="box"><h3 style="font-size:26px;margin-bottom:6px">Leva e traz</h3>
+      <p style="margin:0;color:var(--aco)">Buscamos o carro na sua casa ou no trabalho num raio de 8 km e devolvemos pronto, no mesmo dia quando possível.</p>
+      <a class="btn" style="margin-top:16px" href="#diagnostico">Pedir orçamento</a></div>
+  </div>
+</div></section>
+
+<footer class="rodape"><div class="wrap">Torque Centro Automotivo é uma oficina fictícia, criada para demonstrar um modelo de site da Liviz Software. Nomes, endereço e serviços são exemplos.{% include "modelos/_assinatura.html" %}</div></footer>
+
+{% include "modelos/_barra.html" %}
+<script>
+(function(){
+  "use strict";
+  // parte do carro: [nome, x, y, sintomas: [sintoma, provável serviço, detalhe]]
+  var Z = [
+    ["Motor", 122, 150, [["Luz da injeção acesa", "Diagnóstico com scanner", "Leitura dos códigos de falha em cerca de 30 minutos."], ["Falhando ou engasgando", "Velas, cabos e bicos injetores", "Teste de ignição e limpeza dos bicos."], ["Esquentando", "Arrefecimento", "Conferência de radiador, válvula termostática e bomba d'água."], ["Barulho de correia", "Correias e tensor", "Troca de correia auxiliar ou dentada conforme a quilometragem."]]],
+    ["Freios", 492, 160, [["Chiado ao frear", "Pastilhas", "Troca das pastilhas e conferência dos discos."], ["Pedal baixo ou mole", "Fluido e sistema hidráulico", "Sangria e troca do fluido de freio."], ["Volante treme ao frear", "Discos empenados", "Retífica ou troca dos discos."]]],
+    ["Suspensão", 312, 168, [["Barulho em buraco", "Buchas e bieletas", "Avaliação da suspensão no elevador."], ["Carro puxando para um lado", "Alinhamento e balanceamento", "Alinhamento computadorizado."], ["Balançando muito", "Amortecedores", "Teste e troca do par de amortecedores."]]],
+    ["Pneus", 164, 240, [["Desgaste irregular", "Alinhamento e rodízio", "Rodízio dos pneus e alinhamento."], ["Vibração na estrada", "Balanceamento", "Balanceamento das quatro rodas."]]],
+    ["Ar-condicionado", 290, 106, [["Não gela", "Carga de gás", "Teste de vazamento e recarga."], ["Cheiro ruim", "Higienização", "Limpeza do sistema e troca do filtro de cabine."]]],
+    ["Elétrica", 572, 146, [["Não pega de manhã", "Bateria e alternador", "Teste de carga da bateria e do alternador."], ["Farol ou seta queimando", "Parte elétrica", "Revisão das lâmpadas e do chicote."]]]
+  ];
+  var g = document.getElementById("zonas"), NS = "http://www.w3.org/2000/svg", sel = { z: null, s: null };
+  Z.forEach(function(z, i){
+    var a = document.createElementNS(NS, "g"); a.setAttribute("class", "zona"); a.setAttribute("tabindex", "0"); a.setAttribute("role", "button"); a.setAttribute("aria-label", z[0]);
+    a.innerHTML = '<circle class="pulso" cx="' + z[1] + '" cy="' + z[2] + '" r="12"/><circle class="alvo" cx="' + z[1] + '" cy="' + z[2] + '" r="12"/><text class="n" x="' + z[1] + '" y="' + (z[2] + 5) + '" text-anchor="middle">' + (i + 1) + '</text>';
+    a.addEventListener("click", function(){ escolhe(i); });
+    a.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); escolhe(i); } });
+    g.appendChild(a);
+  });
+  var $ = function(id){ return document.getElementById(id); };
+  // no celular o desenho encolhe: aumenta os pontos para caberem no dedo (cerca de 40 px)
+  function alvos(){ var k = $("carro-svg").getBoundingClientRect().width / 600 || 1, r = Math.max(12, Math.min(22, 20 / k));
+    g.querySelectorAll("circle").forEach(function(c){ c.setAttribute("r", r); });
+    g.querySelectorAll("text").forEach(function(t){ t.style.fontSize = Math.round(r * 1.2) + "px"; t.setAttribute("y", +t.previousElementSibling.getAttribute("cy") + r * .42); }); }
+  alvos(); window.addEventListener("resize", alvos);
+  function escolhe(i){
+    sel.z = i; sel.s = null;
+    g.querySelectorAll(".zona").forEach(function(el, k){ el.classList.toggle("on", k === i); });
+    $("p-tit").textContent = Z[i][0] + ": o que está acontecendo?"; $("p-vazio").style.display = "none";
+    $("p-laudo").style.display = "none"; $("p-msg").style.display = "none";
+    $("p-sint").innerHTML = "";
+    Z[i][3].forEach(function(s, k){ var b = document.createElement("button"); b.type = "button"; b.textContent = s[0];
+      b.addEventListener("click", function(){ sel.s = k; $("p-sint").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
+        $("p-serv").textContent = "Provável serviço: " + s[1]; $("p-det").textContent = s[2]; $("p-laudo").style.display = "block"; $("p-campos").hidden = false; pronto(); });
+      $("p-sint").appendChild(b); });
+    pronto();
+  }
+  function pronto(){ $("p-ir").disabled = sel.s === null; $("p-msg").style.display = "none"; }
+  $("p-ir").addEventListener("click", function(){
+    var z = Z[sel.z], s = z[3][sel.s], carro = $("p-carro").value.trim(), placa = $("p-placa").value.trim();
+    $("p-txt").textContent = "Olá! Quero um orçamento.\n• Parte: " + z[0] + "\n• Sintoma: " + s[0] + (carro ? "\n• Carro: " + carro : "") + (placa ? "\n• Placa: " + placa.toUpperCase() : "") + "\nVim pelo site da Torque.";
+    $("p-msg").style.display = "block";
+  });
+
+  // revisão por km
+  var ITENS = [["Óleo e filtro de óleo", 10], ["Filtro de ar", 20], ["Filtro de combustível", 20], ["Filtro de cabine", 20], ["Velas de ignição", 40], ["Fluido de freio", 40], ["Pastilhas de freio", 30], ["Líquido de arrefecimento", 50], ["Correia dentada", 60], ["Amortecedores", 80], ["Fluido do câmbio", 60], ["Discos de freio", 70]];
+  var it = $("km-itens");
+  it.innerHTML = ITENS.map(function(x){ return '<div><i></i><span>' + x[0] + '</span></div>'; }).join("");
+  function km(){
+    var v = +$("km").value, mil = v / 1000, n = 0;
+    $("km-v").textContent = v.toLocaleString("pt-BR");
+    it.querySelectorAll("div").forEach(function(d, k){ var on = mil % ITENS[k][1] === 0; d.classList.toggle("on", on); if (on) n++; });
+    $("km-res").textContent = n + " itens para conferir na revisão de " + mil + " mil km. Tempo médio: " + (n > 6 ? "um dia" : "meio período") + ".";
+  }
+  $("km").addEventListener("input", km); km();
+})();
+</script>
+</body>
+</html>

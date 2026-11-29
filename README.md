@@ -24,6 +24,15 @@ Site institucional/comercial em Flask.
 - Medição pronta: todo clique no WhatsApp vira evento (`whatsapp_click` no GTM, `generate_lead` no GA4, `Contact` na Meta),
   com a página e o segmento de onde veio. Formulário de contato: `form_lead` / `Lead`.
 
+## Atualizações V5 (modelos de site e assinatura)
+- 5 novos modelos em `/modelos-de-site`, cada um com um efeito que prende o cliente e a mensagem pronta para o WhatsApp:
+  oficina mecânica (carro interativo por sintoma + revisão por km), clínica odontológica (antes e depois arrastando),
+  pet shop (monte o banho com valor na hora), barbearia (agenda com horários livres) e estética automotiva (lave o carro com o dedo).
+  Total: 7 modelos (`SITE_MODELS`, app.py). Novo modelo: template em `templates/modelos/`, miniatura 1200x750 em `static/modelos/`
+  e acrescentar também em `MODELOS` no `modulo_sites.py` do Liviz Gestão (tela Sites do Control).
+- Assinatura "Desenvolvido por Liviz Software" (mesma arte dos sistemas) no rodapé de todos os modelos: `templates/modelos/_assinatura.html`.
+  Em rodapé escuro, `{% set assinatura_escura = true %}` antes do include usa a arte clara.
+
 ## Medição e Google (Render > Environment)
 | Variável | Onde pegar | Exemplo |
 |---|---|---|

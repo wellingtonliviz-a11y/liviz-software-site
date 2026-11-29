@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odonto Lumi · Modelo de site para clínicas odontológicas | Liviz Software</title>
+<meta name="description" content="Modelo de site para dentistas: antes e depois do sorriso arrastando na tela, tratamentos em etapas e agendamento de avaliação pelo WhatsApp. Liviz Software.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:title" content="Modelo de site · Clínica odontológica">
+<meta property="og:description" content="Antes e depois interativo e plano de tratamento. Modelo de site da Liviz Software.">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename=modelo.thumb) }}">
+<meta name="theme-color" content="#2a1d45">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+{% include "_medicao.html" %}
+<style>
+:root{--perola:#f5f4fa;--branco:#fff;--ameixa:#2a1d45;--suave:#6a6283;--lilas:#e4def6;--lilas2:#cfc6ef;--agua:#2fb5ad;--agua2:#e2f6f4;--linha:#e6e2f0;--alerta:#e2574c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--perola);color:var(--ameixa);font:17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--agua);outline-offset:2px}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font:600 16px "DM Sans",sans-serif;cursor:pointer;text-decoration:none;background:var(--ameixa);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.agua{background:var(--agua)}.btn.linha{background:transparent;color:var(--ameixa);box-shadow:inset 0 0 0 1.5px var(--lilas2)}
+/* urgência */
+.urg{background:var(--ameixa);color:#e8e2f8;font-size:14.5px}
+.urg .wrap{display:flex;align-items:center;justify-content:center;gap:12px;min-height:42px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.urg b{color:#fff}.urg a{color:#8ff0e8;font-weight:600}
+.top .wrap{display:flex;align-items:center;gap:18px;height:76px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:-.03em}
+.top nav{margin-left:auto;display:flex;gap:4px}.top nav a{text-decoration:none;color:var(--suave);padding:8px 12px;border-radius:10px;font-size:15.5px}.top nav a:hover{background:var(--lilas);color:var(--ameixa)}
+/* hero */
+.hero{padding:30px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,5.6vw,76px)}
+.hero p.lead{color:var(--suave);font-size:19px;margin:20px 0 26px;max-width:470px}
+.trat{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.trat button{border:1.5px solid var(--lilas2);background:var(--branco);color:var(--ameixa);border-radius:12px;padding:9px 14px;font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.trat button.on{background:var(--ameixa);border-color:var(--ameixa);color:#fff}
+.comparar{position:relative;border-radius:28px;overflow:hidden;background:#f3d9d6;aspect-ratio:5/4;user-select:none;touch-action:none;box-shadow:0 40px 80px -40px #2a1d4566}
+.comparar svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.comparar .depois{clip-path:inset(0 0 0 var(--x,50%))}
+.alca{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.alca:after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 6px 18px #2a1d4540;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1d45' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:24px;background-repeat:no-repeat;background-position:center}
+.rot{position:absolute;top:18px;padding:6px 12px;border-radius:10px;background:#ffffffd9;font:600 13.5px "DM Sans",sans-serif;pointer-events:none}
+.rot.a{left:18px}.rot.d{right:18px}
+.comparar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comparar input:focus-visible~.alca:after{box-shadow:0 0 0 4px var(--agua)}
+.dica{font-size:14px;color:var(--suave);margin-top:10px;text-align:center}
+/* etapas */
+.sec{padding:80px 0}.sec h2{font-size:clamp(34px,4.2vw,54px)}.sec .lead{color:var(--suave);max-width:600px;margin:12px 0 0;font-size:18px}
+.plano{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;margin-top:34px;background:var(--branco);border-radius:28px;padding:40px}
+.plano .resumo b{display:block;font-size:64px;letter-spacing:-.05em;line-height:1;color:var(--agua)}
+.plano .resumo p{color:var(--suave);margin:8px 0 0}
+.etapas{list-style:none;margin:0;padding:0;position:relative}
+.etapas:before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--lilas)}
+.etapas li{position:relative;padding:0 0 22px 52px}
+.etapas li:last-child{padding-bottom:0}
+.etapas li span{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--lilas);color:var(--ameixa);display:grid;place-items:center;font-weight:700;font-size:14px}
+.etapas li:last-child span{background:var(--agua);color:#fff}
+.etapas h3{font-size:19px;letter-spacing:-.02em}.etapas p{margin:4px 0 0;color:var(--suave);font-size:15.5px}
+/* dentistas */
+.time{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.dent{display:flex;gap:16px;align-items:center}
+.dent .foto{width:88px;height:88px;border-radius:24px;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px}
+.dent h3{font-size:20px;letter-spacing:-.02em}.dent p{margin:2px 0 0;color:var(--suave);font-size:15px}
+/* avaliação */
+.aval{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--lilas);border-radius:28px;padding:44px}
+.form{background:var(--branco);border-radius:20px;padding:24px;display:grid;gap:12px}
+.form label{font-size:14px;font-weight:600}
+.form input,.form select{width:100%;font:500 16px "DM Sans",sans-serif;padding:13px 14px;border-radius:12px;border:1.5px solid var(--linha);background:var(--perola);color:var(--ameixa)}
+.form input:focus,.form select:focus{outline:none;border-color:var(--agua)}
+.msg{display:none;background:var(--agua2);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.msg pre{white-space:pre-wrap;font:14.5px/1.5 "DM Sans",sans-serif;margin:6px 0;background:#fff;border-radius:10px;padding:10px}
+.msg small{color:var(--suave)}
+.convs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.convs span{background:#ffffffb0;border-radius:10px;padding:6px 12px;font-size:14px}
+.rodape{padding:50px 0 110px;color:var(--suave);font-size:14px;text-align:center;border-top:1px solid var(--linha)}
+@media(max-width:960px){.hero .wrap,.plano,.aval{grid-template-columns:1fr}.time{grid-template-columns:1fr 1fr}.top nav{display:none}.plano,.aval{padding:28px 22px}}
+@media(max-width:560px){.wrap{padding:0 16px}.time{grid-template-columns:1fr}.top .btn{display:none}.urg .wrap{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="urg"><div class="wrap"><span><b>Está com dor?</b> Atendimento de urgência no mesmo dia.</span><a href="#avaliacao" data-urg>Pedir encaixe</a></div></div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c-3-2-9-2-10 3-1 4 1 7 2 11 1 5 2 8 4 8 2 0 2-6 4-6s2 6 4 6c2 0 3-3 4-8 1-4 3-7 2-11-1-5-7-5-10-3z" fill="#2fb5ad"/></svg>Odonto Lumi</a>
+  <nav><a href="#sorriso">Antes e depois</a><a href="#tratamentos">Tratamentos</a><a href="#equipe">Dentistas</a><a href="#avaliacao">Avaliação</a></nav>
+  <a class="btn" href="#avaliacao">Agendar avaliação</a>
+</div></header>
+
+<section class="hero" id="sorriso"><div class="wrap">
+  <div>
+    <h1>Arraste e veja o sorriso que você pode ter.</h1>
+    <p class="lead">Escolha um tratamento e compare o antes e o depois. Na primeira consulta, o dentista monta o plano para o seu caso.</p>
+    <a class="btn agua" href="#avaliacao">Agendar avaliação</a> <a class="btn linha" href="#tratamentos">Como funciona</a>
+    <div class="trat" id="trat" role="tablist" aria-label="Tratamento"></div>
+  </div>
+  <div>
+    <div class="comparar" id="cmp" style="--x:50%">
+      <svg class="antes" id="sv-antes" viewBox="0 0 500 400" aria-hidden="true"></svg>
+      <svg class="depois" id="sv-depois" viewBox="0 0 500 400" aria-hidden="true"></svg>
+      <span class="rot a">Antes</span><span class="rot d">Depois</span>
+      <input type="range" id="cmp-r" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+      <span class="alca"></span>
+    </div>
+    <div class="dica">Ilustração. Resultados variam de pessoa para pessoa.</div>
+  </div>
+</div></section>
+
+<section class="sec" id="tratamentos" style="padding-top:20px"><div class="wrap">
+  <h2 id="pl-tit">Clareamento, passo a passo</h2>
+  <p class="lead">O caminho do tratamento escolhido acima, da avaliação ao resultado.</p>
+  <div class="plano">
+    <div class="resumo"><b id="pl-tempo"></b><p id="pl-desc"></p><a class="btn" style="margin-top:22px" href="#avaliacao" id="pl-ir">Quero avaliar este tratamento</a></div>
+    <ol class="etapas" id="pl-etapas"></ol>
+  </div>
+</div></section>
+
+<section class="sec" id="equipe" style="padding-top:0"><div class="wrap">
+  <h2>Quem atende você</h2>
+  <div class="time">
+    <div class="dent"><span class="foto" style="background:#2a1d45">MF</span><div><h3>Dra. Marina Faria</h3><p>Ortodontia e alinhadores</p></div></div>
+    <div class="dent"><span class="foto" style="background:#2fb5ad">RB</span><div><h3>Dr. Renato Bastos</h3><p>Implantes e prótese</p></div></div>
+    <div class="dent"><span class="foto" style="background:#8a76c9">JT</span><div><h3>Dra. Júlia Tavares</h3><p>Estética e clareamento</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="avaliacao" style="padding-top:0"><div class="wrap">
+  <div class="aval">
+    <div><h2>Primeira avaliação sem custo</h2>
+      <p class="lead">Exame clínico, fotos do sorriso e o plano de tratamento com valores, sem compromisso.</p>
+      <div class="convs"><span>Odontoprev</span><span>Amil Dental</span><span>Bradesco Dental</span><span>SulAmérica Odonto</span><span>Particular</span></div></div>
+    <div class="form">
+      <label for="f-nome">Seu nome</label><input id="f-nome" placeholder="Como podemos te chamar?" autocomplete="given-name">
+      <label for="f-trat">Interesse</label><select id="f-trat"></select>
+      <label for="f-per">Melhor período</label><select id="f-per"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Sábado</option></select>
+      <button class="btn agua" type="button" id="f-ir">Agendar pelo WhatsApp</button>
+      <div class="msg" id="f-msg"><b>Mensagem que chegaria no WhatsApp da clínica:</b><pre id="f-txt"></pre><small>Modelo de demonstração: nada foi enviado.</small></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="rodape"><div class="wrap">Odonto Lumi é uma clínica fictícia, criada para demonstrar um modelo de site da Liviz Software. Dentistas, convênios e prazos são exemplos.{% include "modelos/_assinatura.html" %}</div></footer>
+
+{% include "modelos/_barra.html" %}
+<script>
+(function(){
+  "use strict";
+  var T = {
+    "Clareamento": { tempo: "3 semanas", desc: "Dentes até vários tons mais claros, com moldeira caseira e sessão no consultório.",
+      etapas: [["Avaliação e fotos", "Conferimos gengiva e restaurações e registramos a cor atual."], ["Limpeza", "Remoção de tártaro e manchas superficiais."], ["Moldeiras sob medida", "Você usa em casa com o gel, algumas horas por dia."], ["Sessão no consultório", "Reforço com luz para uniformizar a cor."], ["Nova cor registrada", "Comparamos com a foto do início."]] },
+    "Aparelho invisível": { tempo: "8 a 14 meses", desc: "Alinhadores transparentes trocados a cada duas semanas, sem bráquetes.",
+      etapas: [["Escaneamento 3D", "Sem massa: o sorriso é escaneado em minutos."], ["Simulação do resultado", "Você vê o antes e o depois antes de começar."], ["Alinhadores", "Um jogo novo a cada 15 dias, com consulta a cada 6 semanas."], ["Contenção", "Mantém os dentes no lugar depois do tratamento."]] },
+    "Lentes de contato": { tempo: "2 a 4 semanas", desc: "Lâminas finas de porcelana que corrigem cor, forma e pequenos espaços.",
+      etapas: [["Planejamento digital", "Desenho do novo sorriso em cima da sua foto."], ["Ensaio na boca", "Uma prova provisória para você aprovar o formato."], ["Preparo mínimo", "Pouco ou nenhum desgaste do dente."], ["Cimentação", "As lentes definitivas são fixadas em uma sessão."]] },
+    "Implante": { tempo: "3 a 6 meses", desc: "Repõe o dente que falta com pino de titânio e coroa, sem mexer nos vizinhos.",
+      etapas: [["Tomografia", "Medimos o osso para planejar o pino."], ["Instalação do implante", "Cirurgia com anestesia local."], ["Cicatrização", "O osso se une ao pino; você fica com um provisório."], ["Coroa definitiva", "Feita na cor dos seus dentes."]] }
+  };
+  var NOMES = Object.keys(T), atual = NOMES[0], $ = function(id){ return document.getElementById(id); };
+
+  // desenho do sorriso: lábios + 8 dentes superiores + 6 inferiores
+  function sorriso(cor, alinhado, falta, gengiva){
+    var s = '<rect width="500" height="400" fill="#f3d9d6"/><circle cx="420" cy="70" r="140" fill="#f7e4e1"/>';
+    s += '<path d="M60 190 Q250 120 440 190 Q380 330 250 336 Q120 330 60 190Z" fill="#b8475c"/>';
+    s += '<path d="M86 196 Q250 160 414 196 Q370 300 250 306 Q130 300 86 196Z" fill="#5a1f2e"/>';
+    s += '<path d="M92 198 Q250 168 408 198 L404 214 Q250 190 96 214Z" fill="' + gengiva + '"/>';
+    var W = [34, 38, 42, 50, 50, 42, 38, 34], x = 250 - W.reduce(function(a, b){ return a + b + 2; }, 0) / 2;
+    W.forEach(function(w, i){
+      var dy = alinhado ? 0 : [4, -3, 6, 0, 3, -5, 2, 5][i], rot = alinhado ? 0 : [-6, 4, -3, 2, -2, 5, -4, 6][i];
+      var h = 58 - Math.abs(i - 3.5) * 5, y = 206 - (3.5 - Math.abs(i - 3.5)) * 2;
+      if (falta && i === 5) { x += w + 2; return; }
+      s += '<rect x="' + x.toFixed(1) + '" y="' + (y + dy) + '" width="' + w + '" height="' + h + '" rx="11" fill="' + cor + '" stroke="#00000014" transform="rotate(' + rot + ' ' + (x + w / 2) + ' ' + (y + h / 2) + ')"/>';
+      x += w + 2;
+    });
+    var Wi = [30, 34, 36, 36, 34, 30], xi = 250 - Wi.reduce(function(a, b){ return a + b + 2; }, 0) / 2;
+    Wi.forEach(function(w, i){ var dy = alinhado ? 0 : [3, -4, 2, 5, -2, 4][i];
+      s += '<rect x="' + xi.toFixed(1) + '" y="' + (268 + dy) + '" width="' + w + '" height="34" rx="9" fill="' + cor + '" opacity=".92"/>'; xi += w + 2; });
+    s += '<path d="M60 190 Q250 120 440 190 Q250 150 60 190Z" fill="#a03a50"/>';
+    return s;
+  }
+  var DEPOIS = sorriso("#fbfbff", true, false, "#e88a94");
+  var ANTES = { "Clareamento": sorriso("#e2cd98", true, false, "#e88a94"), "Aparelho invisível": sorriso("#f3efe2", false, false, "#e88a94"),
+                "Lentes de contato": sorriso("#e9dcb4", false, false, "#e88a94"), "Implante": sorriso("#f1ead6", true, true, "#d9707e") };
+  $("sv-depois").innerHTML = DEPOIS;
+
+  var tr = $("trat"), fs = $("f-trat");
+  NOMES.forEach(function(n){ var b = document.createElement("button"); b.type = "button"; b.textContent = n; b.setAttribute("role", "tab");
+    b.addEventListener("click", function(){ escolhe(n); }); tr.appendChild(b);
+    var o = document.createElement("option"); o.textContent = n; fs.appendChild(o); });
+  var o = document.createElement("option"); o.textContent = "Limpeza e check-up"; fs.appendChild(o);
+  function escolhe(n){
+    atual = n; var t = T[n];
+    tr.querySelectorAll("button").forEach(function(b){ var on = b.textContent === n; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    $("sv-antes").innerHTML = ANTES[n];
+    $("pl-tit").textContent = n + ", passo a passo"; $("pl-tempo").textContent = t.tempo; $("pl-desc").textContent = t.desc;
+    $("pl-etapas").innerHTML = t.etapas.map(function(e, i){ return '<li><span>' + (i + 1) + '</span><h3>' + e[0] + '</h3><p>' + e[1] + '</p></li>'; }).join("");
+    fs.value = n;
+  }
+  escolhe(atual);
+
+  // comparador
+  var cmp = $("cmp");
+  $("cmp-r").addEventListener("input", function(){ cmp.style.setProperty("--x", this.value + "%"); });
+
+  document.querySelector("[data-urg]").addEventListener("click", function(){ fs.value = "Limpeza e check-up"; $("f-per").value = "Manhã"; });
+  $("f-ir").addEventListener("click", function(){
+    var nome = $("f-nome").value.trim();
+    $("f-txt").textContent = "Olá" + (nome ? ", sou " + nome : "") + "! Quero agendar uma avaliação.\n• Interesse: " + fs.value + "\n• Período: " + $("f-per").value + "\nVim pelo site da Odonto Lumi.";
+    $("f-msg").style.display = "block";
+  });
+})();
+</script>
+</body>
+</html>
