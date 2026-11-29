@@ -1,15 +1,26 @@
 from urllib.parse import quote
-from flask import Flask, render_template, request
+from flask import Flask, Response, abort, render_template, request, url_for
 import os
 import json
 import smtplib
 import ssl
 from email.message import EmailMessage
 
+import segmentos
+
 app = Flask(__name__)
 
 WHATSAPP_NUMBER = "5511927206740"
 CONTACT_EMAIL = "contato@livizsoftware.com.br"
+SITE_URL = os.getenv("SITE_URL", "https://livizsoftware.com.br").rstrip("/")   # endereço oficial (sitemap e canonical)
+
+# Medição (Render > Environment). Vazio = não carrega. Ver README, "Medição e Google".
+TRACKING = {
+    "gtm": os.getenv("GTM_ID", "").strip(),                     # GTM-XXXXXXX
+    "ga4": os.getenv("GA4_ID", "").strip(),                     # G-XXXXXXXXXX (não repetir o GA4 dentro do GTM)
+    "pixel": os.getenv("META_PIXEL_ID", "").strip(),            # número do Pixel da Meta
+    "gsc": os.getenv("GOOGLE_SITE_VERIFICATION", "").strip(),   # código da tag de verificação do Search Console
+}
 
 # Clientes que usam sistemas da Liviz no dia a dia (telas reais; painéis internos com dados de exemplo).
 CLIENTS = [
@@ -95,11 +106,15 @@ for _p in CLIENTS:
     _p["client"] = True
 ALL_PROJECTS = CLIENTS
 
+# A área médica vem primeiro (foco comercial): a Consulmed abre a lista de clientes.
+CLIENTS.sort(key=lambda c: c["slug"] != "consulmed")
+
 # Sistemas prontos (mesmos cartões do catálogo do WhatsApp). Gerado de sistemas.json.
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sistemas.json"), encoding="utf-8") as _f:
     SYSTEMS = json.load(_f)
-SYSTEM_CATS = [("todos", "Todos"), ("alimentacao", "Alimentação"), ("saude", "Saúde e bem-estar"),
-               ("veiculos", "Veículos"), ("servicos", "Serviços e locação")]
+SEGS, SEG_MAP = segmentos.montar(SYSTEMS)   # uma página por modelo (/sistema-de-faturamento-medico...)
+SYSTEMS.sort(key=lambda x: (x["cat"] != "saude", x["num"] != "01"))
+SYSTEM_CATS = segmentos.CATS
 
 
 def whatsapp_url(message="Olá! Conheci a Liviz Software pelo site e gostaria de conversar sobre um sistema para o meu negócio."):
@@ -112,18 +127,27 @@ def systems_wa():
             for x in SYSTEMS]
 
 
+SAUDE_WA = "Olá! Trabalho com faturamento médico/clínica e quero conhecer o sistema da Liviz Software."
+
+
 @app.context_processor
 def inject_company_data():
     return {
         "whatsapp_url": whatsapp_url(),
+        "whatsapp_saude": whatsapp_url(SAUDE_WA),
         "whatsapp_number_display": "(11) 92720-6740",
         "contact_email": CONTACT_EMAIL,
+        "site_url": SITE_URL,
+        "canonical": SITE_URL + (request.path if request.path != "/" else "/"),
+        "tracking": TRACKING,
+        "segs": SEGS,
     }
 
 
 @app.route("/")
 def home():
-    return render_template("index.html", clients=CLIENTS, systems=systems_wa(), system_cats=SYSTEM_CATS)
+    saude = [x for x in SEGS if x["saude"]]
+    return render_template("index.html", clients=CLIENTS, systems=systems_wa(), system_cats=SYSTEM_CATS, saude=saude)
 
 
 @app.route("/projetos")
@@ -140,7 +164,7 @@ def sistemas():
 def projeto(slug):
     project_data = next((item for item in ALL_PROJECTS if item["slug"] == slug), None)
     if not project_data:
-        return "Projeto não encontrado", 404
+        abort(404)
     project_whatsapp = whatsapp_url(
         f"Olá! Vi o projeto {project_data['name']} no site da Liviz Software e gostaria de conversar sobre uma solução para o meu negócio."
     )
@@ -198,6 +222,46 @@ def contato():
                     status = "error"
 
     return render_template("contato.html", status=status, form_data=form_data)
+
+
+# ======================================================================= páginas por segmento e Google
+@app.route("/<slug>")
+def segmento(slug):
+    seg = SEG_MAP.get(slug)
+    if not seg:
+        abort(404)
+    cliente = next((c for c in CLIENTS if c["slug"] == seg.get("cliente")), None)
+    irmaos = [x for x in SEGS if x["cat"] == seg["cat"] and x["slug"] != slug][:3]
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}}
+                             for q, r in seg.get("faq", [])]} if seg.get("faq") else None
+    return render_template("segmento.html", seg=seg, cliente=cliente, irmaos=irmaos, seg_whatsapp=whatsapp_url(seg["wa"]), faq_ld=faq_ld)
+
+
+@app.route("/privacidade")
+def privacidade():
+    return render_template("privacidade.html")
+
+
+@app.route("/robots.txt")
+def robots():
+    return Response(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    urls = [("/", "1.0"), (url_for("sistemas"), "0.7"), (url_for("projetos"), "0.7"), (url_for("contato"), "0.5"),
+            (url_for("privacidade"), "0.2")]
+    urls += [(url_for("segmento", slug=x["slug"]), "0.9" if x["saude"] else "0.6") for x in SEGS]
+    urls += [(url_for("projeto", slug=c["slug"]), "0.5") for c in CLIENTS]
+    corpo = "".join(f"<url><loc>{SITE_URL}{u}</loc><priority>{p}</priority></url>" for u, p in urls)
+    xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{corpo}</urlset>'
+    return Response(xml, mimetype="application/xml")
+
+
+@app.errorhandler(404)
+def nao_encontrado(_e):
+    return render_template("404.html"), 404
 
 
 if __name__ == "__main__":

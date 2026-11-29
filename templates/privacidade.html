@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Política de privacidade | Liviz Software{% endblock %}
+{% block description %}Como a Liviz Software trata os dados de quem visita o site e entra em contato.{% endblock %}
+{% block content %}
+<section class="page legal">
+  <label>PRIVACIDADE</label>
+  <h1>Política de privacidade</h1>
+  <p>Esta página explica quais dados o site da Liviz Software recebe, para que usamos e como você pode pedir a exclusão. Ela vale para o site livizsoftware.com.br; os sistemas que entregamos aos clientes têm regras próprias, combinadas em contrato.</p>
+  <h2>Dados que você nos envia</h2>
+  <p>Quando você preenche o formulário de contato ou fala com a gente pelo WhatsApp, recebemos o que você informar: nome, e-mail, telefone, empresa e a mensagem. Usamos esses dados só para responder e conversar sobre o seu projeto. Não vendemos nem repassamos para outras empresas.</p>
+  <h2>Cookies e medição</h2>
+  <p>O site pode usar ferramentas de medição (Google Analytics, Google Tag Manager e Pixel da Meta) para saber quantas pessoas visitam cada página, de onde vieram e quantas clicaram para falar com a gente. Essas ferramentas usam cookies e não nos mostram quem você é. Você pode bloquear ou apagar cookies nas configurações do seu navegador.</p>
+  <h2>Seus direitos</h2>
+  <p>Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar os dados que nos enviou. É só escrever para <a href="mailto:{{ contact_email }}">{{ contact_email }}</a> ou chamar no WhatsApp {{ whatsapp_number_display }}.</p>
+  <p class="muted">Atualizada em 29/11/2026.</p>
+</section>
+{% endblock %}

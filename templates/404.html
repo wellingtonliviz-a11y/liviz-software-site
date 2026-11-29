@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Página não encontrada | Liviz Software{% endblock %}
+{% block content %}
+<section class="page legal">
+  <label>ERRO 404</label>
+  <h1>Esta página não existe.</h1>
+  <p>O endereço pode ter mudado. Veja os sistemas por segmento ou fale com a gente.</p>
+  <a class="btn" href="{{ url_for('segmento', slug='sistema-de-faturamento-medico') }}">Sistema de faturamento médico</a>
+  <a class="btn ghost" href="{{ url_for('sistemas') }}">Todos os sistemas</a>
+</section>
+{% endblock %}

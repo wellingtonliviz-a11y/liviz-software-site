@@ -1,30 +1,42 @@
 {% extends "base.html" %}{% from "_cards.html" import project_card, systems_carousel %}
-{% block title %}Liviz Software | Tecnologia que simplifica negócios{% endblock %}
+{% block title %}Sistema de Faturamento Médico e para Clínicas | Liviz Software{% endblock %}
+{% block description %}Sistema de faturamento médico para empresas de faturamento, clínicas e médicos: produção por convênio, glosas e recursos com prazo, fechamento por médico e portal com a sua marca. Também temos modelos prontos para outros segmentos.{% endblock %}
+{% block segmento %}inicio{% endblock %}
 {% block content %}
-<section class="hero">
+<section class="hero hero-saude">
   <div class="hero-text">
-    <label>SISTEMAS SOB MEDIDA • AUTOMAÇÃO • TECNOLOGIA</label>
-    <h1>Software pensado para o <span>seu negócio.</span></h1>
-    <p>Transformamos necessidades reais em sistemas simples, organizados e acessíveis para reduzir tarefas manuais e dar mais controle à sua operação.</p>
+    <label>FATURAMENTO MÉDICO • CLÍNICAS • CONSULTÓRIOS</label>
+    <h1>Fechamento do mês sem planilha. <span>Nenhuma glosa esquecida.</span></h1>
+    <p>Sistema para empresas de faturamento, clínicas e médicos: produção por convênio, glosas e recursos com prazo, repasse dos hospitais e o fechamento de cada médico, com um portal da sua marca.</p>
     <div class="hero-actions">
-      <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Solicitar um orçamento</a>
-      <a class="btn ghost" href="#projetos">Conhecer projetos</a>
+      <a class="btn" href="{{ whatsapp_saude }}" target="_blank" rel="noopener" data-cta="hero-agendar">Agendar uma demonstração</a>
+      <a class="btn ghost" href="{{ url_for('segmento', slug='sistema-de-faturamento-medico') }}">Ver o sistema de faturamento</a>
     </div>
-    <div class="hero-trust"><span>✓ Soluções personalizadas</span><span>✓ Desenvolvimento focado no processo real</span><span>✓ {{ clients|length }} clientes ativos</span></div>
+    <div class="hero-trust"><span>✓ Em uso pela Consulmed</span><span>✓ Acesso por perfil e dados protegidos</span><span>✓ Portal com a sua marca</span></div>
   </div>
 
-  <div class="hero-visual" aria-hidden="true">
-    <div class="hero-orb">
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="hero-card"><img src="{{ url_for('static', filename='img/logo.png') }}" alt=""></div>
-    </div>
+  <div class="hero-visual hero-shot">
+    <figure class="browser">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Painel do faturamento · dados de exemplo</span></div>
+      <img src="{{ url_for('static', filename='img/clientes/consulmed/tela-01.webp') }}" alt="Painel do sistema de faturamento médico com produção, glosas e pagamentos (dados de exemplo)" width="1000" height="1000">
+    </figure>
+  </div>
+</section>
+
+<section class="section saude" id="saude">
+  <label>ÁREA DA SAÚDE</label>
+  <h2>Feito para a rotina de quem cuida do faturamento e da clínica.</h2>
+  <div class="grid three">
+    {% for x in saude %}<a class="card saude-card" href="{{ url_for('segmento', slug=x.slug) }}">
+      <div class="saude-img"><img src="{{ url_for('static', filename=x.image) }}" alt="{{ x.full }}" loading="lazy"></div>
+      <small>{{ x.kicker|title }}</small><h3>{{ x.h1 }}</h3><p>{{ x.lead }}</p><b>Conhecer →</b>
+    </a>{% endfor %}
   </div>
 </section>
 
 <section class="section" id="solucoes">
-  <label>O QUE FAZEMOS</label>
-  <h2>Tecnologia aplicada à rotina da empresa.</h2>
+  <label>OUTROS SEGMENTOS</label>
+  <h2>Também fazemos sistemas para outros negócios.</h2>
   <p class="lead">Não partimos de um sistema genérico. Entendemos o processo e desenvolvemos a solução de acordo com a necessidade do negócio.</p>
   <div class="grid three">
     <article><i>01</i><h3>Sistemas personalizados</h3><p>Aplicações desenvolvidas para centralizar informações e atender ao fluxo real da empresa.</p></article>
@@ -64,9 +76,9 @@
 
 <section class="banner">
   <label>VAMOS CONSTRUIR?</label>
-  <h2>Tem um processo que ainda depende de planilhas, mensagens ou controles manuais?</h2>
-  <p>Conte como sua empresa trabalha. Podemos transformar esse processo em uma solução própria.</p>
-  <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Solicitar um orçamento</a>
+  <h2>Seu faturamento ainda depende de planilhas e mensagens?</h2>
+  <p>Mostramos o sistema funcionando com dados de exemplo, pelo WhatsApp ou por vídeo.</p>
+  <a class="btn" href="{{ whatsapp_saude }}" target="_blank" rel="noopener" data-cta="rodape-agendar">Agendar uma demonstração</a>
   <a class="btn ghost" href="{{ url_for('contato') }}">Outras formas de contato</a>
 </section>
 {% endblock %}

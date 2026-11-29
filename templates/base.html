@@ -4,7 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{% block title %}Liviz Software{% endblock %}</title>
-  <meta name="description" content="Liviz Software — sistemas sob medida, automações e tecnologia que simplifica negócios.">
+  {%- set page_desc %}{% block description %}Sistemas online para empresas de faturamento médico, clínicas e outros segmentos: modelos prontos com a sua marca ou sistema sob medida. Liviz Software.{% endblock %}{% endset %}
+  <meta name="description" content="{{ page_desc|trim }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Liviz Software">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="{{ self.title()|trim }}">
+  <meta property="og:description" content="{{ page_desc|trim }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ site_url }}{% block og_image %}{{ url_for('static', filename='img/og-liviz.png') }}{% endblock %}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% if tracking.gsc %}<meta name="google-site-verification" content="{{ tracking.gsc }}">{% endif %}
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Organization", "name": "Liviz Software",
+    "url": site_url, "logo": site_url ~ url_for('static', filename='img/logo.png'), "email": contact_email,
+    "description": "Sistemas online para faturamento médico, clínicas e outros segmentos, com a marca do cliente.",
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-92720-6740", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"},
+    "sameAs": ["https://www.instagram.com/livizsoftware", "https://www.tiktok.com/@livizsoftware"]}|tojson }}</script>
+  {% block jsonld %}{% endblock %}
+  {% include "_medicao.html" %}
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,9 +36,10 @@
       document.documentElement.classList.add('intro-on');
     }
   </script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='7') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='8') }}">
 </head>
-<body>
+<body data-segmento="{% block segmento %}{% endblock %}">
+  {% if tracking.gtm %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ tracking.gtm }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
   <div class="intro" aria-hidden="true">
     <div class="intro-glow"></div>
     <img src="{{ url_for('static', filename='img/logo.png') }}" alt="">
@@ -34,14 +53,14 @@
 
     <nav>
         <a href="{{ url_for('home') }}">Início</a>
-        <a href="{{ url_for('home') }}#solucoes">Soluções</a>
+        <a href="{{ url_for('segmento', slug='sistema-de-faturamento-medico') }}">Faturamento médico</a>
         <a href="{{ url_for('projetos') }}">Clientes</a>
         <a href="{{ url_for('sistemas') }}">Sistemas</a>
                 <a href="{{ url_for('home') }}#sobre">Sobre</a>
     </nav>
 
-    <a href="{{ url_for('home') }}#projetos" class="btn-orcamento header-projetos">
-        Nossos Projetos
+    <a href="{{ whatsapp_saude }}" class="btn-orcamento header-projetos" target="_blank" rel="noopener" data-cta="topo">
+        Falar com a Liviz
     </a>
 </header>
 
@@ -60,7 +79,33 @@
       <span>•</span>
       <a href="{{ whatsapp_url }}" target="_blank" rel="noopener">{{ whatsapp_number_display }}</a>
     </div>
-    <small>© 2026 Liviz Software. Todos os direitos reservados.</small>
+    <nav class="footer-segs" aria-label="Sistemas por segmento">
+      {% for x in segs %}<a href="{{ url_for('segmento', slug=x.slug) }}">{{ x.name }}</a>{% endfor %}
+    </nav>
+    <small>© 2026 Liviz Software. Todos os direitos reservados. · <a href="{{ url_for('privacidade') }}">Privacidade</a></small>
   </footer>
+  <div class="cookie-bar" id="cookie-bar" hidden>
+    <span>Usamos cookies para entender como o site é usado e melhorar o atendimento. <a href="{{ url_for('privacidade') }}">Saiba mais</a></span>
+    <button type="button" id="cookie-ok">Entendi</button>
+  </div>
+  <script>
+  /* Medição: todo clique no WhatsApp vira evento (GTM: whatsapp_click · GA4: generate_lead · Meta: Contact). */
+  (()=>{window.dataLayer=window.dataLayer||[];
+    const seg=document.body.dataset.segmento||'';
+    document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a)return;
+      const botao=(a.dataset.cta||a.getAttribute('aria-label')||a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60);
+      const d={pagina:location.pathname,segmento:seg,botao:botao};
+      dataLayer.push(Object.assign({event:'whatsapp_click'},d));
+      if(window.gtag)gtag('event','generate_lead',Object.assign({method:'whatsapp'},d));
+      if(window.fbq)fbq('track','Contact',{content_name:seg||location.pathname,content_category:botao});
+    },{capture:true});
+    const f=document.querySelector('form[data-lead]');
+    if(f)f.addEventListener('submit',()=>{dataLayer.push({event:'form_lead',pagina:location.pathname});
+      if(window.gtag)gtag('event','generate_lead',{method:'formulario'});if(window.fbq)fbq('track','Lead');});
+    const bar=document.getElementById('cookie-bar');
+    try{if(!localStorage.getItem('liviz_cookies'))bar.hidden=false}catch(e){bar.hidden=false}
+    document.getElementById('cookie-ok').addEventListener('click',()=>{bar.hidden=true;try{localStorage.setItem('liviz_cookies','ok')}catch(e){}});
+  })();
+  </script>
 </body>
 </html>

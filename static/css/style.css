@@ -417,3 +417,51 @@ header nav a:hover::after {
   .carousel-more[hidden]{display:none}
   .carousel-chips{flex-wrap:wrap;overflow:visible}
 }
+
+/* ---------- V4 · foco na área médica, páginas por segmento, medição ---------- */
+.hero-saude h1{font-size:clamp(38px,5.2vw,66px)}
+.hero-shot{min-height:0}
+.browser{margin:0;width:100%;border-radius:16px;overflow:hidden;border:1px solid #2a3858;background:#0b1224;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(124,58,237,.18)}
+.browser-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#0e1730;border-bottom:1px solid #22304d}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:#33405f}.browser-bar i:first-child{background:#f87171}.browser-bar i:nth-child(2){background:#fbbf24}.browser-bar i:nth-child(3){background:#34d399}
+.browser-bar span{margin-left:10px;font-size:12px;color:#9eabc2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser img{display:block;width:100%;height:auto}
+.hero-shot .browser{transform:perspective(1400px) rotateY(-6deg) rotateX(2deg)}
+.saude .grid{margin-top:26px}
+.saude-card{padding:0;overflow:hidden;display:flex;flex-direction:column}.saude-card>*:not(.saude-img){margin-left:24px;margin-right:24px}
+.saude-img{aspect-ratio:16/9;overflow:hidden;background:#080d18;margin-bottom:18px}.saude-img img{width:100%;height:100%;object-fit:cover;display:block}
+.saude-card h3{font-size:21px;line-height:1.25;margin:6px 0 8px}.saude-card p{margin:0 0 14px;font-size:15px}.saude-card b{margin-top:auto;margin-bottom:24px}
+.seg-hero{padding:70px 8% 60px;max-width:1400px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;font-family:Montserrat,"Segoe UI",Arial,sans-serif}
+.seg-back{display:inline-block;color:#aebbd0;font-size:14px;margin-bottom:26px}
+.seg-hero label,.section label{font-size:12px;letter-spacing:3px;font-weight:800;color:#aebbd0}
+.seg-hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.08;margin:14px 0 16px;font-weight:800;letter-spacing:-.02em}
+.seg-saude h1{background:linear-gradient(180deg,#fff 0%,#eadcff 40%,#b98cff 75%,#6f8cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.seg-hero p{color:var(--muted);font-size:18px;max-width:640px}
+.seg-hero-img{margin:0}.seg-hero-img>img{width:100%;border-radius:22px;border:1px solid var(--line);display:block}
+.dores{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.dores li{padding:16px 18px 16px 48px;border:1px solid #3a2340;border-radius:14px;background:linear-gradient(145deg,#1a0f22,#0b0f1d);color:#e6dcef;position:relative}
+.dores li:before{content:"✕";position:absolute;left:18px;top:15px;color:#f472b6;font-weight:900}
+.four{grid-template-columns:repeat(4,1fr)}.recursos{margin-top:26px}.recursos article{padding:22px}.recursos h3{margin:0 0 6px;font-size:18px}.recursos p{margin:0;font-size:15px}
+.seg-itens{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.seg-itens li{padding:14px 16px;border:1px solid #24314b;border-radius:12px;background:#080e1c;color:#dce5f7}.seg-itens li:before{content:'✓';color:#22d3ee;font-weight:900;margin-right:9px}
+.passos{margin-top:26px}.passos h3{margin:8px 0 6px}
+.seg-cliente-box,.seg-seg-box{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:36px;background:radial-gradient(circle at 90% 0,#24164a,transparent 45%),#0b1223}
+.seg-cliente-logo{height:200px;border-radius:18px;display:grid;place-items:center;overflow:hidden}.seg-cliente-logo img{max-width:80%;max-height:80%}
+.seg-cliente-box h2,.seg-seg-box h2{font-size:34px;line-height:1.15;margin:8px 0 10px}.seg-cliente-box p{color:var(--muted)}.seg-link{color:#c084fc;font-weight:700}
+.seg-seg-box{grid-template-columns:1fr 1fr}.seg-seg-box ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.seg-seg-box li{padding:12px 14px 12px 42px;border:1px solid #1f3b44;border-radius:12px;background:#07131a;color:#d7f3f8;position:relative}.seg-seg-box li:before{content:"🔒";position:absolute;left:14px;top:11px;font-size:14px}
+.seg-faq details{border:1px solid var(--line);border-radius:14px;background:#0b1223;margin-top:12px;padding:0 20px}
+.seg-faq summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none}.seg-faq summary::-webkit-details-marker{display:none}.seg-faq summary:after{content:"+";float:right;color:#c084fc;font-size:20px;line-height:1}
+.seg-faq details[open] summary:after{content:"–"}.seg-faq details p{color:var(--muted);margin:0 0 18px}
+.sys-card h3 a:hover{color:#c084fc}
+.footer-segs{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px 16px;max-width:980px;margin:18px auto;font-size:13px}.footer-segs a{color:#7f8da7}.footer-segs a:hover{color:#c084fc}
+footer small a{text-decoration:underline}
+.legal{max-width:860px}.legal h2{font-size:24px;margin:32px 0 6px}.legal a{color:#c084fc}.legal .muted{font-size:14px}
+.cookie-bar{position:fixed;left:16px;right:90px;bottom:16px;z-index:20;max-width:640px;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:#0e1730f2;border:1px solid #2a3858;color:#cbd5e7;font-size:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cookie-bar a{color:#c084fc;text-decoration:underline}.cookie-bar button{flex:none;border:0;border-radius:10px;padding:9px 16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#7c3aed,#2563eb);cursor:pointer}
+.cookie-bar[hidden]{display:none}
+@media(max-width:1000px){.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.seg-hero{grid-template-columns:1fr;padding-top:40px}.hero-shot .browser{transform:none}.seg-cliente-box,.seg-seg-box{grid-template-columns:1fr;padding:24px}.seg-cliente-logo{height:140px}.four{grid-template-columns:1fr}.cookie-bar{right:16px;bottom:84px;flex-direction:column;align-items:stretch}}
+.seg-back{display:block!important;width:max-content}
+.hero-shot .browser,.seg-hero-img .browser{max-width:560px;margin:0 auto}
+@media(max-width:850px){.hero-saude .hero-visual{order:2;min-height:0;margin-top:10px}.hero-saude .hero-text{order:1}}

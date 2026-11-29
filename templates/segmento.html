@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}{{ seg.title }}{% endblock %}
+{% block description %}{{ seg.description }}{% endblock %}
+{% block segmento %}{{ seg.slug }}{% endblock %}
+{% block og_image %}{{ url_for('static', filename=seg.image) }}{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": seg.full,
+  "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": seg.description, "url": canonical,
+  "image": site_url ~ url_for('static', filename=seg.image), "publisher": {"@type": "Organization", "name": "Liviz Software", "url": site_url}}|tojson }}</script>
+{% if faq_ld %}<script type="application/ld+json">{{ faq_ld|tojson }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+<section class="seg-hero{{ ' seg-saude' if seg.saude }}">
+  <div class="seg-hero-text">
+    <a class="seg-back" href="{{ url_for('sistemas') }}">← Todos os sistemas</a>
+    <label>{{ seg.kicker }}</label>
+    <h1>{{ seg.h1 }}</h1>
+    <p>{{ seg.lead }}</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ seg_whatsapp }}" target="_blank" rel="noopener" data-cta="seg-topo">{{ seg.cta }}</a>
+      {% if seg.demo %}<a class="btn ghost" href="{{ seg.demo }}" target="_blank" rel="noopener">Ver demonstração ↗</a>
+      {% elif seg.rico %}<a class="btn ghost" href="#como-funciona">Como funciona</a>{% endif %}
+    </div>
+    {% if seg.saude %}<div class="hero-trust"><span>✓ Online, sem instalar nada</span><span>✓ Acesso por perfil</span><span>✓ Com a sua marca</span></div>{% endif %}
+  </div>
+  <figure class="seg-hero-img">
+    {% if cliente %}<div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Em uso pela {{ cliente.name }} · dados de exemplo</span></div>
+      <img src="{{ url_for('static', filename=cliente.gallery[0][0]) }}" alt="{{ cliente.gallery[0][1] }}" width="1000" height="1000"></div>
+    {% else %}<img src="{{ url_for('static', filename=seg.image) }}" alt="{{ seg.full }}" width="900" height="900">{% endif %}
+  </figure>
+</section>
+
+{% if seg.dores %}
+<section class="section seg-dores">
+  <label>SE ISSO ACONTECE AÍ</label>
+  <h2>O que o faturamento feito na planilha custa todo mês.</h2>
+  <ul class="dores">{% for d in seg.dores %}<li>{{ d }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section class="section" id="recursos">
+  <label>O QUE O SISTEMA FAZ</label>
+  <h2>{{ 'Tudo o que o faturamento precisa, num lugar só.' if seg.rico else seg.full ~ ' completo.' }}</h2>
+  {% if seg.recursos %}
+  <div class="grid four recursos">{% for t, txt in seg.recursos %}<article><h3>{{ t }}</h3><p>{{ txt }}</p></article>{% endfor %}</div>
+  {% else %}
+  <ul class="seg-itens">{% for i in seg.itens %}<li>{{ i }}</li>{% endfor %}<li>Com o nome, as cores e o logo do seu negócio</li><li>Funciona no computador e no celular</li></ul>
+  {% endif %}
+</section>
+
+{% if seg.passos %}
+<section class="section" id="como-funciona" style="padding-top:0">
+  <label>COMO FUNCIONA</label>
+  <h2>Do primeiro contato ao fechamento do mês.</h2>
+  <div class="grid three passos">{% for t, txt in seg.passos %}<article><i>{{ '%02d'|format(loop.index) }}</i><h3>{{ t }}</h3><p>{{ txt }}</p></article>{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if cliente %}
+<section class="section seg-cliente" style="padding-top:0">
+  <div class="seg-cliente-box">
+    <div class="seg-cliente-logo" style="background:{{ cliente.logo_bg }}"><img src="{{ url_for('static', filename=cliente.logo) }}" alt="{{ cliente.name }}" loading="lazy"></div>
+    <div>
+      <label>CLIENTE ATIVO</label>
+      <h2>A {{ cliente.name }} usa no dia a dia.</h2>
+      <p>{{ cliente.description }}</p>
+      <a class="seg-link" href="{{ url_for('projeto', slug=cliente.slug) }}">Ver as telas do sistema da {{ cliente.name }} →</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if seg.seguranca %}
+<section class="section seg-seguranca" style="padding-top:0">
+  <div class="seg-seg-box">
+    <div><label>SEGURANÇA E LGPD</label><h2>Dados de paciente tratados com o cuidado que exigem.</h2></div>
+    <ul>{% for x in seg.seguranca %}<li>{{ x }}</li>{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+
+{% if seg.faq %}
+<section class="section seg-faq" style="padding-top:0">
+  <label>PERGUNTAS FREQUENTES</label>
+  <h2>Antes de conversar com a gente.</h2>
+  {% for q, r in seg.faq %}<details><summary>{{ q }}</summary><p>{{ r }}</p></details>{% endfor %}
+</section>
+{% endif %}
+
+{% if irmaos %}
+<section class="section" style="padding-top:0">
+  <div class="section-head"><div><label>VEJA TAMBÉM</label><h2>Outros sistemas do segmento.</h2></div><a href="{{ url_for('sistemas') }}">Ver todos →</a></div>
+  <div class="grid three">{% for x in irmaos %}<a class="card saude-card" href="{{ url_for('segmento', slug=x.slug) }}">
+    <div class="saude-img"><img src="{{ url_for('static', filename=x.image) }}" alt="{{ x.full }}" loading="lazy"></div>
+    <small>{{ x.name }}</small><h3>{{ x.h1 }}</h3><b>Conhecer →</b></a>{% endfor %}</div>
+</section>
+{% endif %}
+
+<section class="banner">
+  <label>VAMOS CONVERSAR?</label>
+  <h2>{{ 'Quer ver o faturamento da sua empresa organizado assim?' if seg.rico else 'Quer o ' ~ seg.full|lower ~ ' com a sua marca?' }}</h2>
+  <p>Mostramos o sistema funcionando com dados de exemplo, pelo WhatsApp ou por vídeo.</p>
+  <a class="btn" href="{{ seg_whatsapp }}" target="_blank" rel="noopener" data-cta="seg-rodape">{{ seg.cta }}</a>
+</section>
+{% endblock %}
