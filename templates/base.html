@@ -97,6 +97,13 @@
   <script>
   /* Medição: todo clique no WhatsApp vira evento (GTM: whatsapp_click · GA4: generate_lead · Meta: Contact). */
   (()=>{window.dataLayer=window.dataLayer||[];
+    /* Aviso no celular do dono (ntfy): visita nova e clique no WhatsApp. ?eu=1 marca o aparelho como seu (sem aviso). */
+    let eu=false;try{if(/[?&]eu=1/.test(location.search))localStorage.setItem('liviz_eu','1');eu=localStorage.getItem('liviz_eu')==='1'}catch(e){}
+    const utm=(location.search.match(/[?&]utm_source=([^&]+)/)||[])[1]||'';
+    function aviso(d){if(eu)return;try{const ref=sessionStorage.getItem('liviz_ref')||document.referrer;
+      const b=new Blob([JSON.stringify(Object.assign({pagina:location.pathname,ref:ref,utm:decodeURIComponent(utm)},d))],{type:'application/json'});
+      navigator.sendBeacon?navigator.sendBeacon('/aviso',b):fetch('/aviso',{method:'POST',body:b,keepalive:true})}catch(e){}}
+    try{if(!sessionStorage.getItem('liviz_v')){sessionStorage.setItem('liviz_v','1');sessionStorage.setItem('liviz_ref',document.referrer);aviso({tipo:'visita'})}}catch(e){}
     const seg=document.body.dataset.segmento||'';
     document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a)return;
       const botao=(a.dataset.cta||a.getAttribute('aria-label')||a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60);
@@ -104,6 +111,7 @@
       dataLayer.push(Object.assign({event:'whatsapp_click'},d));
       if(window.gtag)gtag('event','generate_lead',Object.assign({method:'whatsapp'},d));
       if(window.fbq)fbq('track','Contact',{content_name:seg||location.pathname,content_category:botao});
+      aviso({tipo:'whatsapp',botao:botao});
     },{capture:true});
     const f=document.querySelector('form[data-lead]');
     if(f)f.addEventListener('submit',()=>{dataLayer.push({event:'form_lead',pagina:location.pathname});

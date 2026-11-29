@@ -61,3 +61,9 @@ Acesse: http://127.0.0.1:5000
 ## Próximas etapas
 - Ativar o e-mail contato@livizsoftware.com.br após validação do domínio.
 - Publicar e apontar livizsoftware.com.br para a hospedagem.
+
+
+## Aviso no celular (ntfy)
+- `NTFY_TOPIC`: tópico do app ntfy. Com ele, chega aviso a cada visita nova, a cada clique no WhatsApp e a cada formulário enviado.
+- `NTFY_VISITAS=0` desliga só o aviso de visita.
+- Para não receber aviso das suas próprias visitas, abra uma vez `https://www.livizsoftware.com.br/?eu=1` em cada aparelho seu.
