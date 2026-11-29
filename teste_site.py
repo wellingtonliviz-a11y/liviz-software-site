@@ -1,0 +1,101 @@
+"""Testes do site: páginas, segmentos, Google (sitemap, robots, dados estruturados) e medição. Rodar: python teste_site.py"""
+import importlib, json, os, re, sys, unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+for k in ("GTM_ID", "GA4_ID", "META_PIXEL_ID", "GOOGLE_SITE_VERIFICATION", "SITE_URL"):
+    os.environ.pop(k, None)
+import app as site  # noqa: E402
+
+
+def carregar(**env):
+    """Recarrega o app com as variáveis de ambiente dadas (como no Render)."""
+    for k in ("GTM_ID", "GA4_ID", "META_PIXEL_ID", "GOOGLE_SITE_VERIFICATION"):
+        os.environ.pop(k, None)
+    os.environ.update(env)
+    mod = importlib.reload(site)
+    mod.app.config["TESTING"] = True
+    return mod
+
+
+class SiteTest(unittest.TestCase):
+    def setUp(self):
+        self.s = carregar()
+        self.c = self.s.app.test_client()
+
+    def get(self, url, code=200):
+        r = self.c.get(url)
+        self.assertEqual(r.status_code, code, url)
+        return r.get_data(as_text=True)
+
+    def test_paginas_principais(self):
+        for url in ["/", "/sistemas", "/projetos", "/contato", "/privacidade", "/projetos/consulmed"]:
+            html = self.get(url)
+            self.assertIn('<link rel="canonical" href="https://livizsoftware.com.br', html)
+            self.assertIn('og:image', html)
+            self.assertIn('"@type": "Organization"', html)
+
+    def test_inicio_fala_da_area_medica(self):
+        html = self.get("/")
+        self.assertIn("Fechamento do mês sem planilha", html)
+        self.assertIn("/sistema-de-faturamento-medico", html)
+        self.assertIn("Em uso pela Consulmed", html)
+        self.assertLess(html.index("consulmed-logo"), html.index("gaucha-lanches-logo"))   # Consulmed primeiro
+
+    def test_uma_pagina_por_segmento(self):
+        self.assertEqual(len(self.s.SEGS), 24)
+        for seg in self.s.SEGS:
+            html = self.get("/" + seg["slug"])
+            self.assertIn(f"<title>{seg['title']}</title>", html.replace("&amp;", "&"))
+            self.assertIn('"@type": "SoftwareApplication"', html)
+            self.assertIn(f'data-segmento="{seg["slug"]}"', html)
+            self.assertIn("wa.me/", html)
+
+    def test_faturamento_medico_completo(self):
+        html = self.get("/sistema-de-faturamento-medico")
+        for txt in ["Glosas e recursos", "Repasse dos hospitais", "Fechamento mensal", "Portal com a sua marca", "SEGURANÇA E LGPD",
+                    "A Consulmed usa no dia a dia", '"@type": "FAQPage"', "Como funciona"]:
+            self.assertIn(txt, html)
+        self.assertNotIn("TISS", html)   # o sistema não gera XML TISS: o site não promete
+
+    def test_barbearia_e_hotel_pet_fora_da_saude(self):
+        cats = {s["num"]: s["cat"] for s in self.s.SYSTEMS}
+        self.assertEqual(cats["14"], "beleza_pet"); self.assertEqual(cats["25"], "beleza_pet"); self.assertEqual(cats["01"], "saude")
+
+    def test_sitemap_e_robots(self):
+        xml = self.get("/sitemap.xml")
+        locs = re.findall(r"<loc>([^<]+)</loc>", xml)
+        self.assertIn("https://livizsoftware.com.br/sistema-de-faturamento-medico", locs)
+        self.assertEqual(len([u for u in locs if "/sistema-" in u]), 24)
+        self.assertEqual(len(locs), len(set(locs)))
+        for u in locs:
+            self.get(u.replace("https://livizsoftware.com.br", "") or "/")
+        robots = self.get("/robots.txt")
+        self.assertIn("Sitemap: https://livizsoftware.com.br/sitemap.xml", robots)
+
+    def test_404(self):
+        self.assertIn("Esta página não existe", self.get("/nao-existe", 404))
+        self.get("/projetos/nao-existe", 404)
+
+    def test_medicao_desligada_sem_variaveis(self):
+        html = self.get("/")
+        for txt in ["googletagmanager.com/gtm.js", "gtag/js", "fbevents.js", "google-site-verification"]:
+            self.assertNotIn(txt, html)
+        self.assertIn("whatsapp_click", html)     # o evento fica pronto mesmo sem as ferramentas
+
+    def test_medicao_ligada_pelas_variaveis(self):
+        s = carregar(GTM_ID="GTM-TESTE1", GA4_ID="G-TESTE2", META_PIXEL_ID="1234567890", GOOGLE_SITE_VERIFICATION="abc123")
+        html = s.app.test_client().get("/sistema-de-faturamento-medico").get_data(as_text=True)
+        self.assertIn('"GTM-TESTE1"', html); self.assertIn("ns.html?id=GTM-TESTE1", html)
+        self.assertIn("gtag/js?id=G-TESTE2", html)
+        self.assertIn("fbq('init',\"1234567890\")", html)
+        self.assertIn('<meta name="google-site-verification" content="abc123">', html)
+
+    def test_dados_estruturados_sao_json_valido(self):
+        for url in ["/", "/sistema-de-faturamento-medico", "/sistema-para-pizzaria"]:
+            for bloco in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.get(url), re.S):
+                json.loads(bloco)
+
+
+if __name__ == "__main__":
+    unittest.main()

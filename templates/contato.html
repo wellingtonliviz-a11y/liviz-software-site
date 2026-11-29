@@ -7,7 +7,7 @@
   <p>Explique brevemente o que sua empresa precisa. A mensagem será enviada diretamente para a Liviz Software.</p>
 </section>
 <section class="section contact">
-  <form method="post" id="contact-form">
+  <form data-lead method="post" id="contact-form">
     {% if status == 'success' %}<div class="success">✓ Mensagem enviada com sucesso! Em breve entraremos em contato.</div>{% endif %}
     {% if status == 'required' %}<div class="form-error">Preencha nome, e-mail e mensagem.</div>{% endif %}
     {% if status == 'error' %}<div class="form-error">Não foi possível enviar agora. Tente novamente ou fale conosco pelo WhatsApp.</div>{% endif %}

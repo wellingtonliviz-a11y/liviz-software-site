@@ -1,4 +1,4 @@
-# Liviz Software — Site V3
+# Liviz Software — Site V4
 
 Site institucional/comercial em Flask.
 
@@ -14,6 +14,32 @@ Site institucional/comercial em Flask.
 - Seção Sobre e posicionamento comercial.
 - Formulário prepara a mensagem e encaminha a conversa para WhatsApp (não depende do e-mail estar ativo).
 - Layout responsivo.
+
+## Atualizações V4 (Raio-X AIVO, foco na área médica)
+- Página inicial com a área médica na frente: faturamento médico, clínica odontológica e veterinária.
+- Uma página por modelo pronto (24), com título e descrição próprios para o Google: `/sistema-de-faturamento-medico`,
+  `/sistema-para-pizzaria`... Textos em `segmentos.py` (os da saúde são escritos à mão; os demais vêm de `sistemas.json`).
+- `/sitemap.xml`, `/robots.txt`, página 404, `/privacidade`, aviso de cookies, prévia do link (`static/img/og-liviz.png`)
+  e dados estruturados (empresa, sistema e perguntas frequentes).
+- Medição pronta: todo clique no WhatsApp vira evento (`whatsapp_click` no GTM, `generate_lead` no GA4, `Contact` na Meta),
+  com a página e o segmento de onde veio. Formulário de contato: `form_lead` / `Lead`.
+
+## Medição e Google (Render > Environment)
+| Variável | Onde pegar | Exemplo |
+|---|---|---|
+| `GTM_ID` | Google Tag Manager > contêiner | `GTM-ABC1234` |
+| `GA4_ID` | Google Analytics > Administrador > Fluxos de dados | `G-ABC123XYZ` |
+| `META_PIXEL_ID` | Meta > Gerenciador de Eventos > Pixel | `123456789012345` |
+| `GOOGLE_SITE_VERIFICATION` | Search Console > Verificação por tag HTML (só o código do `content`) | `abcDEF123...` |
+| `SITE_URL` | endereço oficial (padrão `https://livizsoftware.com.br`) | |
+
+Vazia = a ferramenta não carrega. Se usar o GA4 dentro do GTM, deixe `GA4_ID` vazio para não contar duas vezes.
+Depois de verificar no Search Console, envie `https://livizsoftware.com.br/sitemap.xml` em Sitemaps.
+
+## Testes
+```bash
+python teste_site.py
+```
 
 ## Rodar localmente
 ```bash
