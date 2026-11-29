@@ -39,20 +39,18 @@ h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0}
 .trat{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .trat button{border:1.5px solid var(--lilas2);background:var(--branco);color:var(--ameixa);border-radius:12px;padding:9px 14px;font:500 15px "DM Sans",sans-serif;cursor:pointer}
 .trat button.on{background:var(--ameixa);border-color:var(--ameixa);color:#fff}
-.comparar{position:relative;border-radius:28px;overflow:hidden;background:#f3d9d6;aspect-ratio:5/4;user-select:none;touch-action:none;box-shadow:0 40px 80px -40px #2a1d4566}
-.comparar svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.comparar .depois{clip-path:inset(0 0 0 var(--x,50%))}
-.alca{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
-.alca:after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 6px 18px #2a1d4540;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1d45' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:24px;background-repeat:no-repeat;background-position:center}
-.rot{position:absolute;top:18px;padding:6px 12px;border-radius:10px;background:#ffffffd9;font:600 13.5px "DM Sans",sans-serif;pointer-events:none}
-.rot.a{left:18px}.rot.d{right:18px}
-.comparar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.comparar input:focus-visible~.alca:after{box-shadow:0 0 0 4px var(--agua)}
+.galeria figure{margin:0;position:relative;border-radius:28px;overflow:hidden;background:var(--lilas);aspect-ratio:5/4;box-shadow:0 40px 80px -40px #2a1d4566}
+.galeria figure img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.galeria figcaption{position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:12px;background:#ffffffe6;font:600 14.5px "DM Sans",sans-serif;color:var(--ameixa)}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.minis button{padding:0;border:3px solid transparent;border-radius:16px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:5/4}
+.minis button img{width:100%;height:100%;object-fit:cover;display:block}
+.minis button.on{border-color:var(--agua)}.minis button:focus-visible{outline:3px solid var(--ameixa);outline-offset:2px}
 .dica{font-size:14px;color:var(--suave);margin-top:10px;text-align:center}
 /* etapas */
 .sec{padding:80px 0}.sec h2{font-size:clamp(34px,4.2vw,54px)}.sec .lead{color:var(--suave);max-width:600px;margin:12px 0 0;font-size:18px}
 .plano{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;margin-top:34px;background:var(--branco);border-radius:28px;padding:40px}
+.plano .resumo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;margin-bottom:22px}
 .plano .resumo b{display:block;font-size:64px;letter-spacing:-.05em;line-height:1;color:var(--agua)}
 .plano .resumo p{color:var(--suave);margin:8px 0 0}
 .etapas{list-style:none;margin:0;padding:0;position:relative}
@@ -65,7 +63,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0}
 /* dentistas */
 .time{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
 .dent{display:flex;gap:16px;align-items:center}
-.dent .foto{width:88px;height:88px;border-radius:24px;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px}
+.dent img{width:88px;height:88px;border-radius:24px;flex:none;object-fit:cover;display:block;background:var(--lilas)}
 .dent h3{font-size:20px;letter-spacing:-.02em}.dent p{margin:2px 0 0;color:var(--suave);font-size:15px}
 /* avaliação */
 .aval{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--lilas);border-radius:28px;padding:44px}
@@ -86,26 +84,27 @@ h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0}
 <div class="urg"><div class="wrap"><span><b>Está com dor?</b> Atendimento de urgência no mesmo dia.</span><a href="#avaliacao" data-urg>Pedir encaixe</a></div></div>
 <header class="top"><div class="wrap">
   <a class="marca" href="#"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c-3-2-9-2-10 3-1 4 1 7 2 11 1 5 2 8 4 8 2 0 2-6 4-6s2 6 4 6c2 0 3-3 4-8 1-4 3-7 2-11-1-5-7-5-10-3z" fill="#2fb5ad"/></svg>Odonto Lumi</a>
-  <nav><a href="#sorriso">Antes e depois</a><a href="#tratamentos">Tratamentos</a><a href="#equipe">Dentistas</a><a href="#avaliacao">Avaliação</a></nav>
+  <nav><a href="#sorriso">Consultório</a><a href="#tratamentos">Tratamentos</a><a href="#equipe">Dentistas</a><a href="#avaliacao">Avaliação</a></nav>
   <a class="btn" href="#avaliacao">Agendar avaliação</a>
 </div></header>
 
 <section class="hero" id="sorriso"><div class="wrap">
   <div>
-    <h1>Arraste e veja o sorriso que você pode ter.</h1>
-    <p class="lead">Escolha um tratamento e compare o antes e o depois. Na primeira consulta, o dentista monta o plano para o seu caso.</p>
+    <h1>Conheça o consultório antes de sentar na cadeira.</h1>
+    <p class="lead">Veja onde você vai ser atendido e escolha um tratamento para entender cada etapa. Na primeira consulta, o dentista monta o plano para o seu caso.</p>
     <a class="btn agua" href="#avaliacao">Agendar avaliação</a> <a class="btn linha" href="#tratamentos">Como funciona</a>
     <div class="trat" id="trat" role="tablist" aria-label="Tratamento"></div>
   </div>
   <div>
-    <div class="comparar" id="cmp" style="--x:50%">
-      <svg class="antes" id="sv-antes" viewBox="0 0 500 400" aria-hidden="true"></svg>
-      <svg class="depois" id="sv-depois" viewBox="0 0 500 400" aria-hidden="true"></svg>
-      <span class="rot a">Antes</span><span class="rot d">Depois</span>
-      <input type="range" id="cmp-r" min="0" max="100" value="50" aria-label="Comparar antes e depois">
-      <span class="alca"></span>
+    <div class="galeria">
+      <figure><img id="gal-img" src="{{ url_for('static', filename='modelos/fotos/odontologia/consultorio.webp') }}" width="1200" height="960" alt="Consultório odontológico claro, com cadeira e bancada"><figcaption id="gal-leg">Consultório com luz natural</figcaption></figure>
+      <div class="minis" id="gal-minis" aria-label="Fotos do consultório">
+        <button type="button" class="on" aria-pressed="true" data-src="{{ url_for('static', filename='modelos/fotos/odontologia/consultorio.webp') }}" data-leg="Consultório com luz natural" data-alt="Consultório odontológico claro, com cadeira e bancada"><img src="{{ url_for('static', filename='modelos/fotos/odontologia/consultorio.webp') }}" width="1200" height="960" loading="lazy" alt="Consultório"></button>
+        <button type="button" aria-pressed="false" data-src="{{ url_for('static', filename='modelos/fotos/odontologia/cadeira.webp') }}" data-leg="Cadeira e equipamentos novos" data-alt="Cadeira odontológica azul com equipamentos"><img src="{{ url_for('static', filename='modelos/fotos/odontologia/cadeira.webp') }}" width="1200" height="960" loading="lazy" alt="Cadeira odontológica"></button>
+        <button type="button" aria-pressed="false" data-src="{{ url_for('static', filename='modelos/fotos/odontologia/atendimento.webp') }}" data-leg="Avaliação sem pressa" data-alt="Dentista conversando com a paciente na cadeira"><img src="{{ url_for('static', filename='modelos/fotos/odontologia/atendimento.webp') }}" width="1200" height="960" loading="lazy" alt="Dentista conversando com a paciente"></button>
+      </div>
     </div>
-    <div class="dica">Ilustração. Resultados variam de pessoa para pessoa.</div>
+    <div class="dica">Fotos ilustrativas. Clínica e dentistas fictícios.</div>
   </div>
 </div></section>
 
@@ -113,7 +112,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0}
   <h2 id="pl-tit">Clareamento, passo a passo</h2>
   <p class="lead">O caminho do tratamento escolhido acima, da avaliação ao resultado.</p>
   <div class="plano">
-    <div class="resumo"><b id="pl-tempo"></b><p id="pl-desc"></p><a class="btn" style="margin-top:22px" href="#avaliacao" id="pl-ir">Quero avaliar este tratamento</a></div>
+    <div class="resumo"><img id="pl-foto" src="{{ url_for('static', filename='modelos/fotos/odontologia/sorriso.webp') }}" width="900" height="675" loading="lazy" alt=""><b id="pl-tempo"></b><p id="pl-desc"></p><a class="btn" style="margin-top:22px" href="#avaliacao" id="pl-ir">Quero avaliar este tratamento</a></div>
     <ol class="etapas" id="pl-etapas"></ol>
   </div>
 </div></section>
@@ -121,9 +120,9 @@ h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0}
 <section class="sec" id="equipe" style="padding-top:0"><div class="wrap">
   <h2>Quem atende você</h2>
   <div class="time">
-    <div class="dent"><span class="foto" style="background:#2a1d45">MF</span><div><h3>Dra. Marina Faria</h3><p>Ortodontia e alinhadores</p></div></div>
-    <div class="dent"><span class="foto" style="background:#2fb5ad">RB</span><div><h3>Dr. Renato Bastos</h3><p>Implantes e prótese</p></div></div>
-    <div class="dent"><span class="foto" style="background:#8a76c9">JT</span><div><h3>Dra. Júlia Tavares</h3><p>Estética e clareamento</p></div></div>
+    <div class="dent"><img src="{{ url_for('static', filename='modelos/fotos/odontologia/dra-marina.webp') }}" width="240" height="240" loading="lazy" alt="Dra. Marina Faria"><div><h3>Dra. Marina Faria</h3><p>Ortodontia e alinhadores</p></div></div>
+    <div class="dent"><img src="{{ url_for('static', filename='modelos/fotos/odontologia/dr-renato.webp') }}" width="240" height="240" loading="lazy" alt="Dr. Renato Bastos"><div><h3>Dr. Renato Bastos</h3><p>Implantes e prótese</p></div></div>
+    <div class="dent"><img src="{{ url_for('static', filename='modelos/fotos/odontologia/dra-julia.webp') }}" width="240" height="240" loading="lazy" alt="Dra. Júlia Tavares"><div><h3>Dra. Júlia Tavares</h3><p>Estética e clareamento</p></div></div>
   </div>
 </div></section>
 
@@ -160,30 +159,10 @@ h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0}
   };
   var NOMES = Object.keys(T), atual = NOMES[0], $ = function(id){ return document.getElementById(id); };
 
-  // desenho do sorriso: lábios + 8 dentes superiores + 6 inferiores
-  function sorriso(cor, alinhado, falta, gengiva){
-    var s = '<rect width="500" height="400" fill="#f3d9d6"/><circle cx="420" cy="70" r="140" fill="#f7e4e1"/>';
-    s += '<path d="M60 190 Q250 120 440 190 Q380 330 250 336 Q120 330 60 190Z" fill="#b8475c"/>';
-    s += '<path d="M86 196 Q250 160 414 196 Q370 300 250 306 Q130 300 86 196Z" fill="#5a1f2e"/>';
-    s += '<path d="M92 198 Q250 168 408 198 L404 214 Q250 190 96 214Z" fill="' + gengiva + '"/>';
-    var W = [34, 38, 42, 50, 50, 42, 38, 34], x = 250 - W.reduce(function(a, b){ return a + b + 2; }, 0) / 2;
-    W.forEach(function(w, i){
-      var dy = alinhado ? 0 : [4, -3, 6, 0, 3, -5, 2, 5][i], rot = alinhado ? 0 : [-6, 4, -3, 2, -2, 5, -4, 6][i];
-      var h = 58 - Math.abs(i - 3.5) * 5, y = 206 - (3.5 - Math.abs(i - 3.5)) * 2;
-      if (falta && i === 5) { x += w + 2; return; }
-      s += '<rect x="' + x.toFixed(1) + '" y="' + (y + dy) + '" width="' + w + '" height="' + h + '" rx="11" fill="' + cor + '" stroke="#00000014" transform="rotate(' + rot + ' ' + (x + w / 2) + ' ' + (y + h / 2) + ')"/>';
-      x += w + 2;
-    });
-    var Wi = [30, 34, 36, 36, 34, 30], xi = 250 - Wi.reduce(function(a, b){ return a + b + 2; }, 0) / 2;
-    Wi.forEach(function(w, i){ var dy = alinhado ? 0 : [3, -4, 2, 5, -2, 4][i];
-      s += '<rect x="' + xi.toFixed(1) + '" y="' + (268 + dy) + '" width="' + w + '" height="34" rx="9" fill="' + cor + '" opacity=".92"/>'; xi += w + 2; });
-    s += '<path d="M60 190 Q250 120 440 190 Q250 150 60 190Z" fill="#a03a50"/>';
-    return s;
-  }
-  var DEPOIS = sorriso("#fbfbff", true, false, "#e88a94");
-  var ANTES = { "Clareamento": sorriso("#e2cd98", true, false, "#e88a94"), "Aparelho invisível": sorriso("#f3efe2", false, false, "#e88a94"),
-                "Lentes de contato": sorriso("#e9dcb4", false, false, "#e88a94"), "Implante": sorriso("#f1ead6", true, true, "#d9707e") };
-  $("sv-depois").innerHTML = DEPOIS;
+  // foto de cada tratamento (banco de imagem, não é resultado de paciente)
+  var FOTO = { "Clareamento": ["sorriso", "Mulher sorrindo"], "Aparelho invisível": ["planejamento", "Dentista mostrando o planejamento na tela"],
+               "Lentes de contato": ["lentes", "Sorriso com dentes claros e alinhados"], "Implante": ["implante", "Modelo de implante com coroa"] };
+  var PASTA = $("pl-foto").getAttribute("src").replace(/[^/]+\.webp$/, "");
 
   var tr = $("trat"), fs = $("f-trat");
   NOMES.forEach(function(n){ var b = document.createElement("button"); b.type = "button"; b.textContent = n; b.setAttribute("role", "tab");
@@ -193,16 +172,18 @@ h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0}
   function escolhe(n){
     atual = n; var t = T[n];
     tr.querySelectorAll("button").forEach(function(b){ var on = b.textContent === n; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-    $("sv-antes").innerHTML = ANTES[n];
+    $("pl-foto").src = PASTA + FOTO[n][0] + ".webp"; $("pl-foto").alt = FOTO[n][1];
     $("pl-tit").textContent = n + ", passo a passo"; $("pl-tempo").textContent = t.tempo; $("pl-desc").textContent = t.desc;
     $("pl-etapas").innerHTML = t.etapas.map(function(e, i){ return '<li><span>' + (i + 1) + '</span><h3>' + e[0] + '</h3><p>' + e[1] + '</p></li>'; }).join("");
     fs.value = n;
   }
   escolhe(atual);
 
-  // comparador
-  var cmp = $("cmp");
-  $("cmp-r").addEventListener("input", function(){ cmp.style.setProperty("--x", this.value + "%"); });
+  // galeria do consultório
+  var minis = $("gal-minis").querySelectorAll("button");
+  minis.forEach(function(b){ b.addEventListener("click", function(){
+    minis.forEach(function(x){ x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    $("gal-img").src = b.dataset.src; $("gal-img").alt = b.dataset.alt; $("gal-leg").textContent = b.dataset.leg; }); });
 
   document.querySelector("[data-urg]").addEventListener("click", function(){ fs.value = "Limpeza e check-up"; $("f-per").value = "Manhã"; });
   $("f-ir").addEventListener("click", function(){

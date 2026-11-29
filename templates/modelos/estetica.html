@@ -32,8 +32,8 @@ h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-heig
 .hero h1{font-size:clamp(44px,7vw,100px);text-align:center}
 .hero .lead{text-align:center;color:var(--suave);font-size:18.5px;max-width:560px;margin:16px auto 0}
 .box{position:relative;margin:30px auto 0;max-width:1060px;aspect-ratio:2.5/1;border-radius:28px;overflow:hidden;
-  background:radial-gradient(120% 90% at 50% 10%,#fbfcfd 0%,#e9eef3 55%,#d4dce5 100%);box-shadow:inset 0 0 0 1px #0000000d;touch-action:none;user-select:none}
-.box svg{position:absolute;inset:0;width:100%;height:100%}
+  background:#0b0c0e;box-shadow:inset 0 0 0 1px #0000000d;touch-action:none;user-select:none}
+.box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
 .box canvas{position:absolute;inset:0;width:100%;height:100%}.box{cursor:none}
 .esponja{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#bfe9fa 60%,#7fd0f0);opacity:0;pointer-events:none;box-shadow:0 6px 14px #0098d655;transition:opacity .2s}
 .box.passando .esponja{opacity:.9}
@@ -43,6 +43,10 @@ h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-heig
 .box.limpo .pronto{opacity:1;transform:translateX(-50%) scale(1)}
 .acoes{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
 /* pacotes */
+.servfotos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.servfotos figure{margin:0;position:relative;border-radius:20px;overflow:hidden}
+.servfotos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.servfotos figcaption{position:absolute;left:12px;bottom:12px;background:#ffffffe6;border-radius:10px;padding:6px 12px;font-weight:600;font-size:14.5px}
 .sec{padding:80px 0 0}.sec h2{font-size:clamp(36px,5vw,64px)}.sec .lead{color:var(--suave);max-width:600px;margin:12px 0 0;font-size:18px}
 .tamanhos{display:inline-flex;background:var(--branco);border-radius:14px;padding:5px;margin-top:26px;gap:4px;flex-wrap:wrap}
 .tamanhos button{border:0;background:transparent;border-radius:10px;padding:10px 18px;font:600 15px Inter,sans-serif;cursor:pointer;color:var(--suave)}
@@ -63,7 +67,7 @@ h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-heig
 .msg small{color:var(--suave)}
 .rodape{margin-top:90px;padding:40px 0 110px;background:var(--branco);color:var(--suave);font-size:14px;text-align:center}
 @media(max-width:960px){.pacotes{grid-template-columns:1fr}.extras{grid-template-columns:1fr 1fr}.agendar{grid-template-columns:1fr}.top nav{display:none}.box{aspect-ratio:2/1}}
-@media(max-width:560px){.wrap{padding:0 16px}.box{aspect-ratio:1.6/1;border-radius:20px}.top .btn{display:none}.extras{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{padding:0 16px}.box{aspect-ratio:1.6/1;border-radius:20px}.top .btn{display:none}.extras{grid-template-columns:1fr}.servfotos{grid-template-columns:1fr;gap:12px}.servfotos img{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){.pronto{transition:none}}
 </style>
 </head>
@@ -78,24 +82,7 @@ h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-heig
   <h1>Passe o dedo e lave.</h1>
   <p class="lead">Esse carro chegou assim na semana passada. Esfregue na imagem e veja como ele saiu daqui.</p>
   <div class="box" id="box">
-    <svg viewBox="90 150 820 290" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <defs>
-        <linearGradient id="lat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c6fd1"/><stop offset=".45" stop-color="#1d4aa3"/><stop offset="1" stop-color="#0c2a66"/></linearGradient>
-        <linearGradient id="vid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe2f5"/><stop offset="1" stop-color="#5d7ea6"/></linearGradient>
-        <radialGradient id="roda" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#d7dde5"/><stop offset=".62" stop-color="#8a96a6"/><stop offset=".7" stop-color="#20252d"/></radialGradient>
-      </defs>
-      <ellipse cx="500" cy="400" rx="390" ry="18" fill="#00000026"/>
-      <path d="M130 360 C126 320 140 290 180 280 L300 262 C350 214 410 186 500 180 L640 180 C700 182 740 214 790 262 L860 276 C892 284 902 312 900 360 Z" fill="url(#lat)"/>
-      <path d="M332 262 C372 222 420 202 498 198 L500 262 Z" fill="url(#vid)"/><path d="M520 198 L636 198 C684 200 716 226 752 262 L520 262 Z" fill="url(#vid)"/>
-      <path d="M190 300 C380 286 640 286 880 300" stroke="#ffffff70" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M360 232 C420 204 470 200 490 200" stroke="#ffffffb0" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M150 336 H880" stroke="#0a1f4d" stroke-width="3"/>
-      <rect x="560" y="290" width="44" height="8" rx="4" fill="#c9d6ee"/><rect x="380" y="290" width="44" height="8" rx="4" fill="#c9d6ee"/>
-      <path d="M860 300 L896 306 L894 326 L866 326 Z" fill="#ffe7a8"/><path d="M134 304 L160 300 L162 322 L136 324 Z" fill="#e45b5b"/>
-      <circle cx="292" cy="360" r="62" fill="#0c1220"/><circle cx="292" cy="360" r="46" fill="url(#roda)"/>
-      <circle cx="736" cy="360" r="62" fill="#0c1220"/><circle cx="736" cy="360" r="46" fill="url(#roda)"/>
-      <g stroke="#9aa6b6" stroke-width="5" stroke-linecap="round"><path d="M292 330V390M262 360H322M271 339l42 42M313 339l-42 42"/><path d="M736 330V390M706 360H766M715 339l42 42M757 339l-42 42"/></g>
-    </svg>
+    <img src="{{ url_for('static', filename='modelos/fotos/estetica/carro.webp') }}" width="1600" height="640" alt="Carro esportivo branco, limpo e brilhando, visto de lado" draggable="false">
     <canvas id="lama" aria-label="Carro sujo. Esfregue para lavar." role="img"></canvas>
     <span class="esponja" id="esp"></span>
     <span class="medidor" aria-live="polite"><b id="pct">0%</b> limpo</span>
@@ -109,6 +96,11 @@ h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-heig
   <p class="lead">Escolha o tamanho e veja o valor de cada pacote. Tudo feito à mão, com produto neutro.</p>
   <div class="tamanhos" id="tam" role="tablist" aria-label="Tamanho do carro"></div>
   <div class="pacotes" id="pacs"></div>
+  <div class="servfotos">
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/estetica/polimento.webp') }}" width="800" height="600" loading="lazy" alt="Polimento do capô com politriz"><figcaption>Polimento técnico</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/estetica/espuma.webp') }}" width="800" height="600" loading="lazy" alt="Carro preto sendo lavado com espuma e jato de água"><figcaption>Lavagem com espuma</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/estetica/interior.webp') }}" width="800" height="600" loading="lazy" alt="Limpeza do painel com pincel"><figcaption>Interior no detalhe</figcaption></figure>
+  </div>
   <div class="extras">
     <div><h3>Higienização interna</h3><p>Bancos, teto e carpete com extratora.</p></div>
     <div><h3>Revitalização de faróis</h3><p>Lixa, polimento e proteção UV.</p></div>
@@ -138,26 +130,38 @@ h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-heig
   // ---------- lavar com o dedo
   var box = $("box"), cv = $("lama"), ctx = cv.getContext("2d"), esp = $("esp"), W = 0, H = 0, dpr = 1, ult = null, limpo = false;
   function semente(n){ return function(){ n = (n * 16807) % 2147483647; return n / 2147483647; }; }
-  var CORPO = "M130 360 C126 320 140 290 180 280 L300 262 C350 214 410 186 500 180 L640 180 C700 182 740 214 790 262 L860 276 C892 284 902 312 900 360 Z", base = 0;
+  // contorno do carro na foto, num espaço de 1000 x 400 (a foto tem proporção 2,5:1)
+  var CORPO = [[70,288],[60,240],[80,200],[90,176],[200,160],[300,132],[400,116],[470,110],[550,116],[620,136],[700,172],[800,196],[900,212],[960,240],[970,280],[950,312],[880,352],[730,352],[700,312],[320,312],[290,352],[140,352],[110,304]], base = 0;
+  var foto = box.querySelector("img"), masc = null;
+  function mascara(){
+    if (masc || !foto.complete || !foto.naturalWidth) return masc;
+    var c = document.createElement("canvas"); c.width = 500; c.height = 200; var x = c.getContext("2d");
+    x.drawImage(foto, 0, 0, 500, 200);
+    try { var im = x.getImageData(0, 0, 500, 200), d = im.data; } catch (e) { return null; }
+    for (var i = 0; i < d.length; i += 4) { var l = .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; d[i] = d[i + 1] = d[i + 2] = 0; d[i + 3] = Math.min(255, Math.max(0, (l - 18) * 4)); }
+    x.putImageData(im, 0, 0); masc = c; return masc;
+  }
   function sujar(){
     var r = box.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
     cv.width = W * dpr; cv.height = H * dpr;
-    // mesma escala do SVG (viewBox 90 150 820 290, "meet"): a lama fica só no carro
-    var k = Math.min(W / 820, H / 290), ox = (W - 820 * k) / 2 - 90 * k, oy = (H - 290 * k) / 2 - 150 * k;
+    // a foto fica inteira na caixa (object-fit: contain, fundo preto como o da foto): mesma conta aqui
+    var k = Math.min(W / 1000, H / 400), ox = (W - 1000 * k) / 2, oy = (H - 400 * k) / 2;
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
     ctx.globalCompositeOperation = "source-over"; ctx.clearRect(-ox / k, -oy / k, W / k + 10, H / k + 10);
     ctx.save();
-    var forma = new Path2D(CORPO); forma.arc(292, 360, 62, 0, 7); forma.moveTo(798, 360); forma.arc(736, 360, 62, 0, 7);
+    var forma = new Path2D(); CORPO.forEach(function(p, i){ i ? forma.lineTo(p[0], p[1]) : forma.moveTo(p[0], p[1]); }); forma.closePath();
     ctx.clip(forma);
-    var g = ctx.createLinearGradient(0, 180, 0, 422); g.addColorStop(0, "rgba(168,146,112,.62)"); g.addColorStop(.5, "rgba(140,112,78,.82)"); g.addColorStop(1, "rgba(104,80,52,.95)");
-    ctx.fillStyle = g; ctx.fillRect(100, 170, 820, 260);
+    var g = ctx.createLinearGradient(0, 110, 0, 352); g.addColorStop(0, "rgba(168,146,112,.58)"); g.addColorStop(.5, "rgba(140,112,78,.78)"); g.addColorStop(1, "rgba(104,80,52,.92)");
+    ctx.fillStyle = g; ctx.fillRect(0, 100, 1000, 260);
     var rnd = semente(7), x, y, sz;
-    for (var n = 0; n < 900; n++) { x = 120 + rnd() * 800; y = 180 + Math.pow(rnd(), .6) * 245; sz = .8 + rnd() * (y > 320 ? 9 : 4);
+    for (var n = 0; n < 900; n++) { x = 50 + rnd() * 930; y = 110 + Math.pow(rnd(), .6) * 245; sz = .8 + rnd() * (y > 260 ? 9 : 4);
       ctx.fillStyle = "rgba(" + (92 + rnd() * 30 | 0) + "," + (70 + rnd() * 20 | 0) + "," + (44 + rnd() * 14 | 0) + "," + (.25 + rnd() * .45) + ")";
       ctx.beginPath(); ctx.ellipse(x, y, sz * 1.6, sz, rnd() * .6 - .3, 0, 7); ctx.fill(); }
-    for (n = 0; n < 34; n++) { x = 140 + rnd() * 760; y = 190 + rnd() * 110; ctx.strokeStyle = "rgba(230,214,188," + (.15 + rnd() * .2) + ")"; ctx.lineWidth = 1 + rnd() * 2.5;
+    for (n = 0; n < 34; n++) { x = 80 + rnd() * 860; y = 130 + rnd() * 110; ctx.strokeStyle = "rgba(230,214,188," + (.15 + rnd() * .2) + ")"; ctx.lineWidth = 1 + rnd() * 2.5;
       ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + (rnd() - .5) * 8, y + 25, x + (rnd() - .5) * 6, y + 30 + rnd() * 70); ctx.stroke(); }
     ctx.restore();
+    // a sujeira segue a lataria: só onde a foto é clara (a pintura branca); o fundo preto fica limpo
+    var m = mascara(); if (m) { ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(m, 0, 0, 1000, 400); ctx.globalCompositeOperation = "source-over"; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     limpo = false; box.classList.remove("limpo"); cv.style.transition = "none"; cv.style.opacity = 1; $("pct").textContent = "0%";
     base = 0; var d = ctx.getImageData(0, 0, cv.width, cv.height).data; for (var q = 3; q < d.length; q += 64) if (d[q] > 60) base++;
@@ -189,7 +193,7 @@ h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-heig
   box.addEventListener("pointerleave", function(){ box.classList.remove("passando"); ult = null; });
   $("lavar-tudo").addEventListener("click", brilha); $("sujar").addEventListener("click", sujar);
   window.addEventListener("resize", function(){ if (!limpo) sujar(); });
-  sujar();
+  sujar(); if (!foto.complete) foto.addEventListener("load", function(){ if (!limpo) sujar(); });
 
   // ---------- pacotes
   var TAM = [["Hatch", 1], ["Sedã", 1.15], ["SUV", 1.3], ["Picape", 1.45]];

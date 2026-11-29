@@ -26,7 +26,7 @@ h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.02;lette
 .btn:hover{background:var(--latao2)}.btn:disabled{opacity:.4;cursor:not-allowed}
 .poste{height:8px;background:repeating-linear-gradient(-45deg,var(--faixa) 0 10px,#fff 10px 20px,#1f4d8a 20px 30px,#fff 30px 40px)}
 /* hero */
-.hero{background:var(--garrafa);color:#e9efe9;padding-bottom:70px}
+.hero{background:linear-gradient(90deg,#0f2a24f0 0%,#0f2a24c7 45%,#0f2a2470 100%),url("{{ url_for('static', filename='modelos/fotos/barbearia/salao.webp') }}") center/cover var(--garrafa);color:#e9efe9;padding-bottom:70px}
 .top .wrap{display:flex;align-items:center;gap:18px;height:76px}
 .marca{text-decoration:none;font:800 22px Bitter,serif;color:#fff;display:flex;align-items:center;gap:10px}
 .marca span{font:500 12px "Fira Sans",sans-serif;color:var(--latao2);display:block;letter-spacing:.08em;margin-top:-2px}
@@ -45,7 +45,7 @@ h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.02;lette
 .barbeiros button{display:flex;align-items:center;gap:10px;border:1.5px solid var(--linha);background:#fff;border-radius:6px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .barbeiros button small{display:block;color:var(--suave);font-size:12.5px;line-height:1.3}
 .barbeiros button.on{border-color:var(--garrafa);box-shadow:inset 0 0 0 1.5px var(--garrafa);background:#f3f7f5}
-.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 14px Bitter,serif;color:#fff}
+.av{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover;display:block;background:var(--linha)}
 .dias{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .dias button{border:1.5px solid var(--linha);background:#fff;border-radius:6px;padding:8px 4px;cursor:pointer;font:500 13px "Fira Sans",sans-serif;color:var(--suave);line-height:1.2}
 .dias button b{display:block;font:700 19px Bitter,serif;color:var(--tinta)}
@@ -62,6 +62,10 @@ h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.02;lette
 .msg small{color:var(--suave)}
 /* tabela de cortes */
 .sec{padding:80px 0 0}.sec h2{font-size:clamp(36px,4.4vw,58px)}
+.cortes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.cortes figure{margin:0;position:relative;border-radius:8px;overflow:hidden;background:#222}
+.cortes img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.cortes figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,#000c);color:#fff;font:700 16px Bitter,Georgia,serif}
 .tabela{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
 .corte{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--linha)}
 .corte h3{font-size:21px;font-weight:700}.corte b{font:700 21px Bitter,serif;font-variant-numeric:tabular-nums}
@@ -72,7 +76,7 @@ h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.02;lette
 .endereco{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:28px}
 .endereco h3{font-size:20px;font-weight:700}.endereco p{margin:6px 0 0;color:var(--suave)}
 .rodape{margin-top:90px;padding:40px 0 110px;border-top:1px solid var(--linha);color:var(--suave);font-size:14px;text-align:center}
-@media(max-width:980px){.hero .grade,.clube{grid-template-columns:1fr}.tabela{grid-template-columns:1fr}.endereco{grid-template-columns:1fr}.top nav{display:none}}
+@media(max-width:980px){.hero .grade,.clube{grid-template-columns:1fr}.tabela{grid-template-columns:1fr}.cortes{grid-template-columns:1fr 1fr}.endereco{grid-template-columns:1fr}.top nav{display:none}}
 @media(max-width:560px){.wrap{padding:0 16px}.barbeiros{grid-template-columns:1fr}.dias{grid-template-columns:repeat(3,1fr)}.horas{grid-template-columns:repeat(4,1fr)}.agenda{padding:18px}.top .btn{display:none}.clube{padding:26px 20px}}
 </style>
 </head>
@@ -105,6 +109,12 @@ h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.02;lette
 
 <section class="sec" id="cortes"><div class="wrap">
   <h2>Cortes e serviços</h2>
+  <div class="cortes">
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/barbearia/degrade.webp') }}" width="600" height="750" loading="lazy" alt="Barbeiro fazendo degradê na máquina"><figcaption>Degradê</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/barbearia/risco.webp') }}" width="600" height="750" loading="lazy" alt="Corte com risco desenhado na lateral"><figcaption>Navalhado com risco</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/barbearia/barba.webp') }}" width="600" height="750" loading="lazy" alt="Barbeiro aparando a barba na tesoura"><figcaption>Barba</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/barbearia/social.webp') }}" width="600" height="750" loading="lazy" alt="Perfil de homem com corte social curto"><figcaption>Social</figcaption></figure>
+  </div>
   <div class="tabela" id="tabela"></div>
   <div class="clube" id="clube">
     <div><h2>Clube da Navalha</h2><p>Cortes ilimitados no mês, barba com 50% de desconto e prioridade na agenda de sábado.</p></div>
@@ -127,7 +137,7 @@ h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.02;lette
 <script>
 (function(){
   "use strict";
-  var BARB = [["Diego", "Degradê e navalhado", "#163a32"], ["Caio", "Barba e terapia", "#c99a46"], ["Léo", "Cortes clássicos", "#8a3b34"]];
+  var BARB = [["Diego", "Degradê e navalhado", "diego"], ["Caio", "Barba e terapia", "caio"], ["Léo", "Cortes clássicos", "leo"]], FOTO = "{{ url_for('static', filename='modelos/fotos/barbearia/') }}";
   var SERV = [["Corte", "Na tesoura ou na máquina, com lavagem", 45, 40], ["Degradê", "Do zero ao topo, com acabamento na navalha", 50, 45], ["Barba", "Toalha quente, navalha e balm", 40, 30],
               ["Corte e barba", "O combo completo", 80, 70], ["Pezinho", "Acabamento entre um corte e outro", 15, 15], ["Sobrancelha", "Na navalha ou na pinça", 15, 15],
               ["Pigmentação", "Disfarça falhas na barba", 35, 25], ["Infantil", "Até 10 anos", 40, 40]];
@@ -140,7 +150,7 @@ h1,h2,h3{font-family:Bitter,Georgia,serif;font-weight:800;line-height:1.02;lette
   function ocupado(b, d, i){ var n = (b * 31 + DIAS[d].getDate() * 7 + i * 13) % 10; return n < (DIAS[d].getDay() === 6 ? 7 : 5); }
   function passou(d, h){ if (d !== 0 || DIAS[0].toDateString() !== hoje.toDateString()) return false; var p = h.split(":"); return +p[0] * 60 + +p[1] <= hoje.getHours() * 60 + hoje.getMinutes() + 30; }
   BARB.forEach(function(b, i){ var el = document.createElement("button"); el.type = "button";
-    el.innerHTML = '<span class="av" style="background:' + b[2] + '">' + b[0][0] + '</span><span><b>' + b[0] + '</b><small>' + b[1] + '</small></span>';
+    el.innerHTML = '<img class="av" src="' + FOTO + b[2] + '.webp" width="240" height="240" alt="Barbeiro ' + b[0] + '"><span><b>' + b[0] + '</b><small>' + b[1] + '</small></span>';
     el.addEventListener("click", function(){ sel.b = i; sel.h = ""; desenha(); }); $("a-barb").appendChild(el); });
   DIAS.forEach(function(x, i){ var el = document.createElement("button"); el.type = "button";
     el.innerHTML = (i === 0 && x.toDateString() === hoje.toDateString() ? "hoje" : SEM[x.getDay()]) + '<b>' + x.getDate() + '</b>';

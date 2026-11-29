@@ -26,7 +26,7 @@ Site institucional/comercial em Flask.
 
 ## Atualizações V5 (modelos de site e assinatura)
 - 5 novos modelos em `/modelos-de-site`, cada um com um efeito que prende o cliente e a mensagem pronta para o WhatsApp:
-  oficina mecânica (carro interativo por sintoma + revisão por km), clínica odontológica (antes e depois arrastando),
+  oficina mecânica (carro interativo por sintoma + revisão por km), clínica odontológica (galeria do consultório + tratamento em etapas),
   pet shop (monte o banho com valor na hora), barbearia (agenda com horários livres) e estética automotiva (lave o carro com o dedo).
   Total: 7 modelos (`SITE_MODELS`, app.py). Novo modelo: template em `templates/modelos/`, miniatura 1200x750 em `static/modelos/`
   e acrescentar também em `MODELOS` no `modulo_sites.py` do Liviz Gestão (tela Sites do Control).
