@@ -3,23 +3,24 @@
 {% block description %}Sistema de faturamento médico para empresas de faturamento, clínicas e médicos: produção por convênio, glosas e recursos com prazo, fechamento por médico e portal com a sua marca. Também temos modelos prontos para outros segmentos.{% endblock %}
 {% block segmento %}inicio{% endblock %}
 {% block content %}
-<section class="hero hero-saude">
+<section class="hero">
   <div class="hero-text">
-    <label>FATURAMENTO MÉDICO • CLÍNICAS • CONSULTÓRIOS</label>
-    <h1>Fechamento do mês sem planilha. <span>Nenhuma glosa esquecida.</span></h1>
-    <p>Sistema para empresas de faturamento, clínicas e médicos: produção por convênio, glosas e recursos com prazo, repasse dos hospitais e o fechamento de cada médico, com um portal da sua marca.</p>
+    <label>SISTEMAS SOB MEDIDA • AUTOMAÇÃO • TECNOLOGIA</label>
+    <h1>Software pensado para o <span>seu negócio.</span></h1>
+    <p>Transformamos necessidades reais em sistemas simples, organizados e acessíveis para reduzir tarefas manuais e dar mais controle à sua operação.</p>
     <div class="hero-actions">
-      <a class="btn" href="{{ whatsapp_saude }}" target="_blank" rel="noopener" data-cta="hero-agendar">Agendar uma demonstração</a>
-      <a class="btn ghost" href="{{ url_for('segmento', slug='sistema-de-faturamento-medico') }}">Ver o sistema de faturamento</a>
+      <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener" data-cta="hero-orcamento">Solicitar um orçamento</a>
+      <a class="btn ghost" href="#projetos">Conhecer projetos</a>
     </div>
-    <div class="hero-trust"><span>✓ Em uso pela Consulmed</span><span>✓ Acesso por perfil e dados protegidos</span><span>✓ Portal com a sua marca</span></div>
+    <div class="hero-trust"><span>✓ Soluções personalizadas</span><span>✓ Desenvolvimento focado no processo real</span><span>✓ {{ clients|length }} clientes ativos</span></div>
   </div>
 
-  <div class="hero-visual hero-shot">
-    <figure class="browser">
-      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Painel do faturamento · dados de exemplo</span></div>
-      <img src="{{ url_for('static', filename='img/clientes/consulmed/tela-01.webp') }}" alt="Painel do sistema de faturamento médico com produção, glosas e pagamentos (dados de exemplo)" width="1000" height="1000">
-    </figure>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-orb">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="hero-card"><img src="{{ url_for('static', filename='img/logo.png') }}" alt=""></div>
+    </div>
   </div>
 </section>
 

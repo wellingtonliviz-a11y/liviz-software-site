@@ -37,9 +37,10 @@ class SiteTest(unittest.TestCase):
 
     def test_inicio_fala_da_area_medica(self):
         html = self.get("/")
-        self.assertIn("Fechamento do mês sem planilha", html)
+        self.assertIn("Software pensado para o <span>seu negócio.</span>", html)   # topo original, com o logo e o efeito
+        self.assertIn('class="hero-orb"', html)
+        self.assertLess(html.index('class="hero-orb"'), html.index('id="saude"'))      # a área da saúde vem logo depois
         self.assertIn("/sistema-de-faturamento-medico", html)
-        self.assertIn("Em uso pela Consulmed", html)
         self.assertLess(html.index("consulmed-logo"), html.index("gaucha-lanches-logo"))   # Consulmed primeiro
 
     def test_uma_pagina_por_segmento(self):
