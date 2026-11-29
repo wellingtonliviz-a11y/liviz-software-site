@@ -6,9 +6,11 @@ import smtplib
 import ssl
 from email.message import EmailMessage
 
+import avisos
 import segmentos
 
 app = Flask(__name__)
+avisos.registrar(app)   # aviso no celular (ntfy): visita, clique no WhatsApp e formulário
 
 WHATSAPP_NUMBER = "5511927206740"
 CONTACT_EMAIL = "contato@livizsoftware.com.br"
@@ -216,6 +218,7 @@ def contato():
                         server.login(smtp_user, smtp_password)
                         server.send_message(msg)
                     status = "success"
+                    avisos.avisar("formulario", pagina="/contato", extra="Chegou um pedido de contato pelo site.")
                     form_data = {key: "" for key in form_data}
                 except Exception:
                     app.logger.exception("Falha ao enviar formulário de contato por SMTP")
