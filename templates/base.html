@@ -36,7 +36,7 @@
       document.documentElement.classList.add('intro-on');
     }
   </script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='8') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='9') }}">
 </head>
 <body data-segmento="{% block segmento %}{% endblock %}">
   {% if tracking.gtm %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ tracking.gtm }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
@@ -51,7 +51,7 @@
         <span><b>LIVIZ</b><small>SOFTWARE</small></span>
     </a>
 
-    <nav>
+    <nav id="menu-celular" onclick="if(event.target.closest('a'))this.closest('header').classList.remove('menu-open')">
         <a href="{{ url_for('home') }}">Início</a>
         <a href="{{ url_for('segmento', slug='sistema-de-faturamento-medico') }}">Faturamento médico</a>
         <a href="{{ url_for('projetos') }}">Clientes</a>
@@ -63,6 +63,11 @@
     <a href="{{ whatsapp_saude }}" class="btn-orcamento header-projetos" target="_blank" rel="noopener" data-cta="topo">
         Falar com a Liviz
     </a>
+
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular"
+            onclick="var h=this.closest('header'),o=h.classList.toggle('menu-open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')">
+        <span></span><span></span><span></span>
+    </button>
 </header>
 
   <main>{% block content %}{% endblock %}</main>
