@@ -254,6 +254,14 @@ SITE_MODELS = [
      "resumo": "O visitante passa o dedo e lava o carro sujo na tela. Pacotes pelo tamanho do carro e agendamento.",
      "destaques": ["Lave o carro com o dedo", "Pacotes por tamanho do carro", "Polimento, vitrificação e higienização", "Agendamento pelo WhatsApp"],
      "template": "modelos/estetica.html", "thumb": "modelos/thumb-estetica.webp"},
+    {"slug": "advocacia", "nome": "Escritório de advocacia", "cat": "Jurídico",
+     "resumo": "O cliente responde três perguntas e vê a área do caso, os documentos para levar e se há prazo correndo.",
+     "destaques": ["Triagem do caso em 3 perguntas", "Documentos e prazos por situação", "Dentro das regras de publicidade da OAB", "Contato pelo WhatsApp já com o caso"],
+     "template": "modelos/advocacia.html", "thumb": "modelos/thumb-advocacia.webp"},
+    {"slug": "arquitetura", "nome": "Arquitetura e interiores", "cat": "Arquitetura",
+     "resumo": "Planta baixa com o antes e o depois da reforma arrastando na tela, cômodos clicáveis e projetos vindos do Instagram.",
+     "destaques": ["Planta antes e depois", "Cômodos com o que mudou", "Projetos do Instagram com filtro", "Prazo do projeto por m²"],
+     "template": "modelos/arquitetura.html", "thumb": "modelos/thumb-arquitetura.webp"},
 ]
 SITE_MODEL_MAP = {m["slug"]: m for m in SITE_MODELS}
 

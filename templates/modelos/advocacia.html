@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ferraz Lemos Advocacia · Modelo de site para escritórios de advocacia | Liviz Software</title>
+<meta name="description" content="Modelo de site para advogados: o cliente responde três perguntas, descobre a área do caso e os documentos para a primeira conversa, e fala com o escritório pelo WhatsApp. Liviz Software.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:title" content="Modelo de site · Escritório de advocacia">
+<meta property="og:description" content="Triagem do caso em três perguntas, dentro das regras de publicidade da OAB. Modelo de site da Liviz Software.">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename=modelo.thumb) }}">
+<meta name="theme-color" content="#1a1f2b">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% include "_medicao.html" %}
+<style>
+:root{--papel:#f4f5f7;--branco:#fff;--tinta:#1a1f2b;--suave:#5b6270;--linha:#dcdfe5;--vinho:#7a2430;--vinho2:#94303d;--cinza:#e9ebef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.65 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--vinho);outline-offset:2px}
+h1,h2,h3{font-family:"Crimson Text",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:3px;padding:14px 22px;font:600 16px "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none;background:var(--tinta);color:#fff}
+.btn:hover{background:#2a3142}.btn.vinho{background:var(--vinho)}.btn.vinho:hover{background:var(--vinho2)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.top{background:var(--branco);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:78px}
+.marca{text-decoration:none;display:flex;flex-direction:column;line-height:1.05}
+.marca b{font:700 25px "Crimson Text",serif;letter-spacing:.01em}.marca span{font-size:13px;color:var(--suave);letter-spacing:.04em}
+.top nav{margin-left:auto;display:flex;gap:6px}.top nav a{text-decoration:none;padding:8px 12px;color:var(--suave);font-weight:500}.top nav a:hover{color:var(--tinta)}
+/* hero + triagem */
+.hero{padding:64px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.hero h1{font-size:clamp(44px,5.4vw,72px)}
+.hero .lead{color:var(--suave);font-size:19px;margin:22px 0 0;max-width:440px}
+.hero .nota{margin-top:28px;padding-left:16px;border-left:3px solid var(--vinho);color:var(--suave);font-size:15px;max-width:440px}
+.triagem{background:var(--branco);border:1px solid var(--linha);border-radius:4px;padding:30px;box-shadow:0 24px 50px -34px #1a1f2b66}
+.prog{display:flex;gap:6px;margin-bottom:22px}.prog i{flex:1;height:4px;background:var(--cinza);border-radius:2px}.prog i.on{background:var(--vinho)}
+.perg{font:600 27px/1.15 "Crimson Text",serif;margin:0 0 6px}.perg+p{margin:0 0 18px;color:var(--suave);font-size:15px}
+.opcoes{display:grid;gap:8px}
+.opcoes button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font:500 16.5px "Source Sans 3",sans-serif;padding:14px 16px;border:1px solid var(--linha);background:var(--branco);border-radius:3px;cursor:pointer;color:var(--tinta)}
+.opcoes button:hover{border-color:var(--tinta)}.opcoes button small{color:var(--suave);font-size:14px;font-weight:400}
+.voltar{background:none;border:0;padding:0;margin-top:16px;color:var(--suave);font:500 15px "Source Sans 3",sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.result h3{font-size:30px}.result .area{color:var(--vinho);font-weight:600;font-size:15px}
+.result ul{margin:12px 0 0;padding-left:20px}.result li{margin:4px 0}
+.result .prazo{margin-top:16px;background:#f8eef0;border-left:3px solid var(--vinho);padding:12px 14px;font-size:15.5px}
+.result .aviso{margin:14px 0 0;font-size:13.5px;color:var(--suave)}
+.result .btn{width:100%;margin-top:18px}
+.msg{display:none;margin-top:12px;background:#eef3f0;border:1px solid #d3e2d9;border-radius:3px;padding:12px;font-size:14.5px}
+.msg pre{white-space:pre-wrap;font:14.5px/1.5 "Source Sans 3",sans-serif;margin:6px 0;background:#fff;padding:10px;border-radius:3px}
+.msg small{color:var(--suave)}
+/* áreas */
+.sec{padding:84px 0;border-top:1px solid var(--linha)}.sec h2{font-size:clamp(36px,4.2vw,54px)}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-top:1px solid var(--tinta)}
+.areas div{padding:24px 26px 26px 0;border-bottom:1px solid var(--linha)}
+.areas div:not(:nth-child(3n)){border-right:1px solid var(--linha)}.areas div:not(:nth-child(3n+1)){padding-left:26px}
+.areas h3{font-size:25px}.areas p{margin:6px 0 0;color:var(--suave);font-size:15.5px}
+/* consulta */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:34px;counter-reset:p}
+.passos div{counter-increment:p}.passos div:before{content:counter(p);display:block;font:400 54px/1 "Crimson Text",serif;color:var(--vinho);margin-bottom:10px}
+.passos h3{font-size:23px}.passos p{margin:6px 0 0;color:var(--suave)}
+/* equipe */
+.equipe{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+.adv h3{font-size:28px}.adv .oab{color:var(--suave);font-size:14px;margin-top:2px}.adv p{margin:12px 0 0;color:var(--suave)}
+.adv .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.adv .tags span{font-size:13.5px;padding:4px 10px;border:1px solid var(--linha);border-radius:3px;background:var(--branco)}
+.contato{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;background:var(--tinta);color:#d9dce3;padding:44px;border-radius:4px}
+.contato h2{color:#fff}.contato p{margin:12px 0 0}.contato dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}.contato dt{color:#9aa1b0}.contato dd{margin:0;color:#fff}
+.rodape{padding:44px 0 110px;color:var(--suave);font-size:14px;text-align:center;border-top:1px solid var(--linha)}
+@media(max-width:980px){.hero .wrap,.equipe,.contato{grid-template-columns:1fr}.areas{grid-template-columns:1fr 1fr}.areas div{padding:22px 18px!important;border-right:0!important}.areas div:nth-child(odd){border-right:1px solid var(--linha)!important}.passos{grid-template-columns:1fr}.top nav{display:none}.contato{padding:30px 22px}}
+@media(max-width:560px){.wrap{padding:0 16px}.areas{grid-template-columns:1fr}.areas div{border-right:0!important;padding-left:0!important}.triagem{padding:22px}.top .btn{display:none}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><b>Ferraz Lemos</b><span>Advocacia · São José dos Campos</span></a>
+  <nav><a href="#triagem">Seu caso</a><a href="#areas">Áreas</a><a href="#consulta">Primeira conversa</a><a href="#equipe">Advogados</a></nav>
+  <a class="btn" href="#triagem">Falar com o escritório</a>
+</div></header>
+
+<section class="hero" id="triagem"><div class="wrap">
+  <div>
+    <h1>Antes de ligar, entenda o seu caso.</h1>
+    <p class="lead">Responda três perguntas. Mostramos a área do direito, os documentos que ajudam na primeira conversa e se existe prazo para agir.</p>
+    <p class="nota">Orientação inicial e informativa. Cada caso é analisado individualmente por um advogado.</p>
+  </div>
+  <div class="triagem" aria-live="polite">
+    <div class="prog" id="t-prog"><i></i><i></i><i></i></div>
+    <div id="t-corpo"></div>
+  </div>
+</div></section>
+
+<section class="sec" id="areas"><div class="wrap">
+  <h2>Áreas de atuação</h2>
+  <div class="areas">
+    <div><h3>Trabalhista</h3><p>Verbas rescisórias, horas extras, assédio e reconhecimento de vínculo.</p></div>
+    <div><h3>Família</h3><p>Divórcio, guarda, pensão alimentícia e inventário.</p></div>
+    <div><h3>Consumidor</h3><p>Cobranças indevidas, negativação, produtos e serviços com defeito.</p></div>
+    <div><h3>Previdenciário</h3><p>Aposentadoria, auxílio-doença, BPC e revisão de benefício.</p></div>
+    <div><h3>Imobiliário</h3><p>Compra e venda, contratos de aluguel, despejo e usucapião.</p></div>
+    <div><h3>Empresarial</h3><p>Contratos, abertura de empresa e cobrança de clientes.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="consulta"><div class="wrap">
+  <h2>Como é a primeira conversa</h2>
+  <div class="passos">
+    <div><h3>Você conta o que aconteceu</h3><p>Pelo WhatsApp ou no escritório. Tudo o que você disser fica protegido pelo sigilo profissional.</p></div>
+    <div><h3>Analisamos os documentos</h3><p>Olhamos contratos, mensagens e comprovantes para entender o que pode ser feito.</p></div>
+    <div><h3>Você decide com clareza</h3><p>Explicamos os caminhos possíveis, riscos e prazos, e os honorários por escrito antes de começar.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="equipe"><div class="wrap">
+  <h2>Advogados</h2>
+  <div class="equipe">
+    <div class="adv"><h3>Dra. Carolina Ferraz</h3><div class="oab">OAB/SP 000.000 (exemplo)</div><p>Atua há 14 anos em direito do trabalho e previdenciário. Especialista em direito previdenciário.</p><div class="tags"><span>Trabalhista</span><span>Previdenciário</span></div></div>
+    <div class="adv"><h3>Dr. Henrique Lemos</h3><div class="oab">OAB/SP 000.001 (exemplo)</div><p>Atua há 11 anos em direito civil, família e contratos. Mestre em direito civil.</p><div class="tags"><span>Família</span><span>Consumidor</span><span>Imobiliário</span><span>Empresarial</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="border-top:0;padding-top:0"><div class="wrap">
+  <div class="contato">
+    <div><h2>Endereço e atendimento</h2><p>Atendemos no escritório, por videochamada e pelo WhatsApp.</p></div>
+    <dl><dt>Endereço</dt><dd>Rua Exemplo, 200, sala 41 · Centro</dd><dt>Horário</dt><dd>Segunda a sexta, 9h às 18h</dd><dt>E-mail</dt><dd>contato@exemplo.adv.br</dd></dl>
+  </div>
+</div></section>
+
+<footer class="rodape"><div class="wrap">Ferraz Lemos Advocacia é um escritório fictício, criado para demonstrar um modelo de site da Liviz Software. Nomes e números de OAB são exemplos. O conteúdo segue as regras de publicidade da OAB: informativo, sem promessa de resultado e sem valores.{% include "modelos/_assinatura.html" %}</div></footer>
+
+{% include "modelos/_barra.html" %}
+<script>
+(function(){
+  "use strict";
+  // área → [situações: [texto, documentos, prazo]]
+  var A = {
+    "Trabalho": { nome: "Direito do Trabalho", sit: [
+      ["Fui demitido e não recebi tudo", ["Carteira de trabalho", "Termo de rescisão (TRCT)", "Últimos holerites", "Extrato do FGTS"], "A ação trabalhista pode ser proposta em até 2 anos depois do fim do contrato, cobrando os últimos 5 anos."],
+      ["Faço horas extras sem receber", ["Holerites", "Registros de ponto ou mensagens com horários", "Nome de colegas que podem confirmar"], "Os direitos vão vencendo mês a mês: quanto antes, mais períodos podem ser cobrados."],
+      ["Trabalho sem carteira assinada", ["Mensagens e e-mails do trabalho", "Comprovantes de pagamento", "Fotos, crachá ou uniforme"], "Se você já saiu, o prazo é de 2 anos a partir da saída."]] },
+    "Família": { nome: "Direito de Família", sit: [
+      ["Quero me divorciar", ["Certidão de casamento", "Documentos dos bens", "Certidão de nascimento dos filhos, se houver"], "Sem filhos menores e com acordo, o divórcio pode ser feito em cartório, com advogado."],
+      ["Pensão alimentícia", ["Certidão de nascimento", "Comprovantes de gastos da criança", "Informações sobre a renda da outra parte"], "A pensão fixada pelo juiz vale a partir da citação da outra parte: não vale a pena esperar."],
+      ["Inventário de um familiar", ["Certidão de óbito", "Documentos dos bens", "Documentos dos herdeiros"], "Há multa de imposto se o inventário não começar em até 60 dias do falecimento (regra do estado de SP)."]] },
+    "Compra ou serviço": { nome: "Direito do Consumidor", sit: [
+      ["Meu nome foi negativado sem dever", ["Print ou carta da negativação", "Comprovantes de pagamento", "Protocolos de atendimento"], "Conteste a negativação o quanto antes: o pedido de reparação também tem prazo."],
+      ["Produto com defeito", ["Nota fiscal", "Fotos do defeito", "Protocolos com a loja"], "Para reclamar do defeito: 30 dias (não duráveis) ou 90 dias (duráveis), contados da entrega ou, se o defeito for oculto, de quando ele aparece."],
+      ["Cobrança que não reconheço", ["Faturas", "Contrato, se tiver", "Protocolos"], "Cobrança indevida paga pode ser devolvida em dobro, conforme o caso."]] },
+    "INSS": { nome: "Direito Previdenciário", sit: [
+      ["Benefício negado", ["Carta de indeferimento", "Laudos e exames, se for por doença", "Carteira de trabalho e CNIS"], "Há 30 dias para recurso administrativo; depois disso ainda é possível ir à Justiça."],
+      ["Quero saber se posso me aposentar", ["CNIS (extrato do INSS)", "Carteira de trabalho", "Documentos de atividade especial, se houver"], "Não há prazo, mas o planejamento evita pedir na hora errada e receber menos."]] },
+    "Imóvel": { nome: "Direito Imobiliário", sit: [
+      ["Problema com aluguel", ["Contrato de locação", "Comprovantes de pagamento", "Mensagens com o proprietário ou imobiliária"], "Despejo e cobrança têm prazos curtos de defesa: procure orientação assim que for notificado."],
+      ["Vou comprar ou vender um imóvel", ["Matrícula do imóvel", "Proposta ou contrato", "Documentos das partes"], "Revise o contrato antes de assinar ou pagar o sinal."]] }
+  };
+  var URG = ["Recebi uma notificação ou citação", "Aconteceu há pouco tempo", "Já faz mais de um ano"];
+  var st = { passo: 0, area: "", sit: -1, urg: "" }, corpo = document.getElementById("t-corpo");
+  function prog(){ document.querySelectorAll("#t-prog i").forEach(function(i, k){ i.classList.toggle("on", k <= st.passo); }); }
+  function botoes(lista, fn){ var d = document.createElement("div"); d.className = "opcoes";
+    lista.forEach(function(x, i){ var b = document.createElement("button"); b.type = "button"; b.innerHTML = "<span>" + x[0] + "</span>" + (x[1] ? "<small>" + x[1] + "</small>" : ""); b.addEventListener("click", function(){ fn(i); }); d.appendChild(b); });
+    return d; }
+  function voltar(){ var b = document.createElement("button"); b.type = "button"; b.className = "voltar"; b.textContent = "Voltar"; b.addEventListener("click", function(){ st.passo--; desenha(); }); return b; }
+  function desenha(){
+    prog(); corpo.innerHTML = "";
+    if (st.passo === 0) {
+      corpo.innerHTML = '<p class="perg">Sobre o que é o seu caso?</p><p>Escolha o que mais se parece.</p>';
+      var k = Object.keys(A);
+      corpo.appendChild(botoes(k.map(function(x){ return [x, A[x].nome]; }), function(i){ st.area = k[i]; st.passo = 1; desenha(); }));
+    } else if (st.passo === 1) {
+      corpo.innerHTML = '<p class="perg">O que está acontecendo?</p><p>' + A[st.area].nome + '</p>';
+      corpo.appendChild(botoes(A[st.area].sit.map(function(s){ return [s[0]]; }), function(i){ st.sit = i; st.passo = 2; desenha(); }));
+      corpo.appendChild(voltar());
+    } else if (st.passo === 2) {
+      corpo.innerHTML = '<p class="perg">Quando isso aconteceu?</p><p>Ajuda a entender se há prazo correndo.</p>';
+      corpo.appendChild(botoes(URG.map(function(u){ return [u]; }), function(i){ st.urg = URG[i]; st.passo = 3; desenha(); }));
+      corpo.appendChild(voltar());
+    } else {
+      var s = A[st.area].sit[st.sit], urgente = st.urg === URG[0];
+      corpo.innerHTML = '<div class="result"><div class="area">' + A[st.area].nome + '</div><h3>' + s[0] + '</h3>' +
+        '<p style="margin:14px 0 0;font-weight:600">Leve para a primeira conversa:</p><ul>' + s[1].map(function(d){ return "<li>" + d + "</li>"; }).join("") + '</ul>' +
+        '<div class="prazo">' + (urgente ? "<b>Atenção:</b> notificações e citações têm prazo curto de resposta. Fale com o escritório hoje. " : "") + s[2] + '</div>' +
+        '<p class="aviso">Informação geral, que não substitui a análise de um advogado.</p>' +
+        '<button class="btn vinho" type="button" id="t-ir">Enviar para o escritório pelo WhatsApp</button>' +
+        '<div class="msg" id="t-msg"><b>Mensagem que chegaria no WhatsApp do escritório:</b><pre id="t-txt"></pre><small>Modelo de demonstração: nada foi enviado.</small></div></div>';
+      corpo.appendChild(voltar());
+      document.getElementById("t-ir").addEventListener("click", function(){
+        document.getElementById("t-txt").textContent = "Olá! Gostaria de uma orientação.\n• Área: " + A[st.area].nome + "\n• Situação: " + s[0] + "\n• Quando: " + st.urg + "\nVim pelo site da Ferraz Lemos.";
+        document.getElementById("t-msg").style.display = "block";
+      });
+    }
+  }
+  desenha();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estúdio Traço · Modelo de site para arquitetos | Liviz Software</title>
+<meta name="description" content="Modelo de site para arquitetura e interiores: planta baixa com o antes e o depois da reforma arrastando na tela, cômodos clicáveis e prazo do projeto. Liviz Software.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:title" content="Modelo de site · Arquitetura e interiores">
+<meta property="og:description" content="Planta baixa com antes e depois da reforma. Modelo de site da Liviz Software.">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename=modelo.thumb) }}">
+<meta name="theme-color" content="#262626">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+{% include "_medicao.html" %}
+<style>
+:root{--concreto:#e8e7e3;--papel:#f7f7f5;--grafite:#262626;--suave:#66645f;--linha:#cfcdc7;--madeira:#a8703f;--madeira2:#c48a55;--vidro:#5b8fb0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--concreto);color:var(--grafite);font:16.5px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--madeira);outline-offset:2px}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:500;line-height:1.05;letter-spacing:-.035em;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:0;padding:14px 22px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--grafite);color:#fff}
+.btn.madeira{background:var(--madeira)}.btn.madeira:hover{background:var(--madeira2)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:76px}
+.marca{text-decoration:none;font:600 20px Montserrat,sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.marca i{display:block;width:26px;height:3px;background:var(--grafite);position:relative}.marca i:after{content:"";position:absolute;right:0;top:-6px;width:3px;height:15px;background:var(--madeira)}
+.top nav{margin-left:auto;display:flex;gap:6px}.top nav a{text-decoration:none;padding:8px 12px;color:var(--suave)}.top nav a:hover{color:var(--grafite)}
+/* hero com planta */
+.hero{padding:30px 0 80px}
+.hero .cab{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(44px,6vw,84px)}
+.hero .cab p{color:var(--suave);font-size:18px;margin:0}
+.mesa{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.6fr);gap:0;background:var(--papel);border:1px solid var(--linha)}
+.planta{position:relative;aspect-ratio:640/420;user-select:none;touch-action:none;border-right:1px solid var(--linha)}
+.planta svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.planta .depois{clip-path:inset(0 0 0 var(--x,50%))}
+.planta .alca{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--madeira);pointer-events:none}
+.planta .alca:after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;background:var(--madeira);border-radius:50%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:22px;background-repeat:no-repeat;background-position:center}
+.planta input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.planta input:focus-visible~.alca:after{box-shadow:0 0 0 4px #a8703f55}
+.rot{position:absolute;top:14px;font:600 13px Montserrat,sans-serif;background:var(--papel);padding:4px 10px;border:1px solid var(--linha);pointer-events:none}.rot.a{left:14px}.rot.d{right:14px}
+.ficha{padding:24px;display:flex;flex-direction:column}
+.ficha h2{font-size:24px}.ficha .sub{color:var(--suave);font-size:14.5px;margin:6px 0 14px}
+.comodos{list-style:none;margin:0;padding:0}
+.comodos li{border-top:1px solid var(--linha)}
+.comodos button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:none;border:0;padding:11px 0;font:500 15.5px Inter,sans-serif;color:var(--grafite);cursor:pointer;text-align:left}
+.comodos button b{font:500 15px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.comodos button.on{color:var(--madeira)}
+.mudou{margin-top:12px;background:#fff;border-left:3px solid var(--madeira);padding:12px 14px;font-size:14.5px;min-height:74px}
+.total{margin-top:auto;padding-top:16px;font-size:14px;color:var(--suave)}.total b{color:var(--grafite)}
+svg .comodo{cursor:pointer}svg .comodo rect.area{fill:transparent;transition:fill .15s}svg .comodo:hover rect.area,svg .comodo.on rect.area{fill:#a8703f22}
+/* serviços */
+.sec{padding:84px 0 0}.sec h2{font-size:clamp(36px,4.6vw,60px)}.sec .lead{color:var(--suave);max-width:600px;margin:12px 0 0;font-size:18px}
+.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-top:2px solid var(--grafite)}
+.servicos div{padding:24px 24px 0 0}.servicos div+div{padding-left:24px;border-left:1px solid var(--linha)}
+.servicos h3{font-size:24px}.servicos p{margin:8px 0 0;color:var(--suave)}
+.etapas{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:34px}
+.etapas div{border-top:1px solid var(--grafite);padding-top:14px}.etapas b{font:500 13px Montserrat,sans-serif;color:var(--madeira)}
+.etapas h3{font-size:19px;margin-top:4px;letter-spacing:-.02em}.etapas p{margin:6px 0 0;color:var(--suave);font-size:14.5px}
+/* prazo */
+.prazo{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--grafite);color:#e8e7e3;padding:40px}
+.prazo h2{color:#fff;font-size:clamp(30px,3.4vw,44px)}
+.prazo label{display:block;font-size:14px;color:#b9b6ae;margin:18px 0 6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:1px solid #4a4844;background:transparent;color:#e8e7e3;padding:9px 14px;font:500 14.5px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:#e8e7e3;color:var(--grafite);border-color:#e8e7e3}
+.prazo input[type=range]{width:100%;accent-color:var(--madeira2)}
+.prazo output{font:500 64px/1 Montserrat,sans-serif;color:#fff;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.prazo .res p{color:#b9b6ae;margin:8px 0 0}
+.msg{display:none;margin-top:14px;background:#33312e;padding:12px;font-size:14.5px}
+.msg pre{white-space:pre-wrap;font:14.5px/1.5 Inter,sans-serif;margin:6px 0;background:#fff;color:var(--grafite);padding:10px}
+.msg small{color:#b9b6ae}
+.rodape{margin-top:90px;padding:40px 0 110px;border-top:1px solid var(--linha);color:var(--suave);font-size:14px;text-align:center}
+@media(max-width:980px){.hero .cab,.mesa,.prazo{grid-template-columns:1fr}.planta{border-right:0;border-bottom:1px solid var(--linha)}.servicos{grid-template-columns:1fr}.servicos div+div{padding-left:0;border-left:0;border-top:1px solid var(--linha);margin-top:20px}.etapas{grid-template-columns:1fr 1fr}.top nav{display:none}.prazo{padding:28px 22px}}
+@media(max-width:560px){.wrap{padding:0 16px}.etapas{grid-template-columns:1fr}.top .btn{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><i aria-hidden="true"></i>Estúdio Traço</a>
+  <nav><a href="#planta">Antes e depois</a><a href="#servicos">Serviços</a><a href="#prazo">Prazo do projeto</a></nav>
+  <a class="btn" href="#prazo">Pedir orçamento</a>
+</div></header>
+
+<section class="hero" id="planta"><div class="wrap">
+  <div class="cab">
+    <h1>O mesmo apartamento, com outro jeito de morar.</h1>
+    <p>Apartamento de 62 m² reformado pelo estúdio. Arraste a planta para comparar e toque nos cômodos para ver o que mudou.</p>
+  </div>
+  <div class="mesa">
+    <div class="planta" id="pl" style="--x:50%">
+      <svg class="antes" id="sv-a" viewBox="0 0 640 420" aria-hidden="true"></svg>
+      <svg class="depois" id="sv-d" viewBox="0 0 640 420" aria-label="Planta depois da reforma"></svg>
+      <span class="rot a">Antes</span><span class="rot d">Depois</span>
+      <input type="range" id="pl-r" min="0" max="100" value="50" aria-label="Comparar antes e depois da reforma">
+      <span class="alca"></span>
+    </div>
+    <div class="ficha">
+      <h2>Depois da reforma</h2><p class="sub">Toque num cômodo.</p>
+      <ul class="comodos" id="lista"></ul>
+      <div class="mudou" id="mudou" aria-live="polite">Cozinha aberta para a sala, um quarto virou escritório e a área de serviço ganhou porta de vidro.</div>
+      <div class="total">Área útil: <b>62 m²</b> · obra em <b>9 semanas</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="servicos"><div class="wrap">
+  <h2>O que fazemos</h2>
+  <div class="servicos">
+    <div><h3>Projeto de interiores</h3><p>Layout, marcenaria, iluminação e escolha de acabamentos, com detalhamento para o marceneiro.</p></div>
+    <div><h3>Reforma completa</h3><p>Projeto, aprovação no condomínio e acompanhamento da obra até a entrega das chaves.</p></div>
+    <div><h3>Casas e comércios</h3><p>Projeto arquitetônico, aprovação na prefeitura e projetos complementares.</p></div>
+  </div>
+  <div class="etapas">
+    <div><b>Etapa 1</b><h3>Visita e briefing</h3><p>Medimos o espaço e entendemos a rotina da casa.</p></div>
+    <div><b>Etapa 2</b><h3>Estudo de layout</h3><p>Duas opções de planta para você escolher.</p></div>
+    <div><b>Etapa 3</b><h3>Imagens 3D</h3><p>O ambiente pronto antes de quebrar uma parede.</p></div>
+    <div><b>Etapa 4</b><h3>Executivo</h3><p>Desenhos técnicos, marcenaria e lista de compras.</p></div>
+    <div><b>Etapa 5</b><h3>Obra</h3><p>Visitas semanais e relatório com fotos.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="prazo"><div class="wrap">
+  <div class="prazo">
+    <div>
+      <h2>Quanto tempo leva o seu projeto?</h2>
+      <label>Tipo de projeto</label>
+      <div class="seg" id="tipo"></div>
+      <label for="m2">Área: <b id="m2v">60</b> m²</label>
+      <input type="range" id="m2" min="20" max="300" step="10" value="60">
+    </div>
+    <div class="res">
+      <output id="sem">6</output><span style="font-size:20px;color:#b9b6ae"> semanas de projeto</span>
+      <p id="sem-txt"></p>
+      <button class="btn madeira" type="button" id="p-ir" style="margin-top:18px">Pedir orçamento pelo WhatsApp</button>
+      <div class="msg" id="p-msg"><b>Mensagem que chegaria no WhatsApp do estúdio:</b><pre id="p-txt"></pre><small>Modelo de demonstração: nada foi enviado.</small></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="rodape"><div class="wrap">Estúdio Traço é um escritório fictício, criado para demonstrar um modelo de site da Liviz Software. Planta, prazos e projetos são exemplos.{% include "modelos/_assinatura.html" %}</div></footer>
+
+{% include "modelos/_barra.html" %}
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  // parede: [x1,y1,x2,y2]; vãos de porta são as falhas entre segmentos
+  var EXT = '<rect x="20" y="20" width="600" height="380" fill="none" stroke="#262626" stroke-width="9"/>' +
+            '<g stroke="#f7f7f5" stroke-width="11"><path d="M110 20h80M470 20h90M620 280v70"/></g>' +
+            '<g stroke="#5b8fb0" stroke-width="3"><path d="M110 20h80M470 20h90M620 280v70"/></g>';
+  function paredes(L){ return '<g stroke="#262626" stroke-width="5" stroke-linecap="square">' + L.map(function(p){ return '<path d="M' + p[0] + ' ' + p[1] + 'L' + p[2] + ' ' + p[3] + '"/>'; }).join("") + '</g>'; }
+  function porta(x, y, r, a){ return '<path d="M' + x + ' ' + y + 'm0 0l' + (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1) + '" stroke="#262626" stroke-width="1.6"/><path d="M' + (x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r * Math.cos(a + Math.PI / 2)).toFixed(1) + ' ' + (y + r * Math.sin(a + Math.PI / 2)).toFixed(1) + '" fill="none" stroke="#262626" stroke-width=".8" stroke-dasharray="3 3"/>'; }
+  var M = 'fill="none" stroke="#66645f" stroke-width="1.4"', TX = 'font-family="Montserrat,sans-serif" font-size="12" fill="#262626" text-anchor="middle"', SUB = 'font-family="Inter,sans-serif" font-size="10" fill="#66645f" text-anchor="middle"';
+  function rotulo(x, y, n, a){ return '<text x="' + x + '" y="' + y + '" ' + TX + ' font-weight="600">' + n + '</text><text x="' + x + '" y="' + (y + 14) + '" ' + SUB + '>' + a + ' m²</text>'; }
+  var cama = function(x, y, w, h){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" ' + M + '/><rect x="' + (x + 6) + '" y="' + (y + 6) + '" width="' + (w / 2 - 9) + '" height="16" rx="3" ' + M + '/><rect x="' + (x + w / 2 + 3) + '" y="' + (y + 6) + '" width="' + (w / 2 - 9) + '" height="16" rx="3" ' + M + '/>'; };
+  var BANHO = '<rect x="250" y="340" width="40" height="50" rx="4" ' + M + '/><ellipse cx="335" cy="372" rx="13" ry="16" ' + M + '/><rect x="300" y="252" width="50" height="22" rx="3" ' + M + '/>';
+  // ANTES: cozinha fechada, área de serviço fechada, dois quartos
+  var ANTES = '<rect width="640" height="420" fill="#f7f7f5"/>' + EXT +
+    paredes([[360, 20, 360, 170], [360, 205, 360, 240], [360, 150, 470, 150], [505, 150, 620, 150], [20, 240, 100, 240], [140, 240, 270, 240], [310, 240, 400, 240], [440, 240, 620, 240], [240, 240, 240, 400], [360, 240, 360, 400]]) +
+    porta(360, 205, 35, -Math.PI / 2) + porta(470, 150, 35, 0) + porta(100, 240, 40, 0) + porta(270, 240, 40, 0) + porta(400, 240, 40, 0) +
+    '<rect x="40" y="40" width="150" height="46" rx="6" ' + M + '/><rect x="90" y="140" width="110" height="60" rx="3" ' + M + '/>' +
+    '<rect x="370" y="30" width="240" height="26" ' + M + '/><rect x="420" y="80" width="60" height="44" rx="3" ' + M + '/><rect x="545" y="165" width="60" height="60" ' + M + '/>' +
+    cama(60, 300, 110, 90) + cama(470, 290, 110, 100) + BANHO +
+    rotulo(250, 120, "Sala", 21) + rotulo(540, 105, "Cozinha", 9) + rotulo(450, 200, "Serviço", 4) + rotulo(150, 270, "Quarto 1", 11) + rotulo(300, 300, "Banho", 5) + rotulo(420, 270, "Quarto 2", 12);
+  // DEPOIS: sala e cozinha integradas com ilha, serviço com vidro, quarto 2 vira escritório
+  var DEPOIS = '<rect width="640" height="420" fill="#fbfaf7"/>' + EXT +
+    paredes([[505, 150, 620, 150], [20, 240, 100, 240], [140, 240, 270, 240], [310, 240, 400, 240], [440, 240, 620, 240], [240, 240, 240, 400], [360, 240, 360, 400]]) +
+    '<path d="M360 150H500" stroke="#5b8fb0" stroke-width="4"/><path d="M500 150v90" stroke="#5b8fb0" stroke-width="2.5" stroke-dasharray="6 3"/>' +
+    porta(100, 240, 40, 0) + porta(270, 240, 40, 0) + porta(400, 240, 40, 0) +
+    '<path d="M40 40h170v46H40z" ' + M + ' rx="6"/><path d="M40 40v70h40V86" ' + M + '/><circle cx="270" cy="170" r="34" ' + M + '/>' +
+    '<g ' + M + '><circle cx="270" cy="124" r="9"/><circle cx="270" cy="216" r="9"/><circle cx="226" cy="170" r="9"/><circle cx="314" cy="170" r="9"/></g>' +
+    '<rect x="370" y="30" width="240" height="26" fill="#a8703f22" stroke="#a8703f" stroke-width="1.6"/><rect x="400" y="86" width="150" height="34" fill="#a8703f22" stroke="#a8703f" stroke-width="1.6"/>' +
+    '<g ' + M + '><circle cx="420" cy="134" r="8"/><circle cx="455" cy="134" r="8"/><circle cx="490" cy="134" r="8"/><circle cx="525" cy="134" r="8"/></g>' +
+    '<rect x="545" y="165" width="60" height="60" ' + M + '/>' +
+    cama(60, 300, 110, 90) + BANHO +
+    '<rect x="380" y="340" width="220" height="44" fill="#a8703f22" stroke="#a8703f" stroke-width="1.6"/><circle cx="440" cy="320" r="12" ' + M + '/><circle cx="530" cy="320" r="12" ' + M + '/><rect x="565" y="260" width="40" height="66" ' + M + '/>' +
+    rotulo(170, 210, "Sala e cozinha", 30) + rotulo(560, 200, "Serviço", 4) + rotulo(150, 270, "Quarto", 11) + rotulo(300, 300, "Banho", 5) + rotulo(470, 270, "Escritório", 12);
+  $("sv-a").innerHTML = ANTES;
+  // cômodos clicáveis do depois: [nome, m², o que mudou, x, y, w, h]
+  var C = [["Sala e cozinha", 30, "Parede derrubada (não era estrutural, laudo do engenheiro). A ilha de madeira separa os ambientes e vira mesa de refeição para 4.", 24, 24, 472, 212],
+           ["Serviço", 4, "Fechada com porta de correr de vidro: entra luz e a máquina de lavar some da vista da sala.", 500, 154, 116, 82],
+           ["Quarto", 11, "Mantido. Ganhou armário planejado do chão ao teto.", 24, 244, 212, 152],
+           ["Banho", 5, "Box de vidro do teto ao chão e bancada de 1,20 m com duas cubas.", 244, 244, 112, 152],
+           ["Escritório", 12, "O segundo quarto virou escritório com bancada para duas pessoas e um sofá-cama para visitas.", 364, 244, 252, 152]];
+  var NS = "http://www.w3.org/2000/svg", d = $("sv-d");
+  d.innerHTML = DEPOIS;
+  C.forEach(function(c, i){ var g = document.createElementNS(NS, "g"); g.setAttribute("class", "comodo");
+    g.innerHTML = '<rect class="area" x="' + c[3] + '" y="' + c[4] + '" width="' + c[5] + '" height="' + c[6] + '"/>';
+    g.addEventListener("click", function(){ escolhe(i); }); d.insertBefore(g, d.firstChild.nextSibling); });
+  $("lista").innerHTML = C.map(function(c, i){ return '<li><button type="button" data-i="' + i + '">' + c[0] + '<b>' + c[1] + ' m²</b></button></li>'; }).join("");
+  $("lista").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) escolhe(+b.dataset.i); });
+  function escolhe(i){
+    $("mudou").textContent = C[i][2];
+    $("lista").querySelectorAll("button").forEach(function(b, k){ b.classList.toggle("on", k === i); });
+    d.querySelectorAll(".comodo").forEach(function(g){ g.classList.remove("on"); });
+    d.querySelectorAll(".comodo")[C.length - 1 - i].classList.add("on");
+    var pl = $("pl"), r = $("pl-r"); if (+r.value > 30) { r.value = 12; pl.style.setProperty("--x", "12%"); }
+  }
+  $("pl-r").addEventListener("input", function(){ $("pl").style.setProperty("--x", this.value + "%"); });
+  // o range fica por cima da planta: um toque sem arrastar escolhe o cômodo embaixo
+  (function(){ var r = $("pl-r"), x0 = 0;
+    r.addEventListener("pointerdown", function(e){ x0 = e.clientX; });
+    r.addEventListener("click", function(e){ if (Math.abs(e.clientX - x0) > 4) return;
+      var box = d.getBoundingClientRect(), px = (e.clientX - box.left) / box.width * 640, py = (e.clientY - box.top) / box.height * 420;
+      if ((e.clientX - box.left) / box.width * 100 < +r.value) return;
+      C.forEach(function(c, i){ if (px >= c[3] && px <= c[3] + c[5] && py >= c[4] && py <= c[4] + c[6]) { e.preventDefault(); escolhe(i); } }); });
+  })();
+
+  // prazo
+  var TIPOS = [["Interiores", .6, 4], ["Reforma completa", .8, 6], ["Casa nova", 1.1, 10]], t = 0;
+  TIPOS.forEach(function(x, i){ var b = document.createElement("button"); b.type = "button"; b.textContent = x[0]; b.addEventListener("click", function(){ t = i; calc(); }); $("tipo").appendChild(b); });
+  function calc(){
+    var m = +$("m2").value, s = Math.round(TIPOS[t][2] + m / 100 * TIPOS[t][1] * 6);
+    $("tipo").querySelectorAll("button").forEach(function(b, i){ b.classList.toggle("on", i === t); });
+    $("m2v").textContent = m; $("sem").textContent = s;
+    $("sem-txt").textContent = TIPOS[t][0] + " de " + m + " m²: do briefing ao projeto executivo. A obra começa depois, com cronograma próprio.";
+    $("p-msg").style.display = "none";
+  }
+  $("m2").addEventListener("input", calc); calc();
+  $("p-ir").addEventListener("click", function(){
+    $("p-txt").textContent = "Olá! Quero um orçamento de projeto.\n• Tipo: " + TIPOS[t][0] + "\n• Área: " + $("m2").value + " m²\nVim pelo site do Estúdio Traço.";
+    $("p-msg").style.display = "block";
+  });
+})();
+</script>
+</body>
+</html>
