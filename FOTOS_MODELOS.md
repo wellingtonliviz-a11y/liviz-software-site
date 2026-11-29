@@ -1,4 +1,8 @@
-# Fotos reais nos modelos de site (pendente)
+# Fotos reais nos modelos de site (feito em 29/11/2026)
+
+Status: 33 fotos do Unsplash em `static/modelos/fotos/<modelo>/`, créditos em `static/modelos/fotos/CREDITOS.md`.
+Odontologia: não havia par verdadeiro de antes/depois, então o comparador virou galeria do consultório.
+Estética: a lama é um canvas por cima da foto e segue a lataria (usa o brilho da própria foto como máscara).
 
 Pedido do Wellington (29/11/2026): nada de desenho genérico nos modelos de site. Usar **fotos reais**
 (carro de verdade etc.) em todos os segmentos. Fonte escolhida: **Unsplash / Pexels** (uso comercial grátis).

@@ -38,16 +38,16 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .hero p{max-width:600px;color:var(--aco);font-size:19px;margin:16px 0 0}
 .bancada{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;background:var(--branco);border:2px solid var(--tinta);border-radius:10px;overflow:hidden;box-shadow:10px 10px 0 var(--tinta)}
 .carro{position:relative;padding:26px 20px 18px;display:flex;flex-direction:column;justify-content:center;border-right:2px solid var(--tinta);background:#f6f8fa}
-.carro svg{width:100%;height:auto;display:block}
+.carro .foto{position:relative;border-radius:8px;overflow:hidden;border:2px solid var(--tinta)}
+.carro .foto img{width:100%;height:auto;display:block}
 .carro .legenda{font-size:14px;color:var(--aco);margin-top:6px}
-.zona{cursor:pointer}
-.zona circle.alvo{fill:var(--ambar);stroke:var(--tinta);stroke-width:2.5;transition:r .15s}
-.zona text{font:700 15px "Fira Sans",Impact,sans-serif;fill:var(--tinta);pointer-events:none}
-.zona:hover circle.alvo{stroke-width:4}.zona.on circle.alvo{fill:var(--tinta)}.zona.on text.n{fill:#fff}
-.zona:focus{outline:none}.zona:focus-visible circle.alvo{stroke:var(--ambar);stroke-width:5}
-.pulso{fill:none;stroke:var(--ambar);stroke-width:2;animation:pulso 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes pulso{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
-@media(prefers-reduced-motion:reduce){.pulso{animation:none;opacity:0}}
+.ponto{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;padding:0;border-radius:50%;border:2.5px solid var(--tinta);background:var(--ambar);color:var(--tinta);font:700 17px "Fira Sans",Impact,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px #0006}
+.ponto:hover{border-width:4px}.ponto.on{background:var(--tinta);border-color:#fff;color:#fff}
+.ponto:focus{outline:none}.ponto:focus-visible{box-shadow:0 0 0 4px var(--ambar)}
+.ponto:before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ambar);animation:pulso 2.2s ease-out infinite;pointer-events:none}
+.ponto.on:before{display:none}
+@keyframes pulso{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2)}}
+@media(prefers-reduced-motion:reduce){.ponto:before{animation:none;opacity:0}}
 .painel{padding:24px;display:flex;flex-direction:column}
 .painel h2{font-size:30px;text-transform:uppercase}
 .painel .vazio{color:var(--aco);margin:8px 0 0}
@@ -89,13 +89,17 @@ input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--ambar);height:
 .garantia b{display:block;font:400 44px/1 Anton,Impact,sans-serif;color:var(--tinta)}
 .garantia p{margin:6px 0 0;color:var(--aco)}
 .local{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;align-items:start}
+.fotos{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fotos figure{margin:0;background:#fff;border:2px solid var(--tinta);border-radius:10px;overflow:hidden}
+.fotos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.fotos figcaption{padding:8px 12px;font-weight:600;font-size:15px}
 .local .box{background:#fff;border:2px solid var(--tinta);border-radius:10px;padding:24px}
 .local .box div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--linha)}.local .box div:last-of-type{border:0}
 .rodape{margin-top:90px;padding:40px 0 110px;background:var(--branco);border-top:2px solid var(--tinta);color:var(--aco);font-size:14px;text-align:center}
 @media(max-width:960px){.bancada{grid-template-columns:1fr}.carro{border-right:0;border-bottom:2px solid var(--tinta)}.servicos{grid-template-columns:1fr 1fr}
  .servicos div:nth-child(4n){border-right:1.5px solid var(--linha)}.servicos div:nth-child(2n){border-right:0}.servicos div:nth-last-child(-n+4){border-bottom:1.5px solid var(--linha)}.servicos div:nth-last-child(-n+2){border-bottom:0}
- .itens{grid-template-columns:1fr 1fr}.local,.garantia{grid-template-columns:1fr}.top nav{display:none}}
-@media(max-width:560px){.wrap{padding:0 16px}.itens{grid-template-columns:1fr}.campos{grid-template-columns:1fr}.top .btn{display:none}.bancada{box-shadow:6px 6px 0 var(--tinta)}}
+ .itens{grid-template-columns:1fr 1fr}.local,.garantia{grid-template-columns:1fr}.top nav{display:none}.fotos{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{padding:0 16px}.itens{grid-template-columns:1fr}.campos{grid-template-columns:1fr}.top .btn{display:none}.bancada{box-shadow:6px 6px 0 var(--tinta)}.carro{padding:14px 12px 12px}.ponto{width:34px;height:34px;margin:-17px 0 0 -17px;font-size:15px}.fotos{gap:10px}.fotos figcaption{font-size:13.5px;padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -111,24 +115,10 @@ input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--ambar);height:
   <p>Toque na parte do carro, escolha o que está acontecendo e mande para a oficina. O mecânico já responde sabendo do problema.</p>
   <div class="bancada">
     <div class="carro">
-      <svg viewBox="24 48 600 220" role="group" id="carro-svg" aria-label="Partes do carro">
-        <g fill="none" stroke="#14233a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M40 196 L46 160 Q52 142 74 138 L170 126 Q220 82 270 70 L400 66 Q450 68 490 110 L560 126 Q600 134 604 160 L606 196"/>
-          <path d="M40 196 H112 M216 196 H440 M544 196 H606"/>
-          <path d="M196 126 Q232 92 272 86 L312 86 L312 126 Z M330 86 H400 Q430 88 462 126 H330 Z" stroke-width="2.4"/>
-          <path d="M60 160 H96 M574 152 H598" stroke-width="2.4"/>
-          <path d="M312 140 V186" stroke-width="1.6" stroke-dasharray="4 5"/>
-        </g>
-        <g stroke="#14233a" stroke-width="3" fill="#fff">
-          <circle cx="164" cy="196" r="42"/><circle cx="492" cy="196" r="42"/>
-        </g>
-        <g fill="none" stroke="#5b6b7e" stroke-width="2"><circle cx="164" cy="196" r="20"/><circle cx="492" cy="196" r="20"/></g>
-        <g stroke="#5b6b7e" stroke-width="1.6" stroke-dasharray="3 4" fill="none">
-          <rect x="68" y="142" width="110" height="40" rx="6"/><path d="M236 186 H420"/><path d="M60 128 L120 118"/>
-        </g>
-        <g id="zonas"></g>
-      </svg>
-      <div class="legenda">Toque num dos pontos amarelos.</div>
+      <div class="foto" id="carro-foto" role="group" aria-label="Partes do carro">
+        <img src="{{ url_for('static', filename='modelos/fotos/oficina/carro.webp') }}" width="1600" height="693" alt="Cupê azul estacionado de lado na rua">
+      </div>
+      <div class="legenda">Toque num dos pontos amarelos sobre o carro.</div>
     </div>
     <div class="painel" aria-live="polite">
       <h2 id="p-tit">Escolha a parte do carro</h2>
@@ -178,6 +168,12 @@ input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--ambar);height:
     <div><b>Peça na mão</b><p>A peça trocada volta com você, para ver o que foi substituído.</p></div>
     <div><b>90 dias</b><p>De garantia em peças e mão de obra, com a ordem de serviço impressa.</p></div>
   </div>
+  <div class="fotos">
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/oficina/box.webp') }}" width="800" height="600" loading="lazy" alt="Mecânico trabalhando num carro com o capô aberto no box"><figcaption>Box com elevador</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/oficina/mecanico-motor.webp') }}" width="800" height="600" loading="lazy" alt="Mecânico completando o óleo do motor"><figcaption>Troca de óleo na hora</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/oficina/elevador.webp') }}" width="800" height="600" loading="lazy" alt="Mecânico revisando a parte de baixo do carro no elevador"><figcaption>Suspensão no elevador</figcaption></figure>
+    <figure><img src="{{ url_for('static', filename='modelos/fotos/oficina/pneu.webp') }}" width="800" height="600" loading="lazy" alt="Mecânico de luvas trocando um pneu"><figcaption>Pneus e balanceamento</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="sec" id="local"><div class="wrap">
@@ -198,32 +194,26 @@ input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--ambar);height:
 <script>
 (function(){
   "use strict";
-  // parte do carro: [nome, x, y, sintomas: [sintoma, provável serviço, detalhe]]
+  // parte do carro: [nome, x %, y % sobre a foto, sintomas: [sintoma, provável serviço, detalhe]]
   var Z = [
-    ["Motor", 122, 150, [["Luz da injeção acesa", "Diagnóstico com scanner", "Leitura dos códigos de falha em cerca de 30 minutos."], ["Falhando ou engasgando", "Velas, cabos e bicos injetores", "Teste de ignição e limpeza dos bicos."], ["Esquentando", "Arrefecimento", "Conferência de radiador, válvula termostática e bomba d'água."], ["Barulho de correia", "Correias e tensor", "Troca de correia auxiliar ou dentada conforme a quilometragem."]]],
-    ["Freios", 492, 160, [["Chiado ao frear", "Pastilhas", "Troca das pastilhas e conferência dos discos."], ["Pedal baixo ou mole", "Fluido e sistema hidráulico", "Sangria e troca do fluido de freio."], ["Volante treme ao frear", "Discos empenados", "Retífica ou troca dos discos."]]],
-    ["Suspensão", 312, 168, [["Barulho em buraco", "Buchas e bieletas", "Avaliação da suspensão no elevador."], ["Carro puxando para um lado", "Alinhamento e balanceamento", "Alinhamento computadorizado."], ["Balançando muito", "Amortecedores", "Teste e troca do par de amortecedores."]]],
-    ["Pneus", 164, 240, [["Desgaste irregular", "Alinhamento e rodízio", "Rodízio dos pneus e alinhamento."], ["Vibração na estrada", "Balanceamento", "Balanceamento das quatro rodas."]]],
-    ["Ar-condicionado", 290, 106, [["Não gela", "Carga de gás", "Teste de vazamento e recarga."], ["Cheiro ruim", "Higienização", "Limpeza do sistema e troca do filtro de cabine."]]],
-    ["Elétrica", 572, 146, [["Não pega de manhã", "Bateria e alternador", "Teste de carga da bateria e do alternador."], ["Farol ou seta queimando", "Parte elétrica", "Revisão das lâmpadas e do chicote."]]]
+    ["Motor", 73, 45, [["Luz da injeção acesa", "Diagnóstico com scanner", "Leitura dos códigos de falha em cerca de 30 minutos."], ["Falhando ou engasgando", "Velas, cabos e bicos injetores", "Teste de ignição e limpeza dos bicos."], ["Esquentando", "Arrefecimento", "Conferência de radiador, válvula termostática e bomba d'água."], ["Barulho de correia", "Correias e tensor", "Troca de correia auxiliar ou dentada conforme a quilometragem."]]],
+    ["Freios", 80, 71, [["Chiado ao frear", "Pastilhas", "Troca das pastilhas e conferência dos discos."], ["Pedal baixo ou mole", "Fluido e sistema hidráulico", "Sangria e troca do fluido de freio."], ["Volante treme ao frear", "Discos empenados", "Retífica ou troca dos discos."]]],
+    ["Suspensão", 50, 66, [["Barulho em buraco", "Buchas e bieletas", "Avaliação da suspensão no elevador."], ["Carro puxando para um lado", "Alinhamento e balanceamento", "Alinhamento computadorizado."], ["Balançando muito", "Amortecedores", "Teste e troca do par de amortecedores."]]],
+    ["Pneus", 21, 71, [["Desgaste irregular", "Alinhamento e rodízio", "Rodízio dos pneus e alinhamento."], ["Vibração na estrada", "Balanceamento", "Balanceamento das quatro rodas."]]],
+    ["Ar-condicionado", 47, 32, [["Não gela", "Carga de gás", "Teste de vazamento e recarga."], ["Cheiro ruim", "Higienização", "Limpeza do sistema e troca do filtro de cabine."]]],
+    ["Elétrica", 90, 56, [["Não pega de manhã", "Bateria e alternador", "Teste de carga da bateria e do alternador."], ["Farol ou seta queimando", "Parte elétrica", "Revisão das lâmpadas e do chicote."]]]
   ];
-  var g = document.getElementById("zonas"), NS = "http://www.w3.org/2000/svg", sel = { z: null, s: null };
+  var g = document.getElementById("carro-foto"), sel = { z: null, s: null };
   Z.forEach(function(z, i){
-    var a = document.createElementNS(NS, "g"); a.setAttribute("class", "zona"); a.setAttribute("tabindex", "0"); a.setAttribute("role", "button"); a.setAttribute("aria-label", z[0]);
-    a.innerHTML = '<circle class="pulso" cx="' + z[1] + '" cy="' + z[2] + '" r="12"/><circle class="alvo" cx="' + z[1] + '" cy="' + z[2] + '" r="12"/><text class="n" x="' + z[1] + '" y="' + (z[2] + 5) + '" text-anchor="middle">' + (i + 1) + '</text>';
+    var a = document.createElement("button"); a.type = "button"; a.className = "ponto"; a.textContent = i + 1;
+    a.style.left = z[1] + "%"; a.style.top = z[2] + "%"; a.setAttribute("aria-label", z[0]); a.title = z[0];
     a.addEventListener("click", function(){ escolhe(i); });
-    a.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); escolhe(i); } });
     g.appendChild(a);
   });
   var $ = function(id){ return document.getElementById(id); };
-  // no celular o desenho encolhe: aumenta os pontos para caberem no dedo (cerca de 40 px)
-  function alvos(){ var k = $("carro-svg").getBoundingClientRect().width / 600 || 1, r = Math.max(12, Math.min(22, 20 / k));
-    g.querySelectorAll("circle").forEach(function(c){ c.setAttribute("r", r); });
-    g.querySelectorAll("text").forEach(function(t){ t.style.fontSize = Math.round(r * 1.2) + "px"; t.setAttribute("y", +t.previousElementSibling.getAttribute("cy") + r * .42); }); }
-  alvos(); window.addEventListener("resize", alvos);
   function escolhe(i){
     sel.z = i; sel.s = null;
-    g.querySelectorAll(".zona").forEach(function(el, k){ el.classList.toggle("on", k === i); });
+    g.querySelectorAll(".ponto").forEach(function(el, k){ el.classList.toggle("on", k === i); el.setAttribute("aria-pressed", String(k === i)); });
     $("p-tit").textContent = Z[i][0] + ": o que está acontecendo?"; $("p-vazio").style.display = "none";
     $("p-laudo").style.display = "none"; $("p-msg").style.display = "none";
     $("p-sint").innerHTML = "";

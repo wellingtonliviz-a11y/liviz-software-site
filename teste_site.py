@@ -103,7 +103,7 @@ class SiteTest(unittest.TestCase):
 
     def test_modelos_abrem_e_ficam_fora_do_google(self):
         for slug, txt in [("lancamento-imobiliario", "Escolha o andar."), ("clinica", "Consulta marcada em minutos."),
-                          ("oficina", "Onde o seu carro está reclamando?"), ("odontologia", "Arraste e veja o sorriso"),
+                          ("oficina", "Onde o seu carro está reclamando?"), ("odontologia", "Conheça o consultório antes de sentar na cadeira."),
                           ("pet-shop", "Monte o banho do seu pet"), ("barbearia", "Seu horário, sem esperar na cadeira."),
                           ("estetica-automotiva", "Passe o dedo e lave.")]:
             html = self.get("/modelos-de-site/" + slug)
