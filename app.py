@@ -12,7 +12,7 @@ app = Flask(__name__)
 
 WHATSAPP_NUMBER = "5511927206740"
 CONTACT_EMAIL = "contato@livizsoftware.com.br"
-SITE_URL = os.getenv("SITE_URL", "https://livizsoftware.com.br").rstrip("/")   # endereço oficial (sitemap e canonical)
+SITE_URL = os.getenv("SITE_URL", "https://www.livizsoftware.com.br").rstrip("/")   # endereço oficial, com www (sitemap e canonical)
 
 # Medição (Render > Environment). Vazio = não carrega. Ver README, "Medição e Google".
 TRACKING = {

@@ -31,10 +31,10 @@ Site institucional/comercial em Flask.
 | `GA4_ID` | Google Analytics > Administrador > Fluxos de dados | `G-ABC123XYZ` |
 | `META_PIXEL_ID` | Meta > Gerenciador de Eventos > Pixel | `123456789012345` |
 | `GOOGLE_SITE_VERIFICATION` | Search Console > Verificação por tag HTML (só o código do `content`) | `abcDEF123...` |
-| `SITE_URL` | endereço oficial (padrão `https://livizsoftware.com.br`) | |
+| `SITE_URL` | endereço oficial (padrão `https://www.livizsoftware.com.br`) | |
 
 Vazia = a ferramenta não carrega. Se usar o GA4 dentro do GTM, deixe `GA4_ID` vazio para não contar duas vezes.
-Depois de verificar no Search Console, envie `https://livizsoftware.com.br/sitemap.xml` em Sitemaps.
+Depois de verificar no Search Console, envie `https://www.livizsoftware.com.br/sitemap.xml` em Sitemaps.
 
 ## Testes
 ```bash
