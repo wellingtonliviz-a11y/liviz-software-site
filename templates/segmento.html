@@ -30,17 +30,44 @@
   </figure>
 </section>
 
+{% if seg.tour_data %}
+<section class="section seg-tour" aria-labelledby="tour-h">
+  <div class="tour-wrap">
+    <div class="tour-copy">
+      <label>A ROTINA, NÃO A VITRINE</label>
+      <h2 id="tour-h">{{ seg.tour_data.titulo }}.</h2>
+      <p>Do pedido chegando até a entrega, sem ninguém copiar nada para o papel. Veja o que acontece em cada etapa.</p>
+      <a class="btn" href="{{ seg_whatsapp }}" target="_blank" rel="noopener" data-cta="seg-tour">Quero testar com o meu cardápio</a>
+      {% if seg.demo %}<a class="btn ghost" href="{{ seg.demo }}" target="_blank" rel="noopener">Abrir o cardápio de exemplo ↗</a>{% endif %}
+    </div>
+    <div class="tour-screen" data-tour>
+      <div class="tour-bar"><i></i><i></i><i></i><span>Central de pedidos · simulação com dados de exemplo</span></div>
+      <ol class="tour-feed">{% for hora, titulo, detalhe, tag in seg.tour_data.passos %}
+        <li><time>{{ hora }}</time><div><b>{{ titulo }}</b><small>{{ detalhe }}</small></div><em>{{ tag }}</em></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var box=document.querySelector('[data-tour]');if(!box)return;var it=box.querySelectorAll('li'),n=0;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){it.forEach(function(x){x.classList.add('on')});return;}
+ function step(){if(n>=it.length){setTimeout(function(){it.forEach(function(x){x.classList.remove('on','now')});n=0;step()},3200);return;}
+  it.forEach(function(x){x.classList.remove('now')});it[n].classList.add('on','now');n++;setTimeout(step,1500);}
+ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();step();}},{threshold:.35});io.observe(box);})();
+</script>
+{% endif %}
+
 {% if seg.dores %}
 <section class="section seg-dores">
   <label>SE ISSO ACONTECE AÍ</label>
-  <h2>O que o faturamento feito na planilha custa todo mês.</h2>
+  <h2>{{ seg.dores_h2 or 'O que o faturamento feito na planilha custa todo mês.' }}</h2>
   <ul class="dores">{% for d in seg.dores %}<li>{{ d }}</li>{% endfor %}</ul>
 </section>
 {% endif %}
 
 <section class="section" id="recursos">
   <label>O QUE O SISTEMA FAZ</label>
-  <h2>{{ 'Tudo o que o faturamento precisa, num lugar só.' if seg.rico else seg.full ~ ' completo.' }}</h2>
+  <h2>{{ seg.recursos_h2 or ('Tudo o que o faturamento precisa, num lugar só.' if seg.rico else seg.full ~ ' completo.') }}</h2>
   {% if seg.recursos %}
   <div class="grid four recursos">{% for t, txt in seg.recursos %}<article><h3>{{ t }}</h3><p>{{ txt }}</p></article>{% endfor %}</div>
   {% else %}
@@ -51,7 +78,7 @@
 {% if seg.passos %}
 <section class="section" id="como-funciona" style="padding-top:0">
   <label>COMO FUNCIONA</label>
-  <h2>Do primeiro contato ao fechamento do mês.</h2>
+  <h2>{{ seg.passos_h2 or 'Do primeiro contato ao fechamento do mês.' }}</h2>
   <div class="grid three passos">{% for t, txt in seg.passos %}<article><i>{{ '%02d'|format(loop.index) }}</i><h3>{{ t }}</h3><p>{{ txt }}</p></article>{% endfor %}</div>
 </section>
 {% endif %}
@@ -98,7 +125,7 @@
 
 <section class="banner">
   <label>VAMOS CONVERSAR?</label>
-  <h2>{{ 'Quer ver o faturamento da sua empresa organizado assim?' if seg.rico else 'Quer o ' ~ seg.full|lower ~ ' com a sua marca?' }}</h2>
+  <h2>{{ seg.banner_h2 or ('Quer ver o faturamento da sua empresa organizado assim?' if seg.rico else 'Quer o ' ~ seg.full|lower ~ ' com a sua marca?') }}</h2>
   <p>Mostramos o sistema funcionando com dados de exemplo, pelo WhatsApp ou por vídeo.</p>
   <a class="btn" href="{{ seg_whatsapp }}" target="_blank" rel="noopener" data-cta="seg-rodape">{{ seg.cta }}</a>
 </section>
