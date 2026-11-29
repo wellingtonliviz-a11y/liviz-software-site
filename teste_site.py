@@ -31,7 +31,7 @@ class SiteTest(unittest.TestCase):
     def test_paginas_principais(self):
         for url in ["/", "/sistemas", "/projetos", "/contato", "/privacidade", "/projetos/consulmed"]:
             html = self.get(url)
-            self.assertIn('<link rel="canonical" href="https://livizsoftware.com.br', html)
+            self.assertIn('<link rel="canonical" href="https://www.livizsoftware.com.br', html)
             self.assertIn('og:image', html)
             self.assertIn('"@type": "Organization"', html)
 
@@ -66,13 +66,13 @@ class SiteTest(unittest.TestCase):
     def test_sitemap_e_robots(self):
         xml = self.get("/sitemap.xml")
         locs = re.findall(r"<loc>([^<]+)</loc>", xml)
-        self.assertIn("https://livizsoftware.com.br/sistema-de-faturamento-medico", locs)
+        self.assertIn("https://www.livizsoftware.com.br/sistema-de-faturamento-medico", locs)
         self.assertEqual(len([u for u in locs if "/sistema-" in u]), 24)
         self.assertEqual(len(locs), len(set(locs)))
         for u in locs:
-            self.get(u.replace("https://livizsoftware.com.br", "") or "/")
+            self.get(u.replace("https://www.livizsoftware.com.br", "") or "/")
         robots = self.get("/robots.txt")
-        self.assertIn("Sitemap: https://livizsoftware.com.br/sitemap.xml", robots)
+        self.assertIn("Sitemap: https://www.livizsoftware.com.br/sitemap.xml", robots)
 
     def test_404(self):
         self.assertIn("Esta página não existe", self.get("/nao-existe", 404))
@@ -112,7 +112,7 @@ class SiteTest(unittest.TestCase):
         self.assertIn("Planta3D", self.get("/static/modelos/planta3d.js"))
         self.get("/modelos-de-site/nao-existe", 404)
         locs = re.findall(r"<loc>([^<]+)</loc>", self.get("/sitemap.xml"))
-        self.assertIn("https://livizsoftware.com.br/modelos-de-site", locs)
+        self.assertIn("https://www.livizsoftware.com.br/modelos-de-site", locs)
         self.assertFalse([u for u in locs if "/modelos-de-site/" in u])
 
     def test_dados_estruturados_sao_json_valido(self):
