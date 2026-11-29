@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Modelos de site para empresas | Liviz Software{% endblock %}
+{% block description %}Modelos de site prontos e adaptados à sua marca: lançamento imobiliário com planta 3D interativa e site para clínicas e consultórios. Liviz Software.{% endblock %}
+{% block segmento %}modelos-de-site{% endblock %}
+{% block content %}
+<section class="page">
+  <label>MODELOS DE SITE</label>
+  <h1>Sites que fazem o cliente chamar no WhatsApp.</h1>
+  <p>Modelos com efeitos que prendem a atenção, adaptados à sua marca, com medição pronta (Google e Meta) e cada contato indo direto para o seu WhatsApp. Abra a demonstração e teste no celular.</p>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="grid two modelos">
+    {% for m in modelos %}<article class="card modelo-card">
+      <a class="modelo-img" href="{{ url_for('modelo_site', slug=m.slug) }}"><img src="{{ url_for('static', filename=m.thumb) }}" alt="Modelo de site {{ m.nome }}" loading="lazy" width="1200" height="750"></a>
+      <div class="modelo-body">
+        <small>{{ m.cat }}</small><h2>{{ m.nome }}</h2><p>{{ m.resumo }}</p>
+        <ul>{% for d in m.destaques %}<li>{{ d }}</li>{% endfor %}</ul>
+        <div class="modelo-acoes"><a class="btn" href="{{ url_for('modelo_site', slug=m.slug) }}">Ver demonstração</a>
+          <a class="btn ghost" href="{{ m.whatsapp }}" target="_blank" rel="noopener" data-cta="catalogo-{{ m.slug }}">Quero este site</a></div>
+      </div>
+    </article>{% endfor %}
+  </div>
+</section>
+<section class="banner">
+  <label>SOB MEDIDA</label>
+  <h2>Quer um site com outro efeito ou para outro segmento?</h2>
+  <p>Mande o seu Instagram ou um site que você gosta como referência. Criamos um modelo próprio para a sua marca.</p>
+  <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener" data-cta="catalogo-sob-medida">Falar com a Liviz</a>
+</section>
+{% endblock %}

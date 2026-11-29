@@ -224,6 +224,35 @@ def contato():
     return render_template("contato.html", status=status, form_data=form_data)
 
 
+# ======================================================================= modelos de site (catálogo à parte)
+SITE_MODELS = [
+    {"slug": "lancamento-imobiliario", "nome": "Lançamento imobiliário", "cat": "Imobiliária e construtora",
+     "resumo": "Torre interativa: o cliente toca no andar e vê a planta mobiliada em 3D, as unidades livres e o valor.",
+     "destaques": ["Torre com os andares clicáveis", "Planta 3D montada na tela", "Unidades livres e vendidas", "Agendamento de visita com a unidade"],
+     "template": "modelos/lancamento.html", "thumb": "modelos/thumb-lancamento.webp"},
+    {"slug": "clinica", "nome": "Clínica e consultório", "cat": "Saúde",
+     "resumo": "Especialidades, corpo clínico, convênios aceitos e agendamento pelo WhatsApp já com a especialidade escolhida.",
+     "destaques": ["Busca de convênio na hora", "Médicos com CRM e especialidade", "Agendamento pelo WhatsApp", "Estrutura pronta para o Google"],
+     "template": "modelos/clinica.html", "thumb": "modelos/thumb-clinica.webp"},
+]
+SITE_MODEL_MAP = {m["slug"]: m for m in SITE_MODELS}
+
+
+@app.route("/modelos-de-site")
+def modelos_site():
+    return render_template("modelos_site.html", modelos=[dict(m, whatsapp=whatsapp_url(
+        f"Olá! Vi o modelo de site \"{m['nome']}\" no site da Liviz Software e quero um site assim.")) for m in SITE_MODELS])
+
+
+@app.route("/modelos-de-site/<slug>")
+def modelo_site(slug):
+    m = SITE_MODEL_MAP.get(slug)
+    if not m:
+        abort(404)
+    return render_template(m["template"], modelo=m, modelo_whatsapp=whatsapp_url(
+        f"Olá! Vi o modelo de site \"{m['nome']}\" no site da Liviz Software e quero um site assim."))
+
+
 # ======================================================================= páginas por segmento e Google
 @app.route("/<slug>")
 def segmento(slug):
@@ -254,6 +283,7 @@ def sitemap():
             (url_for("privacidade"), "0.2")]
     urls += [(url_for("segmento", slug=x["slug"]), "0.9" if x["saude"] else "0.6") for x in SEGS]
     urls += [(url_for("projeto", slug=c["slug"]), "0.5") for c in CLIENTS]
+    urls += [(url_for("modelos_site"), "0.7")]   # as demonstrações (negócios fictícios) ficam fora do Google: noindex
     corpo = "".join(f"<url><loc>{SITE_URL}{u}</loc><priority>{p}</priority></url>" for u, p in urls)
     xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{corpo}</urlset>'
     return Response(xml, mimetype="application/xml")
